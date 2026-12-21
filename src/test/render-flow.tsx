@@ -78,7 +78,8 @@ export async function expectAccessible(container: HTMLElement) {
 
 /** Uses the reviewers' switch, so the tests prove that it works. */
 export async function failNextQuote(user: UserEvent) {
-  await user.click(screen.getByText('Demo controls'))
+  await user.click(button('Demo controls'))
+  await user.click(button('See a price update fail'))
   await user.click(failureSwitch())
 }
 

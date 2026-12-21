@@ -81,3 +81,22 @@ test('a failed quote shows no price, keeps the answers and can be retried', asyn
   await user.click(button('Try again'))
   await priceHeading('Your price')
 })
+
+test('demo controls explain each failure and can clear everything', async () => {
+  const { user, container } = renderFlow(allDone)
+  await user.click(button('Demo controls'))
+  for (const topic of [
+    'Start over',
+    'See a price update fail',
+    'See a payment fail',
+  ]) {
+    await user.click(button(topic))
+    expect(button(topic)).toHaveAttribute('aria-expanded', 'true')
+  }
+  expect(screen.getByText(/Next to “Card is declined”/)).toBeInTheDocument()
+  await expectAccessible(container)
+
+  await user.click(button('Clear everything'))
+  await heading('What does your business do?')
+  expect(storage.load()?.answers.businessName ?? '').toBe('')
+})

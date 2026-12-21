@@ -119,7 +119,8 @@ Build each component when a screen first needs it, and add it here.
 | ExclusionNote | A short note on what isn't covered, for the cover step, quote, review and accept, and policy pages. Information only, so no checkbox |
 | Notice | Messages and errors, always with an icon and text. Not for exclusions, which aren't something to fix |
 | SaveIndicator | Shows whether answers are saving, saved or couldn’t be saved |
-| DemoControls | For reviewers only: one switch that makes the next price update fail, and Reset |
+| Disclosure | A heading that opens and closes what's under it, with the same motion as the step list |
+| DemoControls | For reviewers only, closed at first: starting over, and short steps to see a price update or a payment fail |
 
 **Purchase part:** cover summary; payment plan; test cards and payment form; policy card; receipt with a red "Paid" stamp
 
