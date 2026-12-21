@@ -1,27 +1,55 @@
 import { InfoIcon, type LucideIcon, TriangleAlertIcon } from 'lucide-react'
 
+import { Disclosure } from './Disclosure'
+
 type Stage = 'choose' | 'quote' | 'accept' | 'policy'
 
 const explanation =
   'Stock spoilage isn’t covered. If your ingredients or baked goods go off, your insurance won’t pay to replace them.'
 
-const notes: Record<Stage, { title: string; text?: string; Icon: LucideIcon }> =
-  {
-    choose: { title: 'Good to know', text: explanation, Icon: InfoIcon },
-    // Short, because the cover step has already explained it.
-    quote: { title: 'Not covered: Stock spoilage', Icon: InfoIcon },
-    // The last chance to notice it before buying, so the icon is stronger.
-    accept: {
-      title: 'Before you accept: what isn’t covered',
-      text: explanation,
-      Icon: TriangleAlertIcon,
-    },
-    policy: { title: 'What isn’t covered', text: explanation, Icon: InfoIcon },
-  }
+const notes: Record<
+  Stage,
+  { title: string; text: string; Icon: LucideIcon; isCollapsible?: boolean }
+> = {
+  choose: { title: 'Good to know', text: explanation, Icon: InfoIcon },
+  // Closed at first, because the cover step has already explained it.
+  quote: {
+    title: 'Not covered: Stock spoilage',
+    text: explanation,
+    Icon: InfoIcon,
+    isCollapsible: true,
+  },
+  // The last chance to notice it before buying, so the icon is stronger.
+  accept: {
+    title: 'Before you accept: what isn’t covered',
+    text: explanation,
+    Icon: TriangleAlertIcon,
+  },
+  policy: { title: 'What isn’t covered', text: explanation, Icon: InfoIcon },
+}
 
 /** Kept small, so it doesn't compete with the covers or the price. */
 export function ExclusionNote({ stage }: { stage: Stage }) {
-  const { title, text, Icon } = notes[stage]
+  const { title, text, Icon, isCollapsible } = notes[stage]
+
+  if (isCollapsible) {
+    return (
+      <Disclosure
+        heading="h2"
+        headingClassName="font-semibold"
+        className="rounded-lg bg-amber-tint px-4 text-sm"
+        title={
+          <span className="flex items-center gap-2.5">
+            <Icon aria-hidden className="size-4 shrink-0 text-amber-dark" />
+            {title}
+          </span>
+        }
+      >
+        <p className="pb-3 pl-6.5">{text}</p>
+      </Disclosure>
+    )
+  }
+
   return (
     <section
       aria-labelledby="exclusion-title"
@@ -32,7 +60,7 @@ export function ExclusionNote({ stage }: { stage: Stage }) {
         <h2 id="exclusion-title" className="font-semibold">
           {title}
         </h2>
-        {text && <p>{text}</p>}
+        <p>{text}</p>
       </div>
     </section>
   )

@@ -89,6 +89,13 @@ test('goes from the first question to an £82 policy', async () => {
     screen.getByRole('heading', { name: 'Not covered: Stock spoilage' }),
   ).toBeVisible()
   await expectAccessible(container)
+  const spoilage = button('Not covered: Stock spoilage')
+  expect(spoilage).toHaveAttribute('aria-expanded', 'false')
+  await user.click(spoilage)
+  expect(spoilage).toHaveAttribute('aria-expanded', 'true')
+  expect(
+    screen.getByText(/If your ingredients or baked goods go off/),
+  ).toBeVisible()
 
   await user.click(button('Edit a few more details'))
   await user.clear(screen.getByLabelText('How many employees do you have?'))

@@ -6,8 +6,10 @@ import { cn } from '@/lib/utils'
 import { Collapse } from './Collapse'
 
 interface DisclosureProps {
-  title: string
+  title: ReactNode
   heading: 'h2' | 'h3'
+  /** Replaces the heading's default size and weight. */
+  headingClassName?: string
   className?: string
   children: ReactNode
 }
@@ -16,6 +18,7 @@ interface DisclosureProps {
 export function Disclosure({
   title,
   heading: Heading,
+  headingClassName,
   className,
   children,
 }: DisclosureProps) {
@@ -24,7 +27,10 @@ export function Disclosure({
   return (
     <div className={className}>
       <Heading
-        className={Heading === 'h2' ? 'text-lg font-semibold' : 'font-medium'}
+        className={
+          headingClassName ??
+          (Heading === 'h2' ? 'text-lg font-semibold' : 'font-medium')
+        }
       >
         <button
           type="button"
