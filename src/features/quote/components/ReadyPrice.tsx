@@ -3,7 +3,6 @@ import { formatDate, formatPounds, policyEndDate } from '@/lib/format'
 import type { Answers } from '../model/answers'
 import { countEmployees, type PreviousPrice } from '../model/quote'
 import type { Detail } from './DetailList'
-import { Highlight } from './Highlight'
 
 interface ReadyPriceProps {
   monthlyPrice: number
@@ -48,10 +47,8 @@ export function ReadyPrice({
       {hasChanged && (
         <p className="flex flex-wrap items-baseline gap-x-4 gap-y-2 text-xl">
           <strong className="text-2xl font-semibold">
-            <Highlight>
-              {formatPounds(Math.abs(change))} {change > 0 ? 'more' : 'less'} a
-              month
-            </Highlight>
+            {formatPounds(Math.abs(change))} {change > 0 ? 'more' : 'less'} a
+            month
           </strong>{' '}
           <span>
             Was <s>{formatPounds(previousPrice.monthlyPrice)}</s>

@@ -92,8 +92,7 @@ Build each component when a screen first needs it, and add it here.
 | CoverFigure | One key amount with its label and explanation. The limit and the excess always get the same weight |
 | CoverCount | How many covers are selected, beside the intro on the cover step |
 | CoverDetailsDialog | The information button on a cover card and the overlay it opens. Fills the screen on a phone |
-| ReadyPrice | The price, how much it changed, then short labelled facts: why, the cover limits and the dates |
-| Highlight | White words on red, for how much the price went up or down. One short phrase per screen |
+| ReadyPrice | The price, how much it changed, then short labelled facts: why, the cover limits and the dates. The change is large and black, never red, so a higher price doesn't look like an error |
 | ExclusionNote | A short note on what isn't covered, for the cover step, quote and policy pages. Information only, so no checkbox |
 | Notice | Exclusions and errors, always with an icon and text |
 | SaveIndicator | Shows whether answers are saving, saved or couldn’t be saved |
