@@ -66,7 +66,7 @@ export function QuoteScreen() {
       <ExclusionNote stage="quote" />
       <section aria-labelledby="answers-title" className="grid gap-4">
         <h2 id="answers-title" className="font-serif text-3xl font-semibold">
-          Your answers
+          Your details
         </h2>
         <div className="rounded-xl border bg-white px-6">
           {summarise(answers).map(({ step, title, rows }) => (
