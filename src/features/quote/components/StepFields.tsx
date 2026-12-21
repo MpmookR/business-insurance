@@ -160,20 +160,14 @@ function CoverFields() {
           message={formState.errors.liability?.message}
         />
       </fieldset>
-      <div className="grid gap-6 sm:grid-cols-2">
-        {equipment && (
+      {equipment && (
+        <div className="grid sm:grid-cols-2">
           <MoneyField
             name="equipmentAmount"
             label="How much equipment cover do you need?"
           />
-        )}
-        <TextField
-          name="startDate"
-          label="When should your cover start?"
-          type="date"
-          min={TODAY}
-        />
-      </div>
+        </div>
+      )}
     </>
   )
 }
@@ -195,6 +189,12 @@ function DetailsFields() {
         name="claims"
         legend="Have you made a business insurance claim before?"
         options={claimsOptions}
+      />
+      <TextField
+        name="startDate"
+        label="When should your cover start?"
+        type="date"
+        min={TODAY}
       />
     </>
   )

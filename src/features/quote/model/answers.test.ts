@@ -40,7 +40,7 @@ test.each<[QuestionStep, Partial<Answers>]>([
   ['contact', { email: 'alex' }],
   ['cover', { liability: false, equipment: false }],
   ['cover', { equipmentAmount: 'lots' }],
-  ['cover', { startDate: '2026-12-06' }],
+  ['details', { startDate: '2026-12-06' }],
   ['details', { turnover: '-5' }],
 ])('rejects an invalid answer in %s: %o', (step, change) => {
   expect(errorsFor(step, change)).toHaveLength(1)

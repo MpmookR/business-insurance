@@ -1,4 +1,4 @@
-import { formatPounds, parsePounds } from '@/lib/format'
+import { formatDate, formatPounds, parsePounds } from '@/lib/format'
 
 import { activityLabel } from './activities'
 import { type Answers, fullName } from './answers'
@@ -64,6 +64,7 @@ export function summarise(answers: Answers): SummarySection[] {
               ? 'None'
               : optionLabel(claimsOptions, answers.claims),
         },
+        { label: 'Cover starts', value: formatDate(answers.startDate) },
       ],
     },
   ]

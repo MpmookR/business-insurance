@@ -113,9 +113,6 @@ export const stepSchemas = {
       liability: z.boolean(),
       equipment: z.boolean(),
       equipmentAmount: z.string(),
-      startDate: z.iso
-        .date('Enter the date you want cover to start')
-        .refine((date) => date >= TODAY, 'Cover can’t start in the past'),
     })
     .superRefine((cover, context) => {
       if (!cover.liability && !cover.equipment) {
@@ -137,6 +134,9 @@ export const stepSchemas = {
     employees,
     turnover: pounds('Enter your yearly turnover in pounds, such as 100,000'),
     claims: z.string().min(1, 'Choose whether you’ve made a claim before'),
+    startDate: z.iso
+      .date('Enter the date you want cover to start')
+      .refine((date) => date >= TODAY, 'Cover can’t start in the past'),
   }),
 }
 

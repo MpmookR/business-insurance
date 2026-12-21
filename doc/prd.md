@@ -84,8 +84,8 @@ Related questions share a screen, so the customer is not overwhelmed.
 1. **Your activity:** what kind of business it is, on its own
 2. **Your business:** name, address, premises, trading since
 3. **Contact:** name, email
-4. **Your cover:** public liability, equipment, equipment amount, start date
-5. **A few more details:** employees, turnover, previous claims
+4. **Your cover:** public liability, equipment, equipment amount
+5. **A few more details:** employees, turnover, previous claims, start date
 6. **Your quote:** one page. The answers are checked here, with "Get my price" on top. The price then takes that place.
 
 ### Choosing cover: protect first, explain second
