@@ -103,6 +103,7 @@ Build each component when a screen first needs it, and add it here.
 ## States
 
 - Errors use an icon and a message, never colour alone.
+- Anything that isn't covered uses the warning triangle, on every page. On the cover step it's filled amber with a black outline.
 - Steps: an empty circle (not started), a green tick (done), or amber with "!" (needs attention). Warn only about a step the customer has visited and left unfinished.
 - Other states: TODO
 

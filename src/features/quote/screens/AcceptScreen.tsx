@@ -51,7 +51,7 @@ export function AcceptScreen() {
           to {formatDate(policyEndDate(answers.startDate))}.
         </p>
         <CoverSummary answers={answers} />
-        <Notice title="Stock spoilage isn’t covered">
+        <Notice tone="warning" title="Stock spoilage isn’t covered">
           If your ingredients or finished goods go off, you can’t claim for
           them.
         </Notice>

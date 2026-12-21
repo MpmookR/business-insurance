@@ -1,4 +1,4 @@
-import { CircleSlashIcon } from 'lucide-react'
+import { TriangleAlertIcon } from 'lucide-react'
 
 import stockSpoilageImage from '../assets/stock-spoilage.jpg'
 
@@ -18,7 +18,7 @@ export function NotIncluded() {
         />
         <div className="grid content-start justify-items-start gap-3 p-6">
           <p className="flex items-center gap-2 rounded-full bg-pink px-3 py-1 font-medium text-black">
-            <CircleSlashIcon aria-hidden className="size-4 shrink-0" />
+            <TriangleAlertIcon aria-hidden className="size-4 shrink-0" />
             Not covered
           </p>
           <div>
