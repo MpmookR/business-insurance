@@ -60,7 +60,7 @@ test('goes from the first question to the £65 quote', async () => {
   await heading('A few more details')
   await type('How many employees do you have?', '2')
   await type('What is your yearly turnover?', '180,000')
-  await user.click(screen.getByLabelText('No, none'))
+  await user.click(screen.getByLabelText('No'))
   await expectAccessible(container)
   await next()
 

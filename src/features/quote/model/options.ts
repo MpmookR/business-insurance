@@ -5,7 +5,7 @@ export const premisesOptions = [
 ]
 
 export const claimsOptions = [
-  { value: 'none', label: 'No, none' },
+  { value: 'none', label: 'No' },
   { value: 'some', label: 'Yes' },
 ]
 
