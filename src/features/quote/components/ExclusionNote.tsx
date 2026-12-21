@@ -25,11 +25,11 @@ export function ExclusionNote({ stage }: { stage: Stage }) {
   return (
     <section
       aria-labelledby="exclusion-title"
-      className="flex gap-3 rounded-xl bg-amber-tint p-6"
+      className="flex gap-2.5 rounded-lg bg-amber-tint px-4 py-3 text-sm"
     >
-      <Icon aria-hidden className="mt-0.5 size-6 shrink-0 text-amber-dark" />
-      <div className="grid gap-1">
-        <h2 id="exclusion-title" className="text-xl font-semibold">
+      <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-amber-dark" />
+      <div className="grid gap-0.5">
+        <h2 id="exclusion-title" className="font-semibold">
           {title}
         </h2>
         {text && <p>{text}</p>}
