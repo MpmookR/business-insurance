@@ -48,11 +48,14 @@ export function QuoteFlow() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col gap-8 px-4 py-6 sm:px-8 lg:gap-12 lg:py-10">
-        <header className="flex min-h-8 flex-wrap items-center justify-between gap-x-4">
+        {/* Phone: name and save status on one line, the guide below. */}
+        <header className="grid min-h-8 grid-cols-[1fr_auto] items-center gap-x-4 sm:flex sm:justify-between">
           <p className="font-serif text-3xl font-bold">Cover</p>
-          <div className="flex min-w-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-6">
-            <DemoGuide />
+          <div className="contents sm:flex sm:min-w-0 sm:items-center sm:gap-6">
             <SaveIndicator status={saveStatus} />
+            <div className="col-span-2 justify-self-end sm:order-first">
+              <DemoGuide />
+            </div>
           </div>
         </header>
         <main className="grow">
