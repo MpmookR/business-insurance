@@ -96,7 +96,7 @@ Build each component when a screen first needs it, and add it here.
 | NotIncluded | The full card with a photo of what isn't covered. Information only, so no checkbox |
 | Notice | Exclusions and errors, always with an icon and text |
 | SaveIndicator | Shows whether answers are saving, saved or couldn’t be saved |
-| DemoControls | Making a quote fail and resetting the prototype |
+| DemoControls | Resetting the prototype, and how to see a payment fail |
 
 **Purchase part:** cover summary; payment plan; test cards and payment form; policy card; receipt with a red "Paid" stamp
 

@@ -15,8 +15,6 @@ export interface QuoteContextValue {
   acceptQuote: () => void
   pay: (cardNumber: string) => void
   restart: () => void
-  failNextQuote: boolean
-  setFailNextQuote: (fail: boolean) => void
 }
 
 export const QuoteContext = createContext<QuoteContextValue | null>(null)

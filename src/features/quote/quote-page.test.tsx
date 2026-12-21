@@ -5,6 +5,7 @@ import { expect, test } from 'vitest'
 import {
   button,
   expectAccessible,
+  failNextQuote,
   priceHeading,
   renderQuote,
   storage,
@@ -76,8 +77,7 @@ test('an edit that cannot change the price keeps the quote', async () => {
 
 test('a failed recalculation keeps the correction and blocks the old price', async () => {
   const { user } = await renderQuote()
-  await user.click(screen.getByText('Demo controls'))
-  await user.click(screen.getByLabelText('Make the next quote fail'))
+  failNextQuote()
   await saveEmployees(user, '4')
   await priceHeading('We couldn’t finish your quote')
   expect(screen.getByText(/It’s out of date/)).toBeVisible()

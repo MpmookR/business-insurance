@@ -71,7 +71,7 @@ The same before and after the correction.
 - For employee counts other than 2 or 4, say "We can't price this online". Keep the answers and show no price. The same applies to a business that isn't a bakery or hasn't started trading, premises other than one leased shop, a single cover, an equipment amount other than £15,000, or a previous claim, because the assignment gives no price for them.
 - Every insurance and payment term is explained in everyday words where it appears.
 - "Today" is fixed as 7 December 2026.
-- Failures are triggered by a test card that always declines, and a small demo controls panel for quote and recalculation failures. There is a Reset button.
+- A payment failure is shown with a test card that always declines. A quote failure is shown by refreshing the page while the price is being worked out. A small demo controls panel has the Reset button and explains the declined card.
 - The product is called Cover.
 - Only the two covers in the assignment can be chosen. Stock spoilage is an exclusion, not an option, so it has no checkbox. It appears under "What isn't covered": a short note when choosing cover, so it doesn't compete with the two covers, and a card with a photo on the quote and policy pages.
 - Trading since asks for the year only, with an "I haven't started trading yet" option. Never store a made-up date.

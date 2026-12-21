@@ -2,10 +2,7 @@ import type { Answers } from '../model/answers'
 import { answersKey, rate, type Rating } from '../model/quote'
 
 export interface QuoteService {
-  requestQuote(
-    answers: Answers,
-    options?: { simulateFailure?: boolean },
-  ): Promise<Rating>
+  requestQuote(answers: Answers): Promise<Rating>
 }
 
 /** Stands in for a pricing API. Repeat requests share one quote. */
@@ -17,20 +14,18 @@ export class SimulatedQuoteService implements QuoteService {
     this.delayMs = delayMs
   }
 
-  requestQuote(answers: Answers, { simulateFailure = false } = {}) {
+  requestQuote(answers: Answers) {
     const key = answersKey(answers)
     const existing = this.quotes.get(key)
-    if (existing && !simulateFailure) return existing
+    if (existing) return existing
 
-    const quote = this.generate(answers, simulateFailure)
+    const quote = this.generate(answers)
     this.quotes.set(key, quote)
-    quote.catch(() => this.quotes.delete(key))
     return quote
   }
 
-  private async generate(answers: Answers, simulateFailure: boolean) {
+  private async generate(answers: Answers) {
     await new Promise((resolve) => setTimeout(resolve, this.delayMs))
-    if (simulateFailure) throw new Error('Simulated quote failure')
     return rate(answers)
   }
 }

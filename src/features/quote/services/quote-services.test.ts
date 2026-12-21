@@ -77,14 +77,9 @@ test('one purchase pays once, and only a declined card can be retried', async ()
   expect(service.purchase(accepted)).toBe(paid)
 })
 
-test('repeated requests share one quote, and a failure can be retried', async () => {
+test('repeated requests share one quote', async () => {
   const service = new SimulatedQuoteService(0)
-  const failed = service.requestQuote(willowBakery, { simulateFailure: true })
-  expect(service.requestQuote(willowBakery)).toBe(failed)
-  await expect(failed).rejects.toThrow()
-
-  await expect(service.requestQuote(willowBakery)).resolves.toEqual({
-    status: 'ready',
-    monthlyPrice: 65,
-  })
+  const quote = service.requestQuote(willowBakery)
+  expect(service.requestQuote(willowBakery)).toBe(quote)
+  await expect(quote).resolves.toEqual({ status: 'ready', monthlyPrice: 65 })
 })

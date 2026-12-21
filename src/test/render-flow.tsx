@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect } from 'vitest'
+import { expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 
 import {
@@ -74,3 +74,9 @@ export async function renderQuote() {
 export async function expectAccessible(container: HTMLElement) {
   expect(await axe(container)).toHaveNoViolations()
 }
+
+/** Makes the pricing service fail once, as a dropped connection would. */
+export const failNextQuote = () =>
+  vi
+    .spyOn(SimulatedQuoteService.prototype, 'requestQuote')
+    .mockRejectedValueOnce(new Error('No connection'))
