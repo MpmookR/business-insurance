@@ -22,7 +22,7 @@ export function CoverSummary({ answers }: { answers: Answers }) {
           protects="Your equipment"
           term="Business equipment"
           limit={parsePounds(answers.equipmentAmount)}
-          explanation="Helps repair or replace equipment following insured damage."
+          explanation="Helps repair or replace your equipment if it’s damaged in a way your policy covers."
         >
           <EquipmentExcess />
         </CoverItem>

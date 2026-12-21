@@ -56,7 +56,24 @@ The values live in [`src/index.css`](../src/index.css), the source of truth. Thi
 | Handwritten notes | Caveat | `font-hand` |
 | Condensed headlines and stamps | Anton | `font-display` |
 
-Sizes, line heights and weights: TODO
+Sizes in use. They come from Tailwind's default scale and are set in `rem`, so they grow with the browser's text size.
+
+| Role | Size / line height | Font and weight | Class |
+| --- | --- | --- | --- |
+| Price | 72/72px, or 60/60px on a phone | Fraunces, 600 | `text-6xl md:text-7xl` |
+| Page heading | 48/60px, or 36/45px on a phone | Fraunces, 600 | `text-4xl md:text-5xl leading-tight` |
+| Section heading | 30/36px | Fraunces, 600 | `text-3xl` |
+| Card heading | 24/32px | Fraunces, 600 | `text-2xl` |
+| Key amount when choosing cover | 30/36px | Hanken Grotesk, 600 | `text-3xl` |
+| Key amount in a summary | 24/32px | Hanken Grotesk, 600 | `text-2xl` |
+| Small heading, or text beside a price | 20/28px | Hanken Grotesk, 400 or 600 | `text-xl` |
+| Intro, or a row that matters more | 18/28px | Hanken Grotesk, 400 to 600 | `text-lg` |
+| Body, labels, inputs and buttons | 16/24px | Hanken Grotesk, 400 to 600 | `text-base` |
+| Status labels, step numbers and minor buttons | 14/20px | Hanken Grotesk, 500 | `text-sm` |
+
+- 14px is the smallest size. Use it for short labels only, never for sentences.
+- Show importance with size first, then weight, then colour.
+- The Cover wordmark is 30px Fraunces at 700. The only other use of 700 is key words inside a sentence, such as "**4 employees**".
 
 ## Spacing
 

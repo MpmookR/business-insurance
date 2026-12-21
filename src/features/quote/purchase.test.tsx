@@ -53,7 +53,7 @@ test('the quote cannot be accepted without confirming the details', async () => 
   expect(screen.getByLabelText(/We have 4 employees/)).toHaveFocus()
   expect(
     screen.getByLabelText(
-      /including the cover, exclusions and payment schedule shown above/,
+      /including what’s covered, what isn’t covered and the payment schedule/,
     ),
   ).not.toBeChecked()
   expect(storage.load()?.acceptance).toBeNull()

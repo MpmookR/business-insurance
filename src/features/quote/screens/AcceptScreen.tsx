@@ -128,8 +128,8 @@ function AcceptanceForm({
             label={
               <>
                 I accept this quote at <strong>{price} a month</strong>, {total}{' '}
-                for the year, including the cover, exclusions and payment
-                schedule shown above.
+                for the year, including what’s covered, what isn’t covered and
+                the payment schedule shown above.
               </>
             }
             aria-invalid={Boolean(acceptsQuote)}
