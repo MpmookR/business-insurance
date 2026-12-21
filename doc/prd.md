@@ -6,7 +6,7 @@ Source: [Design engineer assignment](https://docs.google.com/document/d/1j04BR6p
 
 Design and build the quoting and purchase experience for Willow Bakery, a business that needs insurance. The prototype must be interactive from its first screen to a clear outcome.
 
-The assignment accepts the entire journey or one part of it. **Scope: the full journey, from the first question to purchase confirmation** (to be confirmed by Mook).
+The assignment accepts the entire journey or one part of it. **Scope: the full journey, from the first question to purchase confirmation.**
 
 ## User
 
