@@ -14,6 +14,7 @@ import {
 import { useQuote } from '../state/quote-context'
 import { ActionRow } from './ActionRow'
 import { ScreenHeading } from './ScreenHeading'
+import { useIsComplete } from './use-is-complete'
 
 interface StepFormProps {
   step: QuestionStep
@@ -49,6 +50,7 @@ export function StepForm({
     [form, changeAnswers],
   )
 
+  const isComplete = useIsComplete(form.control, stepSchemas[step])
   const position = questionSteps.indexOf(step)
   const isEditing = allQuestionsDone(state)
 
@@ -90,7 +92,13 @@ export function StepForm({
             )
           }
         >
-          <Button type="submit" size="lg" className="text-base">
+          {/* Looks inactive until it's ready, but still explains what's missing. */}
+          <Button
+            type="submit"
+            size="lg"
+            className="text-base"
+            aria-disabled={!isComplete}
+          >
             {isEditing ? 'Save and return to your quote' : nextLabel}
             <ArrowRightIcon aria-hidden />
           </Button>

@@ -123,3 +123,19 @@ test('goes from the first question to an £82 policy', async () => {
   expect(screen.getByText('£902, in 11 monthly payments of £82')).toBeVisible()
   await expectAccessible(container)
 }, 30_000)
+
+test('the main button looks inactive until the answers are complete', async () => {
+  const { user } = renderFlow()
+  await heading('What does your business do?')
+  const next = button('Next')
+  expect(next).toHaveAttribute('aria-disabled', 'true')
+
+  await user.click(next)
+  expect(
+    screen.getByText('Choose the type of business from the list'),
+  ).toBeVisible()
+
+  await user.type(screen.getByRole('combobox'), 'bakery')
+  await user.click(await screen.findByRole('option', { name: /Retail bakery/ }))
+  expect(button('Next')).toHaveAttribute('aria-disabled', 'false')
+})

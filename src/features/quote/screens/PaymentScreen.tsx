@@ -10,6 +10,7 @@ import { LabelledInput } from '../components/LabelledInput'
 import { Notice } from '../components/Notice'
 import { PaymentPlan } from '../components/PaymentPlan'
 import { ScreenHeading } from '../components/ScreenHeading'
+import { useIsComplete } from '../components/use-is-complete'
 import { TestCards } from '../components/TestCards'
 import {
   type PaymentDetails,
@@ -22,7 +23,7 @@ import { useQuote } from '../state/quote-context'
 export function PaymentScreen() {
   const { state, pay } = useQuote()
   const { answers, quote, payment } = state
-  const { register, handleSubmit, setValue, formState } =
+  const { register, handleSubmit, setValue, formState, control } =
     useForm<PaymentDetails>({
       // Card details stay in this form. They are never saved.
       defaultValues: {
@@ -34,6 +35,8 @@ export function PaymentScreen() {
       },
       resolver: zodResolver(paymentDetailsSchema),
     })
+
+  const isComplete = useIsComplete(control, paymentDetailsSchema)
 
   if (quote.status !== 'ready') return null
 
@@ -115,7 +118,7 @@ export function PaymentScreen() {
             type="submit"
             size="lg"
             className="text-base aria-disabled:cursor-progress"
-            aria-disabled={isPaying}
+            aria-disabled={isPaying || !isComplete}
             onClick={(event) => isPaying && event.preventDefault()}
           >
             {isPaying ? (

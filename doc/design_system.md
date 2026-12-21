@@ -46,7 +46,7 @@ The values live in [`src/index.css`](../src/index.css), the source of truth. Thi
 | `amber` | `#F2B134` | "Needs attention" in the step list. Fill only, with a black "!" and outline |
 | `amber-tint` | `#FEF3DC` | The soft box behind what isn't covered, with black text |
 | `amber-dark` | `#8A5A00` | The icon in that box |
-| `disabled-bg` | `#E9E7D6` | Disabled controls |
+| `disabled-bg` | `#E9E7D6` | Disabled controls, and a main button whose answers aren't complete yet |
 | `selection-start` | `#1F5FD1` | Selected text only, before it fades to red |
 
 ## Typography
@@ -135,6 +135,8 @@ Build each component when a screen first needs it, and add it here.
 - Other states: TODO
 
 ## Responsive rules
+
+A main button looks inactive (grey, `aria-disabled`) until its answers are complete, then turns green. It can still be pressed, and pressing it shows what's missing, so nobody is stuck wondering why nothing happens.
 
 The main button is always in the same place: from the middle to the right edge on desktop and iPad, full width on a phone. In a narrow box (the price card, the welcome back card, the payment form and overlays) it fills the box. Edit and other small buttons sit on the right, beside what they change.
 

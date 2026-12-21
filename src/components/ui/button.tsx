@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-primary bg-clip-border text-primary-foreground shadow-edge hover:bg-green-dark active:shadow-none active:not-aria-[haspopup]:translate-y-0.5 disabled:bg-disabled-bg disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none motion-reduce:active:not-aria-[haspopup]:translate-y-0',
+          'bg-primary bg-clip-border text-primary-foreground shadow-edge hover:bg-green-dark active:shadow-none active:not-aria-[haspopup]:translate-y-0.5 disabled:bg-disabled-bg disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none aria-disabled:bg-disabled-bg aria-disabled:text-muted-foreground aria-disabled:shadow-none aria-disabled:hover:bg-disabled-bg motion-reduce:active:not-aria-[haspopup]:translate-y-0',
         outline:
           'border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
         secondary:

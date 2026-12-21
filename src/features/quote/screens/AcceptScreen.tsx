@@ -8,6 +8,7 @@ import { formatPounds } from '@/lib/format'
 
 import { ActionRow } from '../components/ActionRow'
 import { Checkbox } from '../components/Checkbox'
+import { useIsComplete } from '../components/use-is-complete'
 import { CoverPeriod } from '../components/CoverPeriod'
 import { CoverSummary } from '../components/CoverSummary'
 import { ExclusionNote } from '../components/ExclusionNote'
@@ -88,11 +89,12 @@ function AcceptanceForm({
   onAccept,
   onEdit,
 }: AcceptanceFormProps) {
-  const { register, handleSubmit, formState } = useForm({
+  const { register, handleSubmit, formState, control } = useForm({
     defaultValues: { answersAreRight: false, acceptsQuote: false },
     resolver: zodResolver(agreementSchema),
   })
   const { answersAreRight, acceptsQuote } = formState.errors
+  const isComplete = useIsComplete(control, agreementSchema)
   const price = formatPounds(monthlyPrice)
   const total = formatPounds(paymentPlan(monthlyPrice).total)
 
@@ -156,7 +158,12 @@ function AcceptanceForm({
           </Button>
         }
       >
-        <Button type="submit" size="lg" className="text-base">
+        <Button
+          type="submit"
+          size="lg"
+          className="text-base"
+          aria-disabled={!isComplete}
+        >
           Accept and go to payment
           <ArrowRightIcon aria-hidden />
         </Button>
