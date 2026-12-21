@@ -90,6 +90,9 @@ test('3 employees has no online price until it is corrected', async () => {
   await saveEmployees(user, '3')
   await priceHeading('We can’t offer an online quote for these details')
   expect(screen.getByText(/online quote for 3 employees/)).toBeVisible()
+  expect(
+    screen.getByText(/For this demo, you can use 2 or 4 employees/),
+  ).toBeVisible()
   await expectAccessible(container)
   await saveEmployees(user, '4')
   await priceHeading('Your price')

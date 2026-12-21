@@ -16,6 +16,8 @@ const monthlyPrices = new Map([
   [4, 82],
 ])
 
+const pricedEmployees = [...monthlyPrices.keys()].join(' or ')
+
 /** `answersKey` ties a quote to the exact answers it was made from. */
 export const quoteSchema = z.discriminatedUnion('status', [
   z.object({ status: z.literal('idle') }),
@@ -114,7 +116,7 @@ export function unmetRules(answers: Answers): UnmetRule[] {
   if (!monthlyPrices.has(Number(answers.employees))) {
     unmet.push({
       step: 'details',
-      reason: `We don’t currently have an online quote for ${countEmployees(Number(answers.employees))}.`,
+      reason: `We don’t currently have an online quote for ${countEmployees(Number(answers.employees))}. For this demo, you can use ${pricedEmployees} employees.`,
     })
   }
   if (answers.claims !== 'none') {
