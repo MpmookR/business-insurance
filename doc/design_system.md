@@ -44,6 +44,8 @@ The values live in [`src/index.css`](../src/index.css), the source of truth. Thi
 | `pink` | `#FBA49A` | Fill only, with black text |
 | `lime` | `#D5DF7E` | Fill only, with black text |
 | `amber` | `#F2B134` | "Needs attention" in the step list. Fill only, with a black "!" and outline |
+| `amber-tint` | `#FEF3DC` | The soft box behind what isn't covered, with black text |
+| `amber-dark` | `#8A5A00` | The icon in that box |
 | `disabled-bg` | `#E9E7D6` | Disabled controls |
 | `selection-start` | `#1F5FD1` | Selected text only, before it fades to red |
 
@@ -128,7 +130,7 @@ Build each component when a screen first needs it, and add it here.
 ## States
 
 - Errors use an icon and a message, never colour alone.
-- Anything that isn't covered uses the warning triangle, on every page. It's filled amber with a black outline, and has no coloured box, so it doesn't look like an error.
+- Anything that isn't covered sits in a soft amber box with a thin line icon, so it's easy to find but doesn't look like an error. The icon is an "i", and a triangle on review and accept, the last check before buying.
 - Steps: an empty circle (not started), a green tick (done), or amber with "!" (needs attention). Warn only about a step the customer has visited and left unfinished.
 - Other states: TODO
 

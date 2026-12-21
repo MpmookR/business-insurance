@@ -24,6 +24,7 @@
  *   black on pink        10.9:1
  *   black on lime        14.7:1
  *   black on amber       11.1:1   "needs attention"
+ *   amber-dark on amber-tint  5.4:1   the icon beside what isn't covered
  *
  * Pink (1.9:1), amber (1.9:1) and lime (1.4:1) disappear against cream. Use them
  * as fills with black text, never as text, icons or the only edge of a control.
@@ -47,6 +48,8 @@
   --color-pink: #fba49a;
   --color-lime: #d5df7e;
   --color-amber: #f2b134;
+  --color-amber-tint: #fef3dc;
+  --color-amber-dark: #8a5a00;
   --color-disabled-bg: #e9e7d6;
 
   /* Where the text selection starts before it fades to red. White on it: 5.8:1. */
