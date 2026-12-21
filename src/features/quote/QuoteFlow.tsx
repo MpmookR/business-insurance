@@ -74,7 +74,11 @@ function JourneyScreen({
   const Screen = screens[view]
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[16rem_1fr] lg:gap-16">
-      <nav aria-label="Progress">
+      <nav
+        aria-label="Progress"
+        // Follows the page only when the whole list fits on the screen.
+        className="lg:[@media(min-height:44rem)]:sticky lg:[@media(min-height:44rem)]:top-10"
+      >
         <div className="-ml-2 hidden lg:block">
           <StepList draft={state} view={view} onOpen={onOpen} />
         </div>
@@ -84,8 +88,8 @@ function JourneyScreen({
       </nav>
       <motion.div
         key={view}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 0.25, ease: 'easeOut' }}
         className="max-w-3xl min-w-0"
       >

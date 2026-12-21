@@ -8,7 +8,7 @@ export function ActivityScreen() {
   return (
     <StepForm
       step="activity"
-      title="What kind of business do you run?"
+      title="What does your business do?"
       intro="Search, then pick the closest match."
     >
       <StepFields step="activity" />
@@ -18,7 +18,11 @@ export function ActivityScreen() {
 
 export function BusinessScreen() {
   return (
-    <StepForm step="business" title="Tell us about your business">
+    <StepForm
+      step="business"
+      title="Tell us about your business"
+      intro="We’ll use these details to work out your quote."
+    >
       <StepFields step="business" />
     </StepForm>
   )

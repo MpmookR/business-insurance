@@ -29,6 +29,7 @@ const statusText: Record<StepStatus, string> = {
   attention: ', needs attention',
 }
 
+/** Every step always shows, so the list keeps its shape between screens. */
 export function StepList({ draft, view, onOpen }: StepListProps) {
   return (
     <ol className="grid gap-3">
@@ -46,9 +47,9 @@ export function StepList({ draft, view, onOpen }: StepListProps) {
               onClick={() => entry && onOpen(entry)}
             >
               <StatusCircle
-                // The steps below already say what the current stage needs.
+                // The steps below already say what a longer stage needs.
                 status={
-                  isCurrent && status === 'attention' && stage.views.length > 1
+                  status === 'attention' && stage.views.length > 1
                     ? 'todo'
                     : status
                 }
@@ -59,7 +60,7 @@ export function StepList({ draft, view, onOpen }: StepListProps) {
               {stage.title}
               <span className="sr-only">{statusText[status]}</span>
             </StepButton>
-            {isCurrent && stage.views.length > 1 && (
+            {stage.views.length > 1 && (
               <ul className="ml-6 grid border-l pl-2">
                 {stage.views.map((item) => {
                   const itemStatus = viewStatus(draft, item, view)

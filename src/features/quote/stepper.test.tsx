@@ -26,7 +26,7 @@ test('opens any step already reached and keeps later ones locked', async () => {
   expect(step('A few more details')).toBeDisabled()
 
   await user.click(step('Your business, done'))
-  await heading('What kind of business do you run?')
+  await heading('What does your business do?')
   await user.click(step('Contact, done'))
   await heading('Who should we contact?')
   await expectAccessible(container)

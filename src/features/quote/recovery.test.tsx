@@ -64,7 +64,7 @@ test('starting again needs confirming, then clears the draft', async () => {
 
   await user.click(button('Start a new application'))
   await user.click(button('Delete and start again'))
-  await heading('What kind of business do you run?')
+  await heading('What does your business do?')
   expect(screen.getByRole('combobox')).toHaveValue('')
   expect(storage.load()).toBeNull()
 })

@@ -7,7 +7,7 @@ test('a new visitor starts on the first question', () => {
   render(<App />)
 
   expect(
-    screen.getByRole('heading', { name: 'What kind of business do you run?' }),
+    screen.getByRole('heading', { name: 'What does your business do?' }),
   ).toBeVisible()
   expect(screen.queryByText('Saved')).not.toBeInTheDocument()
 })

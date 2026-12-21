@@ -15,7 +15,7 @@ test('goes from the first question to an £82 policy', async () => {
   const type = (label: string, text: string) =>
     user.type(screen.getByLabelText(label), text)
 
-  await heading('What kind of business do you run?')
+  await heading('What does your business do?')
   await next()
   expect(
     screen.getByText('Choose the type of business from the list'),
