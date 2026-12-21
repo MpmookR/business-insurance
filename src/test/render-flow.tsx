@@ -39,7 +39,8 @@ export function renderFlow(
   const user = userEvent.setup()
   const view = render(
     <QuoteProvider
-      quoteService={new SimulatedQuoteService(20)}
+      // Long enough to check the "working it out" stage on a busy computer.
+      quoteService={new SimulatedQuoteService(200)}
       purchaseService={purchaseService}
       draftStorage={storage}
     >
