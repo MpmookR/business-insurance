@@ -14,6 +14,7 @@ import { CheckboxField } from './CheckboxField'
 import { ChoiceField } from './ChoiceField'
 import { CoverCard } from './CoverCard'
 import { FieldError } from './FieldError'
+import { MoneyField } from './MoneyField'
 import { TextField } from './TextField'
 
 const fieldsByStep = {
@@ -161,11 +162,9 @@ function CoverFields() {
       </fieldset>
       <div className="grid gap-6 sm:grid-cols-2">
         {equipment && (
-          <TextField
+          <MoneyField
             name="equipmentAmount"
             label="How much equipment cover do you need?"
-            prefix="£"
-            inputMode="numeric"
           />
         )}
         <TextField
@@ -187,12 +186,10 @@ function DetailsFields() {
         label="How many employees do you have?"
         inputMode="numeric"
       />
-      <TextField
+      <MoneyField
         name="turnover"
         label="What is your yearly turnover?"
         hint="Turnover is everything your business takes in a year, before costs."
-        prefix="£"
-        inputMode="numeric"
       />
       <ChoiceField
         name="claims"

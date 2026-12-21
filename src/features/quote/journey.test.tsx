@@ -64,7 +64,10 @@ test('goes from the first question to an £82 policy', async () => {
 
   await heading('A few more details')
   await type('How many employees do you have?', '2')
-  await type('What is your yearly turnover?', '180,000')
+  await type('What is your yearly turnover?', '180000')
+  expect(screen.getByLabelText('What is your yearly turnover?')).toHaveValue(
+    '180,000',
+  )
   await user.click(screen.getByLabelText('No'))
   await expectAccessible(container)
   await next()

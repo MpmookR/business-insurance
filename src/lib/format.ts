@@ -22,6 +22,24 @@ export function parsePounds(text: string) {
   return /^\d+$/.test(digits) ? Number(digits) : NaN
 }
 
+/**
+ * Adds thousands commas as someone types an amount, keeping the cursor
+ * after the same digit. Anything that isn't a digit is dropped.
+ */
+export function groupThousands(text: string, caret = text.length) {
+  const digitsBeforeCaret = text.slice(0, caret).replace(/\D/g, '').length
+  const digits = text.replace(/\D/g, '')
+  const grouped = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+
+  let seen = 0
+  let position = 0
+  while (position < grouped.length && seen < digitsBeforeCaret) {
+    if (/\d/.test(grouped[position])) seen += 1
+    position += 1
+  }
+  return { text: grouped, caret: position }
+}
+
 /** A policy lasts a year, so it ends the day before its anniversary. */
 export function policyEndDate(startDate: string) {
   const end = new Date(`${startDate}T00:00:00Z`)
