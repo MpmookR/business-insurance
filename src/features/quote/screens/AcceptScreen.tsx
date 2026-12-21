@@ -4,10 +4,11 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
 import { Button } from '@/components/ui/button'
-import { formatDate, formatPounds, policyEndDate } from '@/lib/format'
+import { formatPounds } from '@/lib/format'
 
 import { ActionRow } from '../components/ActionRow'
 import { Checkbox } from '../components/Checkbox'
+import { CoverPeriod } from '../components/CoverPeriod'
 import { CoverSummary } from '../components/CoverSummary'
 import { ExclusionNote } from '../components/ExclusionNote'
 import { FieldError } from '../components/FieldError'
@@ -27,9 +28,9 @@ export function AcceptScreen() {
   return (
     <div className="grid gap-10">
       <div className="grid gap-3">
-        <ScreenHeading>Check and accept your quote</ScreenHeading>
+        <ScreenHeading>Review and accept your quote</ScreenHeading>
         <p className="text-lg text-muted-foreground">
-          This is what you’ll be buying. You pay on the next page.
+          Check your cover and payment details before continuing.
         </p>
       </div>
       {acceptance?.isCurrent === false && (
@@ -48,10 +49,10 @@ export function AcceptScreen() {
         <h2 id="cover-title" className="font-serif text-3xl font-semibold">
           What you’ll get
         </h2>
-        <p>
-          Cover for {answers.businessName} from {formatDate(answers.startDate)}{' '}
-          to {formatDate(policyEndDate(answers.startDate))}.
-        </p>
+        <div>
+          <p className="text-xl font-semibold">{answers.businessName}</p>
+          <CoverPeriod startDate={answers.startDate} />
+        </div>
         <CoverSummary answers={answers} />
       </section>
       <ExclusionNote />

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { ActionRow } from '../components/ActionRow'
+import { CoverPeriod } from '../components/CoverPeriod'
 import { CoverSummary } from '../components/CoverSummary'
 import { DetailList } from '../components/DetailList'
 import { EditableSection } from '../components/EditableSection'
@@ -57,7 +58,10 @@ export function QuoteScreen() {
         title="What you’re covered for"
         heading="h2"
       >
-        <CoverSummary answers={answers} />
+        <div className="grid gap-4">
+          <CoverPeriod startDate={answers.startDate} />
+          <CoverSummary answers={answers} />
+        </div>
       </EditableSection>
       <ExclusionNote />
       <section aria-labelledby="answers-title" className="grid gap-4">

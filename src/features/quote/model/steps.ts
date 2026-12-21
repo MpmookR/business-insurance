@@ -40,7 +40,7 @@ export const viewTitles: Record<View, string> = {
   cover: 'Choose your cover',
   details: 'A few more details',
   quote: 'Your quote',
-  accept: 'Check and accept',
+  accept: 'Review and accept',
   pay: 'Pay',
   confirmation: 'Your policy',
 }

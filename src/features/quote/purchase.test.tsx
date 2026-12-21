@@ -46,7 +46,7 @@ test('the quote cannot be accepted without confirming the details', async () => 
   await user.click(
     screen.getAllByRole('button', { name: /Continue at £82/ })[0],
   )
-  await heading('Check and accept your quote')
+  await heading('Review and accept your quote')
   await user.click(button('Accept and go to payment'))
   expect(screen.getByText(/Confirm your answers are right/)).toBeVisible()
   expect(screen.getByText(/Accept the quote to continue/)).toBeVisible()
@@ -71,7 +71,7 @@ test('any edit after accepting asks the customer to accept again', async () => {
   await user.click(
     screen.getAllByRole('button', { name: /Continue at £82/ })[0],
   )
-  await heading('Check and accept your quote')
+  await heading('Review and accept your quote')
   expect(screen.getByText(/please accept again/)).toBeVisible()
   expect(screen.getByLabelText(/I accept this quote/)).not.toBeChecked()
 })

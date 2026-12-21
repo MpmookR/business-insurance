@@ -76,8 +76,8 @@ test('goes from the first question to an £82 policy', async () => {
   expect(screen.queryByText('£65')).not.toBeInTheDocument()
   await priceHeading('Your price')
   expect(screen.getByText('£65')).toBeVisible()
-  expect(screen.getByText('Up to £1,000,000')).toBeVisible()
-  expect(screen.getByText('Up to £15,000')).toBeVisible()
+  expect(screen.getByText('£1,000,000')).toBeVisible()
+  expect(screen.getByText('£15,000')).toBeVisible()
   expect(screen.getByText('£250')).toBeVisible()
   expect(
     screen.getByRole('heading', { name: 'What isn’t covered' }),
@@ -96,7 +96,7 @@ test('goes from the first question to an £82 policy', async () => {
     screen.getAllByRole('button', { name: 'Continue at £82 a month' })[0],
   )
 
-  await heading('Check and accept your quote')
+  await heading('Review and accept your quote')
   expect(screen.getByText('£984')).toBeVisible()
   await user.click(screen.getByLabelText(/We have 4 employees/))
   await user.click(screen.getByLabelText(/I accept this quote at £82 a month/))

@@ -1,69 +1,82 @@
 import type { ReactNode } from 'react'
 
-import { formatDate, formatPounds, parsePounds } from '@/lib/format'
+import { formatPounds, parsePounds } from '@/lib/format'
 
 import type { Answers } from '../model/answers'
 import { EQUIPMENT_EXCESS, LIABILITY_LIMIT } from '../model/quote'
 
-/** What is covered, up to how much, and the excess, in everyday words. */
+/** Each cover on the left, how much it pays on the right. */
 export function CoverSummary({ answers }: { answers: Answers }) {
   return (
-    <dl className="rounded-xl border bg-white px-6">
+    <ul className="rounded-xl border bg-white px-6 sm:px-8">
       {answers.liability && (
-        <CoverRow
+        <CoverItem
           protects="Your customers"
           term="Public liability"
-          value={`Up to ${formatPounds(LIABILITY_LIMIT)}`}
-        >
-          Helps if someone says your business hurt them or damaged their
-          property.
-        </CoverRow>
+          limit={LIABILITY_LIMIT}
+          explanation="Helps protect your business against claims for injury or damage to someone’s property."
+        />
       )}
       {answers.equipment && (
-        <CoverRow
+        <CoverItem
           protects="Your equipment"
           term="Business equipment"
-          value={`Up to ${formatPounds(parsePounds(answers.equipmentAmount))}`}
+          limit={parsePounds(answers.equipmentAmount)}
+          explanation="Helps repair or replace equipment following insured damage."
         >
-          Helps repair or replace your equipment.
-        </CoverRow>
+          <EquipmentExcess />
+        </CoverItem>
       )}
-      {answers.equipment && (
-        <CoverRow
-          protects="What you pay first"
-          term="Equipment excess"
-          value={formatPounds(EQUIPMENT_EXCESS)}
-        >
-          The part you pay on each equipment claim.
-        </CoverRow>
-      )}
-      <CoverRow
-        protects="Your start date"
-        term="When cover begins"
-        value={formatDate(answers.startDate)}
-      />
-    </dl>
+    </ul>
   )
 }
 
-interface CoverRowProps {
+interface CoverItemProps {
   protects: string
   term: string
-  value: string
+  limit: number
+  explanation: string
   children?: ReactNode
 }
 
-function CoverRow({ protects, term, value, children }: CoverRowProps) {
+function CoverItem({
+  protects,
+  term,
+  limit,
+  explanation,
+  children,
+}: CoverItemProps) {
   return (
-    <div className="grid gap-x-6 gap-y-2 border-b py-5 last:border-b-0 sm:grid-cols-[14rem_1fr]">
-      <dt>
-        <span className="block font-semibold">{protects}</span>
-        <span className="text-muted-foreground">{term}</span>
-      </dt>
-      <dd className="grid gap-1">
-        <span className="text-xl font-semibold">{value}</span>
-        {children && <span>{children}</span>}
-      </dd>
+    <li className="grid gap-4 border-b border-disabled-bg py-6 last:border-b-0">
+      <div className="grid gap-x-6 gap-y-2 sm:flex sm:justify-between">
+        <div>
+          <h3 className="font-serif text-2xl font-semibold">{protects}</h3>
+          <p className="text-muted-foreground">{term}</p>
+        </div>
+        <p className="sm:text-right">
+          <span className="block text-muted-foreground">Cover up to</span>{' '}
+          <strong className="text-2xl font-semibold text-green-dark">
+            {formatPounds(limit)}
+          </strong>
+        </p>
+      </div>
+      <p>{explanation}</p>
+      {children}
+    </li>
+  )
+}
+
+/** The same size as the limits, because it's money the customer pays. */
+function EquipmentExcess() {
+  return (
+    <div className="grid gap-1 rounded-xl bg-green-light p-5">
+      <p className="flex flex-wrap items-baseline justify-between gap-x-6 font-semibold">
+        <span className="text-lg">Equipment excess</span>{' '}
+        <strong className="text-2xl font-semibold">
+          {formatPounds(EQUIPMENT_EXCESS)}
+        </strong>
+      </p>
+      <p>The amount you pay towards each equipment claim.</p>
     </div>
   )
 }

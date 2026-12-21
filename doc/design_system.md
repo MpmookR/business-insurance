@@ -37,7 +37,7 @@ The values live in [`src/index.css`](../src/index.css), the source of truth. Thi
 | `black` | `#000000` | Main text, borders, hard shadow |
 | `muted-ink` | `#5C5A4F` | Secondary text |
 | `green` | `#187C26` | Main actions, with white text |
-| `green-dark` | `#0E4F17` | Bottom edge of buttons |
+| `green-dark` | `#0E4F17` | Bottom edge of buttons, and the key amounts: what's due today and the cover limits |
 | `green-light` | `#EEF6E1` | Soft green fill |
 | `red` | `#C4381D` | Highlight pills and stamps only, never main actions |
 | `red-tint` | `#FFF1EE` | Soft red fill |
@@ -95,8 +95,11 @@ Build each component when a screen first needs it, and add it here.
 | CoverCount | How many covers are selected, beside the intro on the cover step |
 | CoverDetailsDialog | The information button on a cover card and the overlay it opens. Fills the screen on a phone |
 | PreviousQuote | The old price, crossed out and marked "No longer valid" |
+| PaymentPlan | What's due today, largest and in dark green, then the payments left, fees and the yearly total |
+| CoverSummary | Each cover with its limit on the right. The excess is the same size, in a soft green box |
+| CoverPeriod | The first and last day of cover |
 | ReadyPrice | The price, how much it changed, then short labelled facts: why, the cover limits and the dates. The change is large and black, never red, so a higher price doesn't look like an error |
-| ExclusionNote | A short note on what isn't covered, for the cover step, quote, check and accept, and policy pages. Information only, so no checkbox |
+| ExclusionNote | A short note on what isn't covered, for the cover step, quote, review and accept, and policy pages. Information only, so no checkbox |
 | Notice | Messages and errors, always with an icon and text. Not for exclusions, which aren't something to fix |
 | SaveIndicator | Shows whether answers are saving, saved or couldn’t be saved |
 | DemoControls | Resetting the prototype, and how to see a payment fail |
