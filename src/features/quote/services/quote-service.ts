@@ -5,9 +5,12 @@ export interface QuoteService {
   requestQuote(answers: Answers): Promise<Rating>
 }
 
-/** Stands in for a pricing API. Repeat requests share one quote. */
+/**
+ * Stands in for a pricing API. Requests made while one is running share it.
+ * Later ones are worked out again, so every change shows its progress.
+ */
 export class SimulatedQuoteService implements QuoteService {
-  private readonly quotes = new Map<string, Promise<Rating>>()
+  private readonly running = new Map<string, Promise<Rating>>()
   private readonly delayMs: number
 
   constructor(delayMs = 2200) {
@@ -16,11 +19,13 @@ export class SimulatedQuoteService implements QuoteService {
 
   requestQuote(answers: Answers) {
     const key = answersKey(answers)
-    const existing = this.quotes.get(key)
+    const existing = this.running.get(key)
     if (existing) return existing
 
     const quote = this.generate(answers)
-    this.quotes.set(key, quote)
+    const finish = () => this.running.delete(key)
+    this.running.set(key, quote)
+    quote.then(finish, finish)
     return quote
   }
 

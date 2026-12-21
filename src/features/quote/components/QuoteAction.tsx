@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import { formatPounds } from '@/lib/format'
 
 import type { Quote } from '../model/quote'
-import { ActionRow } from './ActionRow'
 
 interface QuoteActionProps {
   quote: Quote
@@ -28,17 +27,15 @@ export function QuoteAction({
     )
   }
   return (
-    <ActionRow>
-      <Button
-        size="lg"
-        className="text-base"
-        onClick={quote.status === 'ready' ? onContinue : onRequest}
-      >
-        {quote.status === 'ready'
-          ? `Continue at ${formatPounds(quote.monthlyPrice)} a month`
-          : 'Get my price'}
-        <ArrowRightIcon aria-hidden />
-      </Button>
-    </ActionRow>
+    <Button
+      size="lg"
+      className="text-base"
+      onClick={quote.status === 'ready' ? onContinue : onRequest}
+    >
+      {quote.status === 'ready'
+        ? `Continue at ${formatPounds(quote.monthlyPrice)} a month`
+        : 'Get my price'}
+      <ArrowRightIcon aria-hidden />
+    </Button>
   )
 }

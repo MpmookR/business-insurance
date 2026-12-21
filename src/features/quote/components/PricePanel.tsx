@@ -6,7 +6,6 @@ import { cn } from '@/lib/utils'
 
 import type { Answers } from '../model/answers'
 import { countEmployees, type PreviousPrice, type Quote } from '../model/quote'
-import { ActionRow } from './ActionRow'
 import { Notice } from './Notice'
 import { ReadyPrice } from './ReadyPrice'
 
@@ -118,11 +117,9 @@ function describe(
               All your answers are saved, so you can try again now.
             </Notice>
             {outOfDate}
-            <ActionRow>
-              <Button size="lg" className="text-base" onClick={onRequest}>
-                Try again
-              </Button>
-            </ActionRow>
+            <Button size="lg" className="text-base" onClick={onRequest}>
+              Try again
+            </Button>
           </>
         ),
       }

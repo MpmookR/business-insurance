@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { ActionRow } from '../components/ActionRow'
 import { CoverSummary } from '../components/CoverSummary'
 import { DetailList } from '../components/DetailList'
 import { EditableSection } from '../components/EditableSection'
@@ -73,7 +74,9 @@ export function QuoteScreen() {
           ))}
         </div>
       </section>
-      {action}
+      {quote.status === 'ready' || quote.status === 'idle' ? (
+        <ActionRow>{action}</ActionRow>
+      ) : null}
     </div>
   )
 }

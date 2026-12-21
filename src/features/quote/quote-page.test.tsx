@@ -114,3 +114,18 @@ test('not trading yet turns off the year, without losing it', async () => {
   await user.click(button('Save changes'))
   await priceHeading('Your price')
 })
+
+test('changing back to an earlier answer shows the price being worked out', async () => {
+  const { user } = await renderQuote()
+  for (const [employees, price] of [
+    ['4', '£82'],
+    ['2', '£65'],
+    ['4', '£82'],
+  ]) {
+    await saveEmployees(user, employees)
+    await priceHeading('Updating your price')
+    await priceHeading('Your price')
+    const panel = within(screen.getByRole('region', { name: 'Your price' }))
+    expect(panel.getByText(price)).toBeVisible()
+  }
+})
