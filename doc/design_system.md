@@ -89,6 +89,7 @@ Build each component when a screen first needs it, and add it here.
 | TextField, ChoiceField, CheckboxField | Label, hint, control and error together |
 | ActivitySearch | The first question, with its list of activities |
 | CoverCard | Choosing a cover: what it protects, the term, limit and excess |
+| CoverDetailsDialog | The information button on a cover card and the overlay it opens. Fills the screen on a phone |
 | NotIncluded | What the quote doesn't cover. Information only, so no checkbox |
 | Notice | Exclusions and errors, always with an icon and text |
 | SaveIndicator | Shows whether answers are saving, saved or couldn’t be saved |

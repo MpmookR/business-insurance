@@ -1,0 +1,160 @@
+import {
+  CircleCheckIcon,
+  CircleXIcon,
+  InfoIcon,
+  type LucideIcon,
+  XIcon,
+} from 'lucide-react'
+import { type ReactNode, useId } from 'react'
+
+import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+import { cn } from '@/lib/utils'
+
+import type { CoverDetails } from '../model/cover-details'
+
+interface CoverDetailsDialogProps {
+  details: CoverDetails
+  image: string
+  limit: string
+  className?: string
+}
+
+/** An information button that opens a longer explanation of one cover. */
+export function CoverDetailsDialog({
+  details,
+  image,
+  limit,
+  className,
+}: CoverDetailsDialogProps) {
+  const { title, summary, story, limitNote, covered, notCovered } = details
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          className={cn('rounded-full', className)}
+        >
+          <InfoIcon aria-hidden className="size-6" />
+          <span className="sr-only">More about {title.toLowerCase()}</span>
+        </Button>
+      </DialogTrigger>
+      <DialogContent
+        showCloseButton={false}
+        className="flex max-h-dvh flex-col overflow-hidden border bg-background p-0 text-base max-sm:h-dvh max-sm:max-w-none max-sm:rounded-none max-sm:border-0 sm:max-h-[90dvh] sm:max-w-2xl"
+      >
+        {/* Scrolls inside the rounded corners, so the scrollbar is clipped. */}
+        <div className="overflow-y-auto">
+          <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-background py-2 pr-3 pl-6 sm:pl-8">
+            <p className="text-muted-foreground">Cover details</p>
+            <DialogClose asChild>
+              <Button type="button" variant="ghost" size="icon">
+                <XIcon aria-hidden className="size-6" />
+                <span className="sr-only">Close</span>
+              </Button>
+            </DialogClose>
+          </div>
+          <div className="grid gap-8 px-6 pb-8 sm:px-8">
+            <div className="grid gap-3">
+              <DialogTitle className="font-serif text-3xl leading-tight font-semibold">
+                {title}
+              </DialogTitle>
+              <DialogDescription className="text-lg">
+                {summary}
+              </DialogDescription>
+            </div>
+            <div className="grid gap-4">
+              {/* Decorative: the story below it says what matters. */}
+              <img
+                src={image}
+                alt=""
+                className="aspect-video w-full rounded-xl border object-cover"
+              />
+              <div className="grid gap-1">
+                <h3 className="text-xl font-semibold">{story.title}</h3>
+                <p>{story.text}</p>
+              </div>
+            </div>
+            <div className="grid gap-1 rounded-xl bg-green-light p-6">
+              <h3 className="font-medium">Your cover limit</h3>
+              <p className="text-3xl font-semibold">{limit}</p>
+              <p>{limitNote}</p>
+            </div>
+            <DetailSection title="What could be covered?">
+              {covered.map((item) => (
+                <IconRow
+                  key={item.title}
+                  Icon={CircleCheckIcon}
+                  iconClass="text-green"
+                >
+                  <span className="font-semibold">{item.title}</span>
+                  <span className="block">{item.example}</span>
+                </IconRow>
+              ))}
+            </DetailSection>
+            <DetailSection title="What’s not covered?">
+              {notCovered.map((item) => (
+                <IconRow key={item} Icon={CircleXIcon} iconClass="text-red">
+                  {item}
+                </IconRow>
+              ))}
+            </DetailSection>
+            <p className="text-muted-foreground">
+              These are examples only. What’s covered depends on the policy
+              terms and exclusions.
+            </p>
+            <DialogClose asChild>
+              <Button type="button" size="lg" className="text-base">
+                Got it, back to my cover
+              </Button>
+            </DialogClose>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function DetailSection({
+  title,
+  children,
+}: {
+  title: string
+  children: ReactNode
+}) {
+  const id = useId()
+  return (
+    <section aria-labelledby={id} className="grid gap-4">
+      <h3 id={id} className="font-serif text-2xl font-semibold">
+        {title}
+      </h3>
+      <ul className="grid gap-4">{children}</ul>
+    </section>
+  )
+}
+
+function IconRow({
+  Icon,
+  iconClass,
+  children,
+}: {
+  Icon: LucideIcon
+  iconClass: string
+  children: ReactNode
+}) {
+  return (
+    <li className="flex gap-3">
+      <Icon aria-hidden className={cn('mt-0.5 size-5 shrink-0', iconClass)} />
+      <div>{children}</div>
+    </li>
+  )
+}
