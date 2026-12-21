@@ -47,7 +47,7 @@ function CoverItem({
   children,
 }: CoverItemProps) {
   return (
-    <li className="grid gap-4 border-b border-disabled-bg py-6 last:border-b-0">
+    <li className="grid gap-4 border-b py-6 last:border-b-0">
       <div className="grid gap-x-6 gap-y-2 sm:flex sm:justify-between">
         <div>
           <h3 className="font-serif text-2xl font-semibold">{protects}</h3>

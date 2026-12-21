@@ -18,7 +18,7 @@ export function PaymentPlan({ monthlyPrice }: { monthlyPrice: number }) {
           </span>
         </dd>
       </div>
-      <div className="flex items-baseline justify-between gap-6 border-t border-disabled-bg pt-5 text-lg">
+      <div className="flex items-baseline justify-between gap-6 border-t pt-5 text-lg">
         <dt>{plan.paymentsLeft} remaining monthly payments</dt>
         <dd className="shrink-0 font-semibold">
           {formatPounds(monthlyPrice)} each
@@ -28,7 +28,7 @@ export function PaymentPlan({ monthlyPrice }: { monthlyPrice: number }) {
         <dt>Additional fees</dt>
         <dd className="font-medium">{formatPounds(0)}</dd>
       </div>
-      <div className="flex items-baseline justify-between gap-6 border-t border-disabled-bg py-5 font-semibold">
+      <div className="flex items-baseline justify-between gap-6 border-t py-5 font-semibold">
         <dt className="text-lg">Total annual cost</dt>
         <dd className="text-2xl">{formatPounds(plan.total)}</dd>
       </div>
