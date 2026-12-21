@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 
 import type { Answers } from '../model/answers'
 import type { PreviousPrice, Quote } from '../model/quote'
+import { quoteFailure } from '../model/quote-failure'
 import { quoteHelp } from '../model/quote-help'
 import { Notice } from './Notice'
 import { PreviousQuote } from './PreviousQuote'
@@ -106,25 +107,26 @@ function describe(
         ),
       }
     }
-    case 'failed':
+    case 'failed': {
+      const failure = quoteFailure(quote.reason, answers, previousPrice)
       return {
-        title: 'We couldn’t finish your quote',
-        announcement: 'We couldn’t finish your quote. You can try again.',
+        title: failure.title,
+        announcement: `${failure.title}. You can try again.`,
         body: (
           <>
-            <Notice tone="error" title="You don’t have an up-to-date price">
-              {quote.reason === 'interrupted'
-                ? 'The page closed while we were working it out.'
-                : 'Something went wrong on our side.'}{' '}
-              All your answers are saved, so you can try again now.
+            <Notice tone="error" title={failure.cause}>
+              {failure.reassurance}
             </Notice>
-            {outOfDate}
+            {previousPrice && failure.nextStep && (
+              <PreviousQuote {...previousPrice} note={failure.nextStep} />
+            )}
             <Button size="lg" className="text-base" onClick={onRequest}>
               Try again
             </Button>
           </>
         ),
       }
+    }
     case 'unavailable': {
       const help = quoteHelp(answers)
       const title = help?.title ?? 'We can’t offer an online quote'

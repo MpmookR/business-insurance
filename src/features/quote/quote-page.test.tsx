@@ -78,8 +78,9 @@ test('a failed recalculation keeps the correction and blocks the old price', asy
   const { user } = await renderQuote()
   await failNextQuote(user)
   await saveEmployees(user, '4')
-  await priceHeading('We couldn’t finish your quote')
+  await priceHeading('Sorry, we couldn’t update your quote')
   expect(screen.getByText('No longer valid')).toBeVisible()
+  expect(screen.getByText(/new price for 4 employees/)).toBeVisible()
   expect(storage.load()?.answers.employees).toBe('4')
   expect(
     screen.queryByRole('button', { name: /Continue at/ }),

@@ -3,8 +3,16 @@ import { formatPounds } from '@/lib/format'
 
 import { countEmployees, type PreviousPrice } from '../model/quote'
 
+interface PreviousQuoteProps extends PreviousPrice {
+  note?: string
+}
+
 /** The old price, clearly marked as one that can't be bought. */
-export function PreviousQuote({ monthlyPrice, employees }: PreviousPrice) {
+export function PreviousQuote({
+  monthlyPrice,
+  employees,
+  note = 'Your previous price is no longer available because your details or cover have changed.',
+}: PreviousQuoteProps) {
   return (
     <div className="mt-2 grid gap-3 border-t pt-5 text-muted-foreground">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
@@ -18,10 +26,7 @@ export function PreviousQuote({ monthlyPrice, employees }: PreviousPrice) {
           No longer valid
         </Badge>
       </div>
-      <p>
-        Your previous price is no longer available because your details or cover
-        have changed.
-      </p>
+      <p>{note}</p>
     </div>
   )
 }

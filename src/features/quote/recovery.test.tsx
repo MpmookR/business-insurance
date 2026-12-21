@@ -74,7 +74,7 @@ test('a failed quote shows no price, keeps the answers and can be retried', asyn
   await user.click(button('Continue application'))
   await failNextQuote(user)
   await user.click(screen.getAllByRole('button', { name: 'Get my price' })[0])
-  await priceHeading('We couldn’t finish your quote')
+  await priceHeading('Sorry, we couldn’t get your quote')
   expect(screen.queryByText('£65')).not.toBeInTheDocument()
   expect(storage.load()?.answers).toEqual(willowBakery)
   await expectAccessible(container)
