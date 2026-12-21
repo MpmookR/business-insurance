@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource/caveat';
+@import '@fontsource/anton';
+
+/* No dark theme. This stops shadcn's `dark:` classes following the system setting. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * DESIGN TOKENS: the single source of truth for colour, type, radii and shadow.
+ *
+ * Contrast (WCAG 2.2 AA needs 4.5:1 for text, 3:1 for large text and UI):
+ *   white on green        5.3:1   main actions
+ *   white on green-dark   9.8:1   main action hover
+ *   green on cream        5.2:1
+ *   white on red          5.3:1   highlight pills and stamps
+ *   red on cream          5.3:1
+ *   red on red-tint       4.9:1   the tightest pair; don't lighten the red
+ *   muted-ink on cream    6.8:1   secondary text
+ *   black on pink        10.9:1
+ *   black on lime        14.7:1
+ *
+ * Pink (1.9:1) and lime (1.4:1) disappear against cream. Use them as fills
+ * with black text, never as text, icons or the only edge of a control.
+ */
+@theme {
+  /* Remove Tailwind's default palette, so only the colours below exist. */
+  --color-*: initial;
+
+  --color-cream: #fffeee;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-muted-ink: #5c5a4f;
+
+  --color-green: #187c26;
+  --color-green-dark: #0e4f17;
+  --color-green-light: #eef6e1;
+
+  --color-red: #c4381d;
+  --color-red-tint: #fff1ee;
+
+  --color-pink: #fba49a;
+  --color-lime: #d5df7e;
+  --color-disabled-bg: #e9e7d6;
+
+  --font-serif: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-display: 'Anton', Impact, sans-serif;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-4xl: 1.625rem;
+
+  --shadow-hard: 6px 6px 0 var(--color-black);
+}
+
+/* shadcn/ui's semantic names, pointed at the palette above. */
+:root {
+  --radius: var(--radius-lg);
+
+  --background: var(--color-cream);
+  --foreground: var(--color-black);
+  --card: var(--color-white);
+  --card-foreground: var(--color-black);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-black);
+
+  --primary: var(--color-green);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-lime);
+  --secondary-foreground: var(--color-black);
+  --muted: var(--color-green-light);
+  --muted-foreground: var(--color-muted-ink);
+  --accent: var(--color-green-light);
+  --accent-foreground: var(--color-black);
+  --destructive: var(--color-red);
+
+  --border: var(--color-black);
+  --input: var(--color-black);
+  --ring: var(--color-black);
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+
+  ::selection {
+    background-color: var(--color-red);
+    color: var(--color-white);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
