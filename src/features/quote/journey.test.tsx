@@ -53,7 +53,9 @@ test('goes from the first question to an £82 policy', async () => {
   await user.click(screen.getByRole('checkbox', { name: /Public liability/ }))
   await user.click(screen.getByRole('checkbox', { name: /Business equipment/ }))
   expect(screen.getByText('2 covers selected')).toBeVisible()
-  expect(screen.getByText(/This is called stock spoilage/)).toBeVisible()
+  expect(
+    screen.getByText(/your ingredients or baked goods go off/),
+  ).toBeVisible()
   await expectAccessible(container)
   await user.click(button('Continue with 2 covers'))
 

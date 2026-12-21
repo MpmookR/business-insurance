@@ -9,9 +9,10 @@ export function ExclusionNote() {
         <h2 id="exclusion-title" className="text-xl font-semibold">
           What isn’t covered
         </h2>
+        <p className="font-medium">Stock spoilage</p>
         <p>
-          Ingredients or finished goods that go off. Your insurance won’t pay
-          for these. This is called stock spoilage.
+          If your ingredients or baked goods go off, your insurance won’t cover
+          the cost of replacing them.
         </p>
       </div>
     </section>
