@@ -116,7 +116,7 @@ export function unmetRules(answers: Answers): UnmetRule[] {
     unmet.push({
       step: 'cover',
       reason:
-        'We don’t currently have an online quote for this level of equipment cover. For this demo, you can choose £15,000.',
+        'We don’t currently have an online quote for this level of equipment cover. For this demo, please select £15,000.',
     })
   }
   if (!monthlyPrices.has(Number(answers.employees))) {
