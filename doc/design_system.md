@@ -117,6 +117,7 @@ Build each component when a screen first needs it, and add it here.
 | CoverCount | How many covers are selected, beside the intro on the cover step. Green with a tick once there's at least one, a plain outline at none |
 | CoverDetailsDialog | "What's covered and what's not" on a cover card, and the overlay it opens. Fills the screen on a phone |
 | PreviousQuote | The old price, crossed out and marked "No longer valid". Only when a new price can't be given, never while one is being worked out |
+| PaymentSummary | On the payment page: the business's cover, dates, employees, covers and payments in one card, written from the answers. Open to start with; the header closes it and still shows the monthly price |
 | PaymentPlan | What's due today, largest and in dark green, then the payments left, fees and the yearly total |
 | CoverSummary | Each cover with its limit on the right. The excess is the same size, in a soft green box |
 | CoverPeriod | The first and last day of cover |

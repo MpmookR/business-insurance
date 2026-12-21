@@ -95,6 +95,23 @@ test('a price change after accepting blocks payment', async () => {
   await waitFor(() => expect(window.location.hash).toBe('#quote'))
 })
 
+test('the payment page sums up what is being bought, and it can be closed', async () => {
+  const { user, container } = await renderPayment()
+  const summary = button(/Willow Bakery’s cover/)
+  expect(summary).toHaveAttribute('aria-expanded', 'true')
+  expect(summary).toHaveTextContent('£82 a month')
+  expect(screen.getByText('Up to £1,000,000')).toBeVisible()
+  expect(screen.getByText('£984')).toBeVisible()
+  await expectAccessible(container)
+
+  await user.click(summary)
+  expect(summary).toHaveAttribute('aria-expanded', 'false')
+  await waitFor(() =>
+    expect(screen.queryByText('Up to £1,000,000')).not.toBeInTheDocument(),
+  )
+  expect(button('Pay £82')).toBeVisible()
+})
+
 test('payment problems are explained beside each field', async () => {
   const { user, container } = await renderPayment()
   await user.clear(screen.getByLabelText('Name on card'))

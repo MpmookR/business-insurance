@@ -9,7 +9,8 @@ import { formatPounds } from '@/lib/format'
 import { fullName } from '../model/answers'
 import { LabelledInput } from '../components/LabelledInput'
 import { Notice } from '../components/Notice'
-import { PaymentPlan } from '../components/PaymentPlan'
+import { ExclusionNote } from '../components/ExclusionNote'
+import { PaymentSummary } from '../components/PaymentSummary'
 import { ScreenHeading } from '../components/ScreenHeading'
 import { useIsComplete } from '../components/use-is-complete'
 import { TestCards } from '../components/TestCards'
@@ -71,7 +72,10 @@ export function PaymentScreen() {
       {payment.status === 'failed' && (
         <PaymentProblem reason={payment.reason} price={price} />
       )}
-      <PaymentPlan monthlyPrice={quote.monthlyPrice} />
+      <div className="grid gap-4">
+        <PaymentSummary answers={answers} monthlyPrice={quote.monthlyPrice} />
+        <ExclusionNote stage="quote" />
+      </div>
       <TestCards onUse={fillIn} />
       <form
         noValidate
