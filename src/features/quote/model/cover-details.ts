@@ -48,17 +48,17 @@ export const coverDetails: Record<'liability' | 'equipment', CoverDetails> = {
       'Help to repair or replace the equipment you keep at your premises and need to run your business.',
     story: {
       title: 'When something you rely on is damaged',
-      text: 'Your main oven is damaged and you can’t bake until it’s fixed. Business equipment insurance can help pay to repair or replace it.',
+      text: 'Your mixer is damaged and you can’t make dough until it’s fixed. Business equipment insurance can help pay to repair or replace it.',
     },
     limitNote: `The most we’d pay, subject to policy terms. You pay the first ${formatPounds(EQUIPMENT_EXCESS)} of each equipment claim. This is called the excess.`,
     covered: [
       {
         title: 'Repairs',
-        example: 'Your oven is damaged, but it can be fixed.',
+        example: 'Your mixer is damaged, but it can be fixed.',
       },
       {
         title: 'Replacements',
-        example: 'Your mixer is damaged beyond repair and you need another.',
+        example: 'Your oven is damaged beyond repair and you need another.',
       },
     ],
     notCovered: [

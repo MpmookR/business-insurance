@@ -144,7 +144,7 @@ function CoverFields() {
             term="Business equipment"
             situation={
               activity === BAKERY_ID
-                ? 'What if your oven is damaged?'
+                ? 'What if your mixer is damaged?'
                 : 'What if your equipment is damaged?'
             }
             explanation="Helps repair or replace the equipment you keep at your premises."
