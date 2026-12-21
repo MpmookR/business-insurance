@@ -32,10 +32,6 @@ export const coverDetails: Record<'liability' | 'equipment', CoverDetails> = {
         title: 'Damage to someone’s belongings',
         example: 'You accidentally spill coffee on a customer’s laptop.',
       },
-      {
-        title: 'Legal costs',
-        example: 'Eligible costs of defending a claim that’s covered.',
-      },
     ],
     notCovered: [
       'Injuries to your own employees',
