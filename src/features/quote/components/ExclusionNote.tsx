@@ -5,7 +5,7 @@ import { Disclosure } from './Disclosure'
 type Stage = 'choose' | 'quote' | 'accept' | 'policy'
 
 const explanation =
-  'Stock spoilage isn’t covered. If your ingredients or baked goods go off, your insurance won’t pay to replace them.'
+  'This policy doesn’t cover stock spoilage, such as ingredients or baked goods that go off, even if your fridge or freezer breaks down.'
 
 const notes: Record<
   Stage,
