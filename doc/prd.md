@@ -68,12 +68,14 @@ The same before and after the correction.
 - The customer can never accept or pay an out-of-date price. Saving an employee change recalculates the quote automatically, and acceptance and checkout stay blocked until the new price is ready.
 - Answers are edited in place on the quote review page, without going back through the questionnaire. Save recalculates the quote on the same page. Cancel changes nothing.
 - A customer who confirms that 2 employees is correct can buy at £65 a month.
-- For employee counts other than 2 or 4, say "We can't price this online". Keep the answers and show no price. The same applies to a business that isn't a bakery, a single cover, an equipment amount other than £15,000, or a previous claim, because the assignment gives no price for them.
+- For employee counts other than 2 or 4, say "We can't price this online". Keep the answers and show no price. The same applies to a business that isn't a bakery or hasn't started trading, premises other than one leased shop, a single cover, an equipment amount other than £15,000, or a previous claim, because the assignment gives no price for them.
 - Every insurance and payment term is explained in everyday words where it appears.
 - "Today" is fixed as 7 December 2026.
 - Failures are triggered by a test card that always declines, and a small demo controls panel for quote and recalculation failures. There is a Reset button.
 - The product is called Cover.
-- The cover cards use two bakery photos chosen by Mook, in `src/features/quote/assets`. They came from ChatGPT, and their source and licence still need checking before the prototype is shared. They are decorative, so every screen must also work without them.
+- Only the two covers in the assignment can be chosen. Stock spoilage appears under "Not included in this quote", without a checkbox.
+- Trading since asks for the year only, with an "I haven't started trading yet" option. Never store a made-up date.
+- The three bakery photos in `src/features/quote/assets` were made by Mook with GPT. Mention this in the reflection, and check Corgi's policy on AI-generated images. They are decorative, so every screen must also work without them.
 
 ### Question layout
 
@@ -84,14 +86,14 @@ Related questions share a screen, so the customer is not overwhelmed.
 3. **Contact:** name, email
 4. **Your cover:** public liability, equipment, equipment amount, start date
 5. **A few more details:** employees, turnover, previous claims
-6. **Check your answers,** then the quote
+6. **Your quote:** one page. The answers are checked here, with "Get my price" on top. The price then takes that place.
 
 ### Choosing cover: protect first, explain second
 
 The owner first recognises what matters to their bakery, then learns the insurance term for it.
 
 - Lead with the thing being protected ("Your customers"), then the term ("Public liability"), then an everyday situation, a plain explanation and the limit.
-- Show the £250 excess on the equipment card, and the stock spoilage exclusion below both cards. Explain both in everyday words.
+- Show the £250 excess on the equipment card, and the stock spoilage exclusion in its own section below. Explain both in everyday words.
 - Only describe what the assignment states. Do not promise that a specific event, such as a fire, is covered.
 - Each card is a labelled checkbox. Selection is shown by a tick and text, not colour alone.
 
@@ -171,4 +173,5 @@ The assignment will be reviewed on:
 
 ## Future improvements
 
-- Replace the cover card photos with licensed photos or Mook's own drawings. Check the company's policy on AI-generated images first.
+- Consider an information card about employers' liability, which most UK businesses with staff legally need. It isn't in the assignment.
+- Replace the photos with licensed photos or Mook's own drawings. Check the company's policy on AI-generated images first.

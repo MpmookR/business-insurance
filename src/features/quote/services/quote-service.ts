@@ -20,7 +20,7 @@ export class SimulatedQuoteService implements QuoteService {
   requestQuote(answers: Answers, { simulateFailure = false } = {}) {
     const key = answersKey(answers)
     const existing = this.quotes.get(key)
-    if (existing) return existing
+    if (existing && !simulateFailure) return existing
 
     const quote = this.generate(answers, simulateFailure)
     this.quotes.set(key, quote)

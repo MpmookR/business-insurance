@@ -6,10 +6,10 @@ import type { QuoteState } from './quote-reducer'
 
 export interface QuoteContextValue {
   state: QuoteState
-  changeAnswers: (answers: Answers) => void
+  changeAnswers: (answers: Partial<Answers>) => void
   completeStep: (step: QuestionStep) => void
   openView: (view: View) => void
-  requestQuote: () => Promise<void>
+  requestQuote: () => void
   restart: () => void
   failNextQuote: boolean
   setFailNextQuote: (fail: boolean) => void

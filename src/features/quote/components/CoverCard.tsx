@@ -53,7 +53,7 @@ export function CoverCard({
               className="peer sr-only"
               aria-labelledby={`${name}-name`}
               aria-describedby={`${name}-details`}
-              {...register(name)}
+              {...register(name, { deps: ['liability', 'equipment'] })}
             />
             <span
               aria-hidden

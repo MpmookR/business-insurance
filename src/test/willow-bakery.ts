@@ -8,6 +8,7 @@ export const willowBakery: Answers = {
   postcode: 'BS1 4QA',
   premises: 'leased',
   tradingSince: '2023',
+  notTradingYet: false,
   contactName: 'Alex Morgan',
   email: 'alex@willowbakery.example',
   liability: true,

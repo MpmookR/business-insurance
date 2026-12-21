@@ -27,6 +27,13 @@ test.each([
   expect(errorsFor('details', { employees })[0]).toBe(message)
 })
 
+test('asks for a trading year unless the business has not started', () => {
+  expect(errorsFor('business', { tradingSince: '' })).toHaveLength(1)
+  expect(
+    errorsFor('business', { tradingSince: '', notTradingYet: true }),
+  ).toEqual([])
+})
+
 test.each<[QuestionStep, Partial<Answers>]>([
   ['business', { postcode: 'Bristol' }],
   ['business', { tradingSince: '2030' }],

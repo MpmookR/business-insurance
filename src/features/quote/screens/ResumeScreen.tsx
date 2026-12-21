@@ -12,7 +12,7 @@ import {
 
 import { ScreenHeading } from '../components/ScreenHeading'
 import { ProgressBar } from '../components/StepList'
-import { resumeView, steps, viewTitles } from '../model/steps'
+import { nextUnfinishedView, views, viewTitles } from '../model/steps'
 import { useQuote } from '../state/quote-context'
 
 export function ResumeScreen() {
@@ -21,9 +21,9 @@ export function ResumeScreen() {
 
   const firstName = state.answers.contactName.trim().split(/\s+/)[0]
   const businessName = state.answers.businessName.trim()
-  const next = resumeView(state)
+  const next = nextUnfinishedView(state)
   const hasPrice = state.quote.status === 'ready'
-  const position = next === 'quote' ? steps.length : steps.indexOf(next) + 1
+  const position = views.indexOf(next) + 1
 
   return (
     <section className="mx-auto grid w-full max-w-2xl gap-6 rounded-xl border bg-white p-6 shadow-hard sm:p-10">
@@ -39,12 +39,10 @@ export function ResumeScreen() {
         <p className="flex flex-wrap justify-between gap-x-4">
           <span>Next: {viewTitles[next]}</span>
           <span>
-            {next === 'quote'
-              ? 'Questions done'
-              : `Step ${position} of ${steps.length}`}
+            Step {position} of {views.length}
           </span>
         </p>
-        <ProgressBar value={position / steps.length} />
+        <ProgressBar value={position / views.length} />
       </div>
       <div className="grid gap-3">
         <Button size="lg" className="text-base" onClick={() => openView(next)}>

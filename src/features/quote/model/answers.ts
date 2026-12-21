@@ -12,6 +12,7 @@ export const answersSchema = z.object({
   postcode: z.string(),
   premises: z.enum(['', 'leased', 'owned', 'other']),
   tradingSince: z.string(),
+  notTradingYet: z.boolean().default(false),
   contactName: z.string(),
   email: z.string(),
   liability: z.boolean(),
@@ -33,6 +34,7 @@ export const emptyAnswers: Answers = {
   postcode: '',
   premises: '',
   tradingSince: '',
+  notTradingYet: false,
   contactName: '',
   email: '',
   liability: false,
@@ -51,6 +53,13 @@ const pounds = (message: string) =>
 
 const currentYear = Number(TODAY.slice(0, 4))
 
+const tradingYear = required('Enter the year you started trading')
+  .regex(/^\d{4}$/, 'Enter the year as 4 digits, such as 2020')
+  .refine(
+    (year) => Number(year) >= 1800 && Number(year) <= currentYear,
+    `Enter a year between 1800 and ${currentYear}`,
+  )
+
 const employees = required('Enter how many employees you have')
   .refine(
     (text) => !Number.isNaN(Number(text)),
@@ -66,22 +75,30 @@ export const stepSchemas = {
   activity: z.object({
     activity: required('Choose the type of business from the list'),
   }),
-  business: z.object({
-    businessName: required('Enter your business name'),
-    addressLine: required('Enter the building and street'),
-    town: required('Enter the town or city'),
-    postcode: required('Enter the postcode').regex(
-      /^[a-z]{1,2}\d[a-z\d]? ?\d[a-z]{2}$/i,
-      'Enter a full UK postcode, such as BS1 4QA',
-    ),
-    premises: z.string().min(1, 'Choose the option closest to your premises'),
-    tradingSince: required('Enter the year you started trading')
-      .regex(/^\d{4}$/, 'Enter the year as 4 digits, such as 2020')
-      .refine(
-        (year) => Number(year) >= 1800 && Number(year) <= currentYear,
-        `Enter a year between 1800 and ${currentYear}`,
+  business: z
+    .object({
+      businessName: required('Enter your business name'),
+      addressLine: required('Enter the building and street'),
+      town: required('Enter the town or city'),
+      postcode: required('Enter the postcode').regex(
+        /^[a-z]{1,2}\d[a-z\d]? ?\d[a-z]{2}$/i,
+        'Enter a full UK postcode, such as BS1 4QA',
       ),
-  }),
+      premises: z.string().min(1, 'Choose the option closest to your premises'),
+      tradingSince: z.string(),
+      notTradingYet: z.boolean(),
+    })
+    .superRefine(({ tradingSince, notTradingYet }, context) => {
+      if (notTradingYet) return
+      const year = tradingYear.safeParse(tradingSince)
+      if (!year.success) {
+        context.addIssue({
+          code: 'custom',
+          path: ['tradingSince'],
+          message: year.error.issues[0].message,
+        })
+      }
+    }),
   contact: z.object({
     contactName: required('Enter your full name'),
     email: required('Enter your email address').pipe(

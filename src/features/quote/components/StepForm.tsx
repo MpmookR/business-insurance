@@ -18,10 +18,17 @@ interface StepFormProps {
   step: QuestionStep
   title: string
   intro?: string
+  nextLabel?: string
   children: ReactNode
 }
 
-export function StepForm({ step, title, intro, children }: StepFormProps) {
+export function StepForm({
+  step,
+  title,
+  intro,
+  nextLabel = 'Next',
+  children,
+}: StepFormProps) {
   const { state, changeAnswers, completeStep, openView } = useQuote()
   const form = useForm<Answers>({
     defaultValues: state.answers,
@@ -71,7 +78,7 @@ export function StepForm({ step, title, intro, children }: StepFormProps) {
             <span />
           )}
           <Button type="submit" size="lg" className="text-base">
-            {isEditing ? 'Save and return to your answers' : 'Next'}
+            {isEditing ? 'Save and return to your quote' : nextLabel}
             <ArrowRightIcon aria-hidden />
           </Button>
         </div>

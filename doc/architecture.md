@@ -59,10 +59,11 @@ The quote journey lives in `src/features/quote`, split by responsibility:
 | `components/`, `screens/` | The interface |
 
 1. A screen edits the answers. They are saved as typed, on every change.
-2. Next validates only that step, then opens the next unfinished one.
+2. Next validates only that step, then opens the next one. Any step already reached can be reopened.
 3. Submitting asks the quote service for a price. Repeat requests share one quote.
-4. Each quote is tied to the exact answers behind it. Changing an answer removes the quote.
-5. The draft is saved in the browser. A returning customer sees the welcome-back card.
+4. Each quote is tied to the answers that can affect its price. Changing one makes the quote out of date, and the quote page asks for a new one automatically. Names and email don't affect the price.
+5. Sections edited on the quote page keep their changes to themselves until Save.
+6. The draft is saved in the browser. A returning customer sees the welcome-back card.
 
 State uses React's reducer and context, so there is no extra state library.
 

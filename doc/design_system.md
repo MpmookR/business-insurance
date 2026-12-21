@@ -43,6 +43,7 @@ The values live in [`src/index.css`](../src/index.css), the source of truth. Thi
 | `red-tint` | `#FFF1EE` | Soft red fill |
 | `pink` | `#FBA49A` | Fill only, with black text |
 | `lime` | `#D5DF7E` | Fill only, with black text |
+| `amber` | `#F2B134` | "Needs attention" in the step list. Fill only, with a black "!" and outline |
 | `disabled-bg` | `#E9E7D6` | Disabled controls |
 | `selection-start` | `#1F5FD1` | Selected text only, before it fades to red |
 
@@ -79,21 +80,25 @@ Build each component when a screen first needs it, and add it here.
 
 | Component | Used for |
 | --- | --- |
-| StepList, StepBar | Progress on desktop; a compact bar on iPad and phone |
+| StepList, StepBar | Clickable progress on desktop; a bar that opens the same list on iPad and phone |
 | StepForm | One question screen: heading, fields, Back and Next |
+| StepFields | The questions for a step, shared by its screen and by editing in place |
+| EditableSection | A section of the quote page with Edit, Save and Cancel |
+| PricePanel | The top of the quote page: every state of the price, and what changed |
 | ScreenHeading | The page heading, which takes focus when a screen opens |
-| TextField, ChoiceField | Label, hint, control and error together |
+| TextField, ChoiceField, CheckboxField | Label, hint, control and error together |
 | ActivitySearch | The first question, with its list of activities |
 | CoverCard | Choosing a cover: what it protects, the term, limit and excess |
-| StockExclusion | The stock spoilage exclusion, in everyday words |
+| NotIncluded | What the quote doesn't cover. Information only, so no checkbox |
 | Notice | Exclusions and errors, always with an icon and text |
 | DemoControls | Making a quote fail and resetting the prototype |
 
-**Planned for the purchase part:** answer row with Edit, Save and Cancel in place; price comparison; payment schedule; test card form; receipt
+**Planned for the purchase part:** payment schedule; test card form; receipt
 
 ## States
 
 - Errors use an icon and a message, never colour alone.
+- Steps: an empty circle (not started), a green tick (done), or amber with "!" (needs attention). Warn only about a step the customer has visited and left unfinished.
 - Other states: TODO
 
 ## Responsive rules
@@ -103,7 +108,7 @@ Design for desktop first, then check every screen on iPad and phone before it co
 | Device | Width | Layout |
 | --- | --- | --- |
 | Desktop | 1024px and up | Step list on the left, content on the right, cover cards side by side |
-| iPad | 640px to 1023px | Compact step bar on top, cover cards side by side where they fit |
+| iPad | 640px to 1023px | Step bar on top that opens the step list, cover cards side by side where they fit |
 | Phone | Below 640px | One column, full-width main button |
 
 - Nothing scrolls sideways at 320px wide or with text at 200%.

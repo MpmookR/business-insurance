@@ -1,0 +1,118 @@
+import { screen, within } from '@testing-library/react'
+import type { UserEvent } from '@testing-library/user-event'
+import { expect, test } from 'vitest'
+
+import {
+  button,
+  expectAccessible,
+  priceHeading,
+  renderQuote,
+  storage,
+} from '@/test/render-flow'
+
+async function saveEmployees(user: UserEvent, count: string) {
+  await user.click(button('Edit a few more details'))
+  const employees = screen.getByLabelText('How many employees do you have?')
+  await user.clear(employees)
+  await user.type(employees, count)
+  await user.click(button('Save changes'))
+}
+
+test('correcting 2 employees to 4 updates the price on the same page', async () => {
+  const { user, container } = await renderQuote()
+  await user.click(button('Edit a few more details'))
+  expect(screen.getByLabelText('How many employees do you have?')).toHaveFocus()
+  await expectAccessible(container)
+  await user.click(button('Cancel'))
+
+  await saveEmployees(user, '4')
+  expect(await priceHeading('Updating your price')).toHaveFocus()
+  expect(screen.getByText(/It’s out of date/)).toBeVisible()
+  await expectAccessible(container)
+
+  await priceHeading('Your price')
+  const panel = within(screen.getByRole('region', { name: 'Your price' }))
+  expect(panel.getByText('£82')).toBeVisible()
+  expect(panel.getByText('£65')).toBeVisible()
+  expect(
+    panel.getByText(/£17 more a month, because you now have 4 employees/),
+  ).toBeVisible()
+  expect(screen.getByText('Willow Bakery')).toBeVisible()
+  await expectAccessible(container)
+})
+
+test('cancelling an edit keeps the quote and returns focus', async () => {
+  const { user } = await renderQuote()
+  await user.click(button('Edit a few more details'))
+  const employees = screen.getByLabelText('How many employees do you have?')
+  await user.clear(employees)
+  await user.type(employees, '4')
+  await user.click(button('Cancel'))
+  expect(button('Edit a few more details')).toHaveFocus()
+  expect(screen.getByText('£65')).toBeVisible()
+  expect(storage.load()?.answers.employees).toBe('2')
+})
+
+test('an invalid edit is explained in place and does not touch the quote', async () => {
+  const { user } = await renderQuote()
+  await saveEmployees(user, '-1')
+  const employees = screen.getByLabelText('How many employees do you have?')
+  expect(employees).toHaveValue('-1')
+  expect(employees).toHaveAccessibleDescription(/minus/)
+  expect(storage.load()?.quote.status).toBe('ready')
+})
+
+test('an edit that cannot change the price keeps the quote', async () => {
+  const { user } = await renderQuote()
+  await user.click(button('Edit contact'))
+  const name = screen.getByLabelText('Full name')
+  await user.clear(name)
+  await user.type(name, 'Sam Morgan')
+  await user.click(button('Save changes'))
+  expect(screen.getByText('Sam Morgan')).toBeVisible()
+  expect(storage.load()?.quote.status).toBe('ready')
+  expect(button('Edit contact')).toHaveFocus()
+})
+
+test('a failed recalculation keeps the correction and blocks the old price', async () => {
+  const { user } = await renderQuote()
+  await user.click(screen.getByText('Demo controls'))
+  await user.click(screen.getByLabelText('Make the next quote fail'))
+  await saveEmployees(user, '4')
+  await priceHeading('We couldn’t finish your quote')
+  expect(screen.getByText(/It’s out of date/)).toBeVisible()
+  expect(storage.load()?.answers.employees).toBe('4')
+  await user.click(button('Try again'))
+  await priceHeading('Your price')
+  expect(screen.getByText('£82')).toBeVisible()
+})
+
+test('3 employees has no online price until it is corrected', async () => {
+  const { user, container } = await renderQuote()
+  await saveEmployees(user, '3')
+  await priceHeading('We can’t price this online')
+  expect(screen.getByText(/online price for 3 employees/)).toBeVisible()
+  await expectAccessible(container)
+  await saveEmployees(user, '4')
+  await priceHeading('Your price')
+  expect(screen.getByText(/£17 more a month/)).toBeVisible()
+})
+
+test('not trading yet turns off the year, without losing it', async () => {
+  const { user } = await renderQuote()
+  await user.click(button('Edit business details'))
+  const year = screen.getByLabelText('What year did you start trading?')
+  await user.click(screen.getByLabelText('I haven’t started trading yet'))
+  expect(year).toBeDisabled()
+  await user.click(button('Save changes'))
+  await priceHeading('We can’t price this online')
+  expect(screen.getByText('Not trading yet')).toBeVisible()
+
+  await user.click(button('Edit business details'))
+  await user.click(screen.getByLabelText('I haven’t started trading yet'))
+  expect(screen.getByLabelText('What year did you start trading?')).toHaveValue(
+    '2023',
+  )
+  await user.click(button('Save changes'))
+  await priceHeading('Your price')
+})

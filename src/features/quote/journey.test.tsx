@@ -5,6 +5,7 @@ import {
   button,
   expectAccessible,
   heading,
+  priceHeading,
   renderFlow,
 } from '@/test/render-flow'
 
@@ -33,6 +34,7 @@ test('goes from the first question to the £65 quote', async () => {
   await next()
   expect(screen.getByLabelText('Building and street')).toHaveFocus()
   expect(screen.getByLabelText('Business name')).toHaveValue('Willow Bakery')
+  expect(screen.getByText('Enter the year you started trading')).toBeVisible()
   await expectAccessible(container)
   await type('Building and street', '24 Willow Lane')
   await type('Town or city', 'Bristol')
@@ -51,8 +53,9 @@ test('goes from the first question to the £65 quote', async () => {
   await user.click(screen.getByRole('checkbox', { name: /Public liability/ }))
   await user.click(screen.getByRole('checkbox', { name: /Business equipment/ }))
   expect(screen.getByText('2 covers selected')).toBeVisible()
+  expect(screen.getByText('Stock spoilage')).toBeVisible()
   await expectAccessible(container)
-  await next()
+  await user.click(button('Continue with 2 covers'))
 
   await heading('A few more details')
   await type('How many employees do you have?', '2')
@@ -61,18 +64,19 @@ test('goes from the first question to the £65 quote', async () => {
   await expectAccessible(container)
   await next()
 
-  await heading('Check your answers')
-  expect(screen.getByText('24 Willow Lane, Bristol, BS1 4QA')).toBeVisible()
-  await expectAccessible(container)
-  await user.click(button('Get my price'))
-
-  await heading('Working out your price')
-  expect(screen.queryByText('£65')).not.toBeInTheDocument()
   await heading('Your quote for Willow Bakery')
+  expect(screen.getByText('24 Willow Lane, Bristol, BS1 4QA')).toBeVisible()
+  expect(screen.queryByText('£65')).not.toBeInTheDocument()
+  await expectAccessible(container)
+  await user.click(screen.getAllByRole('button', { name: 'Get my price' })[0])
+
+  expect(await priceHeading('Working out your price')).toHaveFocus()
+  expect(screen.queryByText('£65')).not.toBeInTheDocument()
+  await priceHeading('Your price')
   expect(screen.getByText('£65')).toBeVisible()
   expect(screen.getByText('Up to £1,000,000')).toBeVisible()
   expect(screen.getByText('Up to £15,000')).toBeVisible()
   expect(screen.getByText(/You pay the first £250/)).toBeVisible()
-  expect(screen.getByText('Stock spoilage isn’t covered')).toBeVisible()
+  expect(screen.getByText('Not covered')).toBeVisible()
   await expectAccessible(container)
 }, 30_000)

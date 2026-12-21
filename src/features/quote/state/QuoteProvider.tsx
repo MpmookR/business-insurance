@@ -2,13 +2,13 @@ import {
   type ReactNode,
   useCallback,
   useEffect,
+  useEffectEvent,
   useMemo,
   useReducer,
   useState,
 } from 'react'
 
 import type { Answers } from '../model/answers'
-import { answersKey } from '../model/quote'
 import { hasProgress, type QuestionStep, type View } from '../model/steps'
 import type { DraftStorage } from '../services/draft-storage'
 import type { QuoteService } from '../services/quote-service'
@@ -31,13 +31,13 @@ export function QuoteProvider({
     initialState(storage.load()),
   )
   const [failNextQuote, setFailNextQuote] = useState(false)
-  const { answers, completed, quote } = state
+  const { answers, completed, visited, quote, previousPrice } = state
 
   useEffect(() => {
-    const draft = { answers, completed, quote }
+    const draft = { answers, completed, visited, quote, previousPrice }
     if (hasProgress(draft)) draftStorage.save(draft)
     else draftStorage.clear()
-  }, [answers, completed, quote, draftStorage])
+  }, [answers, completed, visited, quote, previousPrice, draftStorage])
 
   const openView = useCallback(
     (view: View) => dispatch({ type: 'viewOpened', view }),
@@ -45,32 +45,36 @@ export function QuoteProvider({
   )
   useViewHistory(state, openView)
 
-  const requestQuote = useCallback(async () => {
-    if (quote.status === 'generating') return
-    const key = answersKey(answers)
-    dispatch({ type: 'quoteRequested' })
-    setFailNextQuote(false)
-    try {
-      const rating = await quoteService.requestQuote(answers, {
-        simulateFailure: failNextQuote,
-      })
-      dispatch({ type: 'quoteSettled', quote: { ...rating, answersKey: key } })
-    } catch {
-      dispatch({
-        type: 'quoteSettled',
-        quote: { status: 'failed', answersKey: key, reason: 'error' },
-      })
-    }
-  }, [answers, quote.status, quoteService, failNextQuote])
+  const askForPrice = useEffectEvent((key: string) =>
+    quoteService.requestQuote(answers, { simulateFailure: failNextQuote }).then(
+      (rating) =>
+        dispatch({
+          type: 'quoteSettled',
+          quote: { ...rating, answersKey: key },
+        }),
+      () => {
+        dispatch({
+          type: 'quoteSettled',
+          quote: { status: 'failed', answersKey: key, reason: 'error' },
+        })
+        setFailNextQuote(false)
+      },
+    ),
+  )
+
+  const generatingKey = quote.status === 'generating' ? quote.answersKey : null
+  useEffect(() => {
+    if (generatingKey) void askForPrice(generatingKey)
+  }, [generatingKey])
 
   const value = useMemo(
     () => ({
       state,
       openView,
-      requestQuote,
+      requestQuote: () => dispatch({ type: 'quoteRequested' }),
       failNextQuote,
       setFailNextQuote,
-      changeAnswers: (next: Answers) =>
+      changeAnswers: (next: Partial<Answers>) =>
         dispatch({ type: 'answersChanged', answers: next }),
       completeStep: (step: QuestionStep) =>
         dispatch({ type: 'stepCompleted', step }),
@@ -79,7 +83,7 @@ export function QuoteProvider({
         dispatch({ type: 'restarted' })
       },
     }),
-    [state, openView, requestQuote, failNextQuote],
+    [state, openView, failNextQuote],
   )
 
   return <QuoteContext value={value}>{children}</QuoteContext>

@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 import { policyEndDate } from '@/lib/format'
 import { willowBakery } from '@/test/willow-bakery'
 
-import { rate } from './quote'
+import { answersKey, rate } from './quote'
 
 test.each([
   ['2', 65],
@@ -21,6 +21,9 @@ test.each([
   { equipment: false },
   { equipmentAmount: '20,000' },
   { claims: 'some' as const },
+  { premises: 'other' as const },
+  { premises: 'owned' as const },
+  { notTradingYet: true },
   { activity: 'florist' },
 ])('gives a reason instead of a price for %o', (change) => {
   const rating = rate({ ...willowBakery, ...change })
@@ -28,6 +31,12 @@ test.each([
     status: 'unavailable',
     reasons: [expect.any(String)],
   })
+})
+
+test('only answers that can change the price need a new quote', () => {
+  const key = answersKey(willowBakery)
+  expect(answersKey({ ...willowBakery, email: 'new@example.com' })).toBe(key)
+  expect(answersKey({ ...willowBakery, employees: '4' })).not.toBe(key)
 })
 
 test('a policy ends the day before its anniversary', () => {

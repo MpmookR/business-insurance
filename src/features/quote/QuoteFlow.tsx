@@ -14,7 +14,6 @@ import {
 } from './screens/QuestionScreens'
 import { QuoteScreen } from './screens/QuoteScreen'
 import { ResumeScreen } from './screens/ResumeScreen'
-import { ReviewScreen } from './screens/ReviewScreen'
 import { useQuote } from './state/quote-context'
 
 const screens: Record<View, ComponentType> = {
@@ -23,7 +22,6 @@ const screens: Record<View, ComponentType> = {
   contact: ContactScreen,
   cover: CoverScreen,
   details: DetailsScreen,
-  review: ReviewScreen,
   quote: QuoteScreen,
 }
 
@@ -75,8 +73,14 @@ function JourneyScreen({
   const Screen = screens[view]
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[16rem_1fr] lg:gap-16">
-      <StepList draft={state} view={view} onOpen={onOpen} />
-      <StepBar view={view} />
+      <nav aria-label="Progress">
+        <div className="-ml-2 hidden lg:block">
+          <StepList draft={state} view={view} onOpen={onOpen} />
+        </div>
+        <div className="lg:hidden">
+          <StepBar draft={state} view={view} onOpen={onOpen} />
+        </div>
+      </nav>
       <motion.div
         key={view}
         initial={{ opacity: 0, y: 12 }}

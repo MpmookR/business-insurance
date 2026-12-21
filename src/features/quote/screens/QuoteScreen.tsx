@@ -1,189 +1,116 @@
 import type { ReactNode } from 'react'
 
-import { Button } from '@/components/ui/button'
-import { formatDate, formatPounds, policyEndDate } from '@/lib/format'
+import { formatDate, formatPounds, parsePounds } from '@/lib/format'
 
-import { Notice } from '../components/Notice'
+import { EditableSection } from '../components/EditableSection'
+import { NotIncluded } from '../components/NotIncluded'
+import { PricePanel, RequestButton } from '../components/PricePanel'
 import { ScreenHeading } from '../components/ScreenHeading'
-import { StockExclusion } from '../components/StockExclusion'
 import type { Answers } from '../model/answers'
-import {
-  EQUIPMENT_EXCESS,
-  EQUIPMENT_LIMIT,
-  LIABILITY_LIMIT,
-} from '../model/quote'
+import { EQUIPMENT_EXCESS, LIABILITY_LIMIT } from '../model/quote'
+import { summarise } from '../model/summary'
 import { useQuote } from '../state/quote-context'
 
 export function QuoteScreen() {
-  const { state } = useQuote()
-  const { quote, answers } = state
-
-  switch (quote.status) {
-    case 'generating':
-      return <GeneratingQuote />
-    case 'failed':
-      return <FailedQuote interrupted={quote.reason === 'interrupted'} />
-    case 'unavailable':
-      return <UnavailableQuote reasons={quote.reasons} />
-    case 'ready':
-      return <ReadyQuote answers={answers} monthlyPrice={quote.monthlyPrice} />
-    case 'idle':
-      return null
-  }
-}
-
-function GeneratingQuote() {
-  return (
-    <div className="grid gap-6">
-      <ScreenHeading>Working out your price</ScreenHeading>
-      <p role="status" className="text-lg text-muted-foreground">
-        This takes a few seconds. Your answers are saved.
-      </p>
-      <div
-        aria-hidden
-        className="h-3 overflow-hidden rounded-full border bg-white"
-      >
-        <div className="h-full origin-left animate-quote-progress bg-green" />
-      </div>
-    </div>
-  )
-}
-
-function FailedQuote({ interrupted }: { interrupted: boolean }) {
-  const { requestQuote, openView } = useQuote()
-  return (
-    <div className="grid gap-6">
-      <ScreenHeading>We couldn’t finish your quote</ScreenHeading>
-      <Notice tone="error" title="You don’t have a price yet">
-        {interrupted
-          ? 'The page closed while we were working it out.'
-          : 'Something went wrong on our side.'}{' '}
-        All your answers are saved, so you can try again now.
-      </Notice>
-      <Actions>
-        <Button size="lg" className="text-base" onClick={requestQuote}>
-          Try again
-        </Button>
-        <Button
-          size="lg"
-          variant="outline"
-          className="text-base"
-          onClick={() => openView('review')}
-        >
-          Check your answers
-        </Button>
-      </Actions>
-    </div>
-  )
-}
-
-function UnavailableQuote({ reasons }: { reasons: string[] }) {
-  const { openView } = useQuote()
-  return (
-    <div className="grid gap-6">
-      <ScreenHeading>We can’t price this online</ScreenHeading>
-      <Notice title="Why there’s no price">
-        <ul className="grid gap-1">
-          {reasons.map((reason) => (
-            <li key={reason}>{reason}</li>
-          ))}
-        </ul>
-      </Notice>
-      <p className="text-lg">
-        Your answers are saved. If something isn’t right, you can change it and
-        try again.
-      </p>
-      <Actions>
-        <Button
-          size="lg"
-          className="text-base"
-          onClick={() => openView('review')}
-        >
-          Change your answers
-        </Button>
-      </Actions>
-    </div>
-  )
-}
-
-function ReadyQuote({
-  answers,
-  monthlyPrice,
-}: {
-  answers: Answers
-  monthlyPrice: number
-}) {
-  const { openView } = useQuote()
-  const employees = Number(answers.employees)
+  const { state, changeAnswers, requestQuote } = useQuote()
+  const { answers, quote, previousPrice } = state
 
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-10">
       <ScreenHeading>Your quote for {answers.businessName}</ScreenHeading>
-      <section
-        aria-label="Price"
-        className="grid gap-2 rounded-xl border bg-lime p-6 shadow-hard sm:p-8"
+      <PricePanel
+        quote={quote}
+        answers={answers}
+        previousPrice={previousPrice}
+        onRequest={requestQuote}
+      />
+      <EditableSection
+        step="cover"
+        title="What you’re covered for"
+        heading="h2"
+        answers={answers}
+        onSave={changeAnswers}
       >
-        <p>
-          <span className="font-serif text-6xl font-semibold md:text-7xl">
-            {formatPounds(monthlyPrice)}
-          </span>{' '}
-          <span className="text-xl">a month</span>
-        </p>
-        <p>
-          Based on {employees} employees. Cover runs from{' '}
-          {formatDate(answers.startDate)} to{' '}
-          {formatDate(policyEndDate(answers.startDate))}.
-        </p>
-      </section>
-      <section aria-labelledby="included" className="grid gap-4">
-        <h2 id="included" className="font-serif text-3xl font-semibold">
-          What you’re covered for
+        <CoverSummary answers={answers} />
+      </EditableSection>
+      <NotIncluded />
+      <section aria-labelledby="answers-title" className="grid gap-4">
+        <h2 id="answers-title" className="font-serif text-3xl font-semibold">
+          Your answers
         </h2>
-        <dl className="rounded-xl border bg-white px-6">
-          <CoverRow
-            protects="Your customers"
-            term="Public liability"
-            limit={`Up to ${formatPounds(LIABILITY_LIMIT)}`}
-          >
-            Helps if someone says your business hurt them or damaged their
-            property.
-          </CoverRow>
-          <CoverRow
-            protects="Your equipment"
-            term="Business equipment"
-            limit={`Up to ${formatPounds(EQUIPMENT_LIMIT)}`}
-          >
-            Helps repair or replace your equipment. You pay the first{' '}
-            {formatPounds(EQUIPMENT_EXCESS)} of each equipment claim. This is
-            called the excess.
-          </CoverRow>
-        </dl>
-        <StockExclusion />
+        <div className="rounded-xl border bg-white px-6">
+          {summarise(answers).map(({ step, title, rows }) => (
+            <EditableSection
+              key={step}
+              step={step}
+              title={title}
+              answers={answers}
+              onSave={changeAnswers}
+              className="border-b py-6 last:border-b-0"
+            >
+              <dl className="grid gap-3">
+                {rows.map(({ label, value }) => (
+                  <div
+                    key={label}
+                    className="grid gap-x-6 sm:grid-cols-[14rem_1fr]"
+                  >
+                    <dt className="text-muted-foreground">{label}</dt>
+                    <dd className="font-medium break-words">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </EditableSection>
+          ))}
+        </div>
       </section>
-      <Actions>
-        <Button
-          size="lg"
-          variant="outline"
-          className="text-base"
-          onClick={() => openView('review')}
-        >
-          Change your answers
-        </Button>
-      </Actions>
+      {quote.status === 'idle' && <RequestButton onRequest={requestQuote} />}
     </div>
+  )
+}
+
+function CoverSummary({ answers }: { answers: Answers }) {
+  return (
+    <dl className="rounded-xl border bg-white px-6">
+      {answers.liability && (
+        <CoverRow
+          protects="Your customers"
+          term="Public liability"
+          value={`Up to ${formatPounds(LIABILITY_LIMIT)}`}
+        >
+          Helps if someone says your business hurt them or damaged their
+          property.
+        </CoverRow>
+      )}
+      {answers.equipment && (
+        <CoverRow
+          protects="Your equipment"
+          term="Business equipment"
+          value={`Up to ${formatPounds(parsePounds(answers.equipmentAmount))}`}
+        >
+          Helps repair or replace your equipment. You pay the first{' '}
+          {formatPounds(EQUIPMENT_EXCESS)} of each equipment claim. This is
+          called the excess.
+        </CoverRow>
+      )}
+      <CoverRow
+        protects="Your start date"
+        term="When cover begins"
+        value={formatDate(answers.startDate)}
+      />
+    </dl>
   )
 }
 
 function CoverRow({
   protects,
   term,
-  limit,
+  value,
   children,
 }: {
   protects: string
   term: string
-  limit: string
-  children: ReactNode
+  value: string
+  children?: ReactNode
 }) {
   return (
     <div className="grid gap-x-6 gap-y-2 border-b py-5 last:border-b-0 sm:grid-cols-[14rem_1fr]">
@@ -192,13 +119,9 @@ function CoverRow({
         <span className="text-muted-foreground">{term}</span>
       </dt>
       <dd className="grid gap-1">
-        <span className="text-xl font-semibold">{limit}</span>
-        <span>{children}</span>
+        <span className="text-xl font-semibold">{value}</span>
+        {children && <span>{children}</span>}
       </dd>
     </div>
   )
-}
-
-function Actions({ children }: { children: ReactNode }) {
-  return <div className="flex flex-col gap-3 sm:flex-row">{children}</div>
 }

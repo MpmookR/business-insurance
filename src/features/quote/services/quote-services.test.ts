@@ -2,6 +2,7 @@ import { afterEach, expect, test } from 'vitest'
 
 import { willowBakery } from '@/test/willow-bakery'
 
+import { answersKey } from '../model/quote'
 import type { Draft } from '../model/steps'
 import { LocalDraftStorage } from './draft-storage'
 import { SimulatedQuoteService } from './quote-service'
@@ -12,7 +13,9 @@ const storage = new LocalDraftStorage()
 const draft: Draft = {
   answers: willowBakery,
   completed: ['activity', 'business'],
+  visited: ['activity'],
   quote: { status: 'idle' },
+  previousPrice: null,
 }
 
 test('restores a saved draft', () => {
@@ -27,11 +30,20 @@ test('ignores damaged and outdated drafts', () => {
   expect(storage.load()).toBeNull()
 })
 
+test('a quote saved for different answers is out of date', () => {
+  storage.save({
+    ...draft,
+    quote: { status: 'ready', answersKey: 'old', monthlyPrice: 65 },
+  })
+  expect(storage.load()?.quote).toEqual({ status: 'outdated' })
+})
+
 test('a quote interrupted by closing the page can be retried', () => {
-  storage.save({ ...draft, quote: { status: 'generating', answersKey: 'k' } })
+  const key = answersKey(willowBakery)
+  storage.save({ ...draft, quote: { status: 'generating', answersKey: key } })
   expect(storage.load()?.quote).toEqual({
     status: 'failed',
-    answersKey: 'k',
+    answersKey: key,
     reason: 'interrupted',
   })
 })

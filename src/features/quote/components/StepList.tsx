@@ -1,4 +1,5 @@
-import { CheckIcon } from 'lucide-react'
+import { CheckIcon, ChevronDownIcon } from 'lucide-react'
+import { type ReactNode, useRef, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -6,10 +7,13 @@ import { cn } from '@/lib/utils'
 import {
   canVisit,
   type Draft,
-  isStepDone,
+  stageEntry,
   stages,
-  steps,
+  stageStatus,
+  type StepStatus,
   type View,
+  views,
+  viewStatus,
   viewTitles,
 } from '../model/steps'
 
@@ -19,90 +23,178 @@ interface StepListProps {
   onOpen: (view: View) => void
 }
 
-const isDone = (draft: Draft, view: View) => {
-  if (view === 'quote') return draft.quote.status === 'ready'
-  if (view === 'review') return draft.quote.status !== 'idle'
-  return isStepDone(draft, view)
+const statusText: Record<StepStatus, string> = {
+  todo: '',
+  done: ', done',
+  attention: ', needs attention',
 }
 
 export function StepList({ draft, view, onOpen }: StepListProps) {
   return (
-    <nav aria-label="Progress" className="hidden lg:block">
-      <ol className="grid gap-6">
-        {stages.map((stage, index) => {
-          const isCurrent = stage.views.includes(view)
-          const stageDone =
-            stage.views.length > 0 &&
-            stage.views.every((item) => isDone(draft, item))
-          return (
-            <li key={stage.title} className="grid gap-2">
-              <p
-                className={cn(
-                  'flex items-center gap-3 text-lg',
-                  isCurrent ? 'font-semibold' : 'text-muted-foreground',
-                )}
+    <ol className="grid gap-3">
+      {stages.map((stage, index) => {
+        const isCurrent = stage.views.includes(view)
+        const status = stageStatus(draft, stage, view)
+        const entry = stageEntry(draft, stage, view)
+        return (
+          <li key={stage.title} className="grid gap-1">
+            <StepButton
+              className={cn('text-lg', isCurrent && 'font-semibold')}
+              // A stage with one screen is that step. Others list theirs below.
+              isCurrent={isCurrent && stage.views.length === 1}
+              disabled={!entry || !canVisit(draft, entry)}
+              onClick={() => entry && onOpen(entry)}
+            >
+              <StatusCircle
+                // The steps below already say what the current stage needs.
+                status={
+                  isCurrent && status === 'attention' && stage.views.length > 1
+                    ? 'todo'
+                    : status
+                }
+                className={cn('size-8 text-base', isCurrent && 'bg-lime')}
               >
-                <span
-                  aria-hidden
-                  className={cn(
-                    'grid size-8 shrink-0 place-items-center rounded-full border text-base',
-                    isCurrent && 'bg-lime text-black',
-                    stageDone && 'bg-green text-white',
-                  )}
-                >
-                  {stageDone ? <CheckIcon className="size-5" /> : index + 1}
-                </span>
-                {stage.title}
-                {stageDone && <span className="sr-only">, done</span>}
-              </p>
-              {isCurrent && (
-                <ul className="ml-4 grid border-l pl-4">
-                  {stage.views.map((item) => (
+                {index + 1}
+              </StatusCircle>
+              {stage.title}
+              <span className="sr-only">{statusText[status]}</span>
+            </StepButton>
+            {isCurrent && stage.views.length > 1 && (
+              <ul className="ml-6 grid border-l pl-2">
+                {stage.views.map((item) => {
+                  const itemStatus = viewStatus(draft, item, view)
+                  return (
                     <li key={item}>
-                      <Button
-                        variant="ghost"
-                        className="h-auto min-h-11 w-full justify-start px-3 text-left text-base whitespace-normal disabled:text-muted-foreground disabled:opacity-100"
-                        aria-current={item === view ? 'step' : undefined}
+                      <StepButton
+                        className={cn(
+                          'text-base',
+                          item === view && 'font-semibold',
+                        )}
+                        isCurrent={item === view}
                         disabled={!canVisit(draft, item)}
                         onClick={() => onOpen(item)}
                       >
-                        <span className={cn(item === view && 'font-semibold')}>
-                          {viewTitles[item]}
+                        <StatusCircle
+                          status={itemStatus}
+                          className="size-5 text-sm"
+                        />
+                        {viewTitles[item]}
+                        <span className="sr-only">
+                          {statusText[itemStatus]}
                         </span>
-                        {isDone(draft, item) && (
-                          <>
-                            <CheckIcon aria-hidden className="text-green" />
-                            <span className="sr-only">, done</span>
-                          </>
-                        )}
-                      </Button>
+                      </StepButton>
                     </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          )
-        })}
-      </ol>
-    </nav>
+                  )
+                })}
+              </ul>
+            )}
+          </li>
+        )
+      })}
+    </ol>
   )
 }
 
-/** The phone and iPad version of the step list. */
-export function StepBar({ view }: { view: View }) {
-  const position = view === 'quote' ? steps.length : steps.indexOf(view) + 1
-  const stage = stages.find(({ views }) => views.includes(view))
+function StepButton({
+  isCurrent,
+  className,
+  ...props
+}: {
+  isCurrent: boolean
+  className?: string
+  disabled: boolean
+  onClick: () => void
+  children: ReactNode
+}) {
   return (
-    <div className="grid gap-2 lg:hidden">
-      <p className="flex justify-between gap-4">
+    <Button
+      variant="ghost"
+      aria-current={isCurrent ? 'step' : undefined}
+      className={cn(
+        'h-auto min-h-11 w-full justify-start gap-3 px-2 text-left whitespace-normal disabled:text-muted-foreground disabled:opacity-100',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+/** Empty, a tick, or "!". The shape changes as well as the colour. */
+function StatusCircle({
+  status,
+  className,
+  children,
+}: {
+  status: StepStatus
+  className?: string
+  children?: ReactNode
+}) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        'grid shrink-0 place-items-center rounded-full border bg-white font-semibold text-black transition-colors',
+        className,
+        status === 'done' && 'border-green bg-green text-white',
+        status === 'attention' && 'bg-amber',
+      )}
+    >
+      {status === 'done' && <CheckIcon className="size-3/4" />}
+      {status === 'attention' && '!'}
+      {status === 'todo' && children}
+    </span>
+  )
+}
+
+/** The iPad and phone version: a progress bar that opens the same list. */
+export function StepBar({ draft, view, onOpen }: StepListProps) {
+  const [isOpen, setIsOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const position = views.indexOf(view) + 1
+  const stage = stages.find((item) => item.views.includes(view))
+  const needsAttention = stages.some(
+    (item) => stageStatus(draft, item, view) === 'attention',
+  )
+
+  const open = (next: View) => {
+    setIsOpen(false)
+    toggle.current?.focus()
+    onOpen(next)
+  }
+
+  return (
+    <div className="grid gap-2">
+      <Button
+        ref={toggle}
+        variant="ghost"
+        aria-expanded={isOpen}
+        aria-controls="step-list"
+        className="-mx-2 h-auto min-h-11 justify-start gap-3 px-2 text-base whitespace-normal"
+        onClick={() => setIsOpen(!isOpen)}
+      >
         <span className="font-semibold">{stage?.title}</span>
-        <span>
-          {view === 'quote'
-            ? 'Questions done'
-            : `Step ${position} of ${steps.length}`}
+        {needsAttention && (
+          <>
+            <StatusCircle status="attention" className="size-5 text-sm" />
+            <span className="sr-only">, a step needs attention</span>
+          </>
+        )}
+        <span className="ml-auto font-normal">
+          Step {position} of {views.length}
         </span>
-      </p>
-      <ProgressBar value={position / steps.length} />
+        <ChevronDownIcon
+          aria-hidden
+          className={cn('size-5 transition-transform', isOpen && 'rotate-180')}
+        />
+      </Button>
+      <ProgressBar value={position / views.length} />
+      <div
+        id="step-list"
+        hidden={!isOpen}
+        className="mt-2 rounded-xl border bg-white p-4"
+      >
+        {isOpen && <StepList draft={draft} view={view} onOpen={open} />}
+      </div>
     </div>
   )
 }

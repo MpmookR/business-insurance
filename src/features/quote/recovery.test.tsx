@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from '@testing-library/react'
+import { act, screen } from '@testing-library/react'
 import { expect, test } from 'vitest'
 
 import {
@@ -6,6 +6,7 @@ import {
   button,
   expectAccessible,
   heading,
+  priceHeading,
   renderFlow,
   storage,
 } from '@/test/render-flow'
@@ -41,19 +42,6 @@ test('keeps answers when going back, including with the browser', async () => {
   expect(screen.getByLabelText('Full name')).toHaveValue('Alex Morgan')
 })
 
-test('an edit from the summary returns there with the other answers', async () => {
-  const { user } = renderFlow(allDone)
-  await user.click(button('Continue application'))
-  await user.click(button('Edit contact'))
-  const name = await screen.findByLabelText('Full name')
-  await user.clear(name)
-  await user.type(name, 'Sam Morgan')
-  await user.click(button('Save and return to your answers'))
-  await heading('Check your answers')
-  expect(screen.getByText('Sam Morgan')).toBeVisible()
-  expect(screen.getByText('Willow Bakery')).toBeVisible()
-})
-
 test('welcomes a returning customer back to the next unfinished step', async () => {
   const { user, container } = renderFlow({
     ...allDone,
@@ -85,28 +73,11 @@ test('a failed quote shows no price, keeps the answers and can be retried', asyn
   await user.click(button('Continue application'))
   await user.click(screen.getByText('Demo controls'))
   await user.click(screen.getByLabelText('Make the next quote fail'))
-  await user.click(button('Get my price'))
-  await heading('We couldn’t finish your quote')
+  await user.click(screen.getAllByRole('button', { name: 'Get my price' })[0])
+  await priceHeading('We couldn’t finish your quote')
   expect(screen.queryByText('£65')).not.toBeInTheDocument()
   expect(storage.load()?.answers).toEqual(willowBakery)
   await expectAccessible(container)
   await user.click(button('Try again'))
-  await heading('Your quote for Willow Bakery')
-})
-
-test('says so when there is no online price, and a new answer drops the old quote', async () => {
-  const { user, container } = renderFlow({
-    ...allDone,
-    answers: { ...willowBakery, employees: '3' },
-  })
-  await user.click(button('Continue application'))
-  await user.click(button('Get my price'))
-  await heading('We can’t price this online')
-  expect(screen.getByText(/online price for 3 employees/)).toBeVisible()
-  await expectAccessible(container)
-
-  await user.click(button('Change your answers'))
-  await user.click(button('Edit a few more details'))
-  await user.clear(screen.getByLabelText('How many employees do you have?'))
-  await waitFor(() => expect(storage.load()?.quote.status).toBe('idle'))
+  await priceHeading('Your price')
 })

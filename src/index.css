@@ -23,9 +23,10 @@
  *   muted-ink on cream    6.8:1   secondary text
  *   black on pink        10.9:1
  *   black on lime        14.7:1
+ *   black on amber       11.1:1   "needs attention"
  *
- * Pink (1.9:1) and lime (1.4:1) disappear against cream. Use them as fills
- * with black text, never as text, icons or the only edge of a control.
+ * Pink (1.9:1), amber (1.9:1) and lime (1.4:1) disappear against cream. Use them
+ * as fills with black text, never as text, icons or the only edge of a control.
  */
 @theme {
   /* Remove Tailwind's default palette, so only the colours below exist. */
@@ -45,6 +46,7 @@
 
   --color-pink: #fba49a;
   --color-lime: #d5df7e;
+  --color-amber: #f2b134;
   --color-disabled-bg: #e9e7d6;
 
   /* Where the text selection starts before it fades to red. White on it: 5.8:1. */

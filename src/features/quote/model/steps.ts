@@ -1,14 +1,15 @@
 import { type Answers, emptyAnswers, stepSchemas } from './answers'
-import type { Quote } from './quote'
+import type { PreviousPrice, Quote } from './quote'
 
 export type QuestionStep = keyof typeof stepSchemas
-export type Step = QuestionStep | 'review'
-export type View = Step | 'quote'
+export type View = QuestionStep | 'quote'
 
 export interface Draft {
   answers: Answers
   completed: QuestionStep[]
+  visited: View[]
   quote: Quote
+  previousPrice: PreviousPrice | null
 }
 
 export const questionSteps: QuestionStep[] = [
@@ -19,7 +20,7 @@ export const questionSteps: QuestionStep[] = [
   'details',
 ]
 
-export const steps: Step[] = [...questionSteps, 'review']
+export const views: View[] = [...questionSteps, 'quote']
 
 export const viewTitles: Record<View, string> = {
   activity: 'Type of business',
@@ -27,41 +28,90 @@ export const viewTitles: Record<View, string> = {
   contact: 'Contact',
   cover: 'Choose your cover',
   details: 'A few more details',
-  review: 'Check your answers',
-  quote: 'Your price',
+  quote: 'Your quote',
 }
 
-export const stages: { title: string; views: View[] }[] = [
+export interface Stage {
+  title: string
+  views: View[]
+}
+
+export const stages: Stage[] = [
   { title: 'Your business', views: ['activity', 'business', 'contact'] },
   { title: 'Your cover', views: ['cover', 'details'] },
-  { title: 'Your quote', views: ['review', 'quote'] },
+  { title: 'Your quote', views: ['quote'] },
   { title: 'Buy', views: [] },
 ]
 
-export const isStepDone = (draft: Draft, step: QuestionStep) =>
+const isStepDone = (draft: Draft, step: QuestionStep) =>
   draft.completed.includes(step) &&
   stepSchemas[step].safeParse(draft.answers).success
 
-const nextUnfinishedStep = (draft: Draft): Step =>
-  questionSteps.find((step) => !isStepDone(draft, step)) ?? 'review'
+/** The next unfinished step, or the quote. Also where to resume. */
+export const nextUnfinishedView = (draft: Draft): View =>
+  questionSteps.find((step) => !isStepDone(draft, step)) ?? 'quote'
 
 export const allQuestionsDone = (draft: Draft) =>
-  nextUnfinishedStep(draft) === 'review'
+  nextUnfinishedView(draft) === 'quote'
 
-/** Where a returning customer should pick up. */
-export const resumeView = (draft: Draft): View =>
-  draft.quote.status === 'idle' ? nextUnfinishedStep(draft) : 'quote'
-
-/** Moves one step on, or straight back to the summary when only editing. */
-export const viewAfter = (draft: Draft, step: QuestionStep): Step =>
-  allQuestionsDone(draft) ? 'review' : steps[steps.indexOf(step) + 1]
-
-export function canVisit(draft: Draft, view: View) {
-  if (view === 'quote') return draft.quote.status !== 'idle'
-  const reached = steps.indexOf(nextUnfinishedStep(draft))
-  return steps.indexOf(view) <= reached
+/** Moves one step on, or straight to the quote when only editing. */
+export function viewAfter(draft: Draft, step: QuestionStep): View {
+  if (allQuestionsDone(draft)) return 'quote'
+  return (
+    questionSteps[questionSteps.indexOf(step) + 1] ?? nextUnfinishedView(draft)
+  )
 }
 
-export const hasProgress = ({ answers, completed }: Draft) =>
+/** Any step already reached is open. The quote needs every answer. */
+export function canVisit(draft: Draft, view: View) {
+  const next = nextUnfinishedView(draft)
+  if (view === 'quote') return next === 'quote'
+  return (
+    draft.visited.includes(view) || views.indexOf(view) <= views.indexOf(next)
+  )
+}
+
+export type StepStatus = 'todo' | 'done' | 'attention'
+
+/** Warns only about a step the customer has already been to and left. */
+export function viewStatus(
+  draft: Draft,
+  view: View,
+  current: View,
+): StepStatus {
+  if (view === 'quote') {
+    if (!allQuestionsDone(draft)) return 'todo'
+    if (draft.quote.status === 'ready') return 'done'
+    return ['failed', 'unavailable'].includes(draft.quote.status)
+      ? 'attention'
+      : 'todo'
+  }
+  if (isStepDone(draft, view)) return 'done'
+  const wasLeft = draft.visited.includes(view) && view !== current
+  return wasLeft || draft.completed.includes(view) ? 'attention' : 'todo'
+}
+
+export function stageStatus(
+  draft: Draft,
+  stage: Stage,
+  current: View,
+): StepStatus {
+  const statuses = stage.views.map((view) => viewStatus(draft, view, current))
+  if (statuses.includes('attention')) return 'attention'
+  return statuses.length > 0 && statuses.every((status) => status === 'done')
+    ? 'done'
+    : 'todo'
+}
+
+/** Opens what needs attention first, otherwise the start of the stage. */
+export const stageEntry = (draft: Draft, stage: Stage, current: View) =>
+  stage.views.find(
+    (view) => viewStatus(draft, view, current) === 'attention',
+  ) ?? stage.views[0]
+
+export const hasProgress = ({
+  answers,
+  completed,
+}: Pick<Draft, 'answers' | 'completed'>) =>
   completed.length > 0 ||
   JSON.stringify(answers) !== JSON.stringify(emptyAnswers)

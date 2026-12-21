@@ -1,4 +1,4 @@
-import { formatDate, formatPounds, parsePounds } from '@/lib/format'
+import { formatPounds, parsePounds } from '@/lib/format'
 
 import { activityLabel } from './activities'
 import type { Answers } from './answers'
@@ -11,12 +11,8 @@ export interface SummarySection {
   rows: { label: string; value: string }[]
 }
 
+/** Everything except the cover, which the quote page explains in full. */
 export function summarise(answers: Answers): SummarySection[] {
-  const covers = [
-    answers.liability && 'Public liability',
-    answers.equipment && 'Business equipment',
-  ].filter(Boolean)
-
   return [
     {
       step: 'activity',
@@ -36,7 +32,12 @@ export function summarise(answers: Answers): SummarySection[] {
           label: 'Premises',
           value: optionLabel(premisesOptions, answers.premises),
         },
-        { label: 'Trading since', value: answers.tradingSince },
+        {
+          label: 'Trading since',
+          value: answers.notTradingYet
+            ? 'Not trading yet'
+            : answers.tradingSince,
+        },
       ],
     },
     {
@@ -45,22 +46,6 @@ export function summarise(answers: Answers): SummarySection[] {
       rows: [
         { label: 'Name', value: answers.contactName },
         { label: 'Email', value: answers.email },
-      ],
-    },
-    {
-      step: 'cover',
-      title: 'Your cover',
-      rows: [
-        { label: 'Cover', value: covers.join(' and ') },
-        ...(answers.equipment
-          ? [
-              {
-                label: 'Equipment cover amount',
-                value: formatPounds(parsePounds(answers.equipmentAmount)),
-              },
-            ]
-          : []),
-        { label: 'Cover starts', value: formatDate(answers.startDate) },
       ],
     },
     {
