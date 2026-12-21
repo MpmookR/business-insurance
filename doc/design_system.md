@@ -56,7 +56,10 @@ TODO
 
 ## Radius and shadows
 
-- Radii: `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`
+- Corners are 24px with 60% smoothing by default. Every size (`rounded`, `rounded-sm` to `rounded-4xl`) gives the same corner, so there is nothing to choose.
+- Buttons, inputs and badges are shorter than 48px, so a 24px corner makes them pills.
+- `rounded-full` is for true pills and circles, and is never smoothed.
+- Smoothing uses CSS `corner-shape`, which not every browser supports. The others show plain 24px corners.
 - Hard shadow: `shadow-hard` (6px right, 6px down, no blur, black)
 
 ## Components

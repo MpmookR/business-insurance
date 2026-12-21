@@ -52,19 +52,62 @@
   --font-hand: 'Caveat', cursive;
   --font-display: 'Anton', Impact, sans-serif;
 
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.625rem;
-  --radius-xl: 0.875rem;
-  --radius-4xl: 1.625rem;
+  /* One corner for everything: 24px. Every size name resolves to it. */
+  --radius-*: initial;
+  --radius: var(--corner-radius);
+  --radius-xs: var(--radius);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
 
   --shadow-hard: 6px 6px 0 var(--color-black);
 }
 
+/*
+ * Corners: 24px with Figma's 60% corner smoothing.
+ *
+ * Figma starts a smoothed curve further from the corner: radius x (1 + smoothing),
+ * so 38.4px here. superellipse(1.78) over that length passes through the same
+ * midpoint as a 24px circle. If the smoothing changes, retune the 1.78 by eye.
+ *
+ * Browsers without corner-shape show plain 24px corners.
+ */
+:root {
+  --corner-radius: 1.5rem;
+  --corner-smoothing: 0.6;
+  --corner-shape: superellipse(1.78);
+}
+
+@supports (corner-shape: superellipse(1.78)) {
+  :root {
+    --radius: calc(var(--corner-radius) * (1 + var(--corner-smoothing)));
+  }
+
+  @layer base {
+    *,
+    ::before,
+    ::after {
+      corner-shape: var(--corner-shape);
+    }
+
+    /* Pills and circles stay round. Controls under 48px tall are pills at 24px. */
+    .rounded-full,
+    [data-slot='button'],
+    [data-slot='badge'],
+    [data-slot='input'],
+    [data-slot='input-group']:not(:has(textarea)),
+    [data-slot='command-item'] {
+      corner-shape: round;
+    }
+  }
+}
+
 /* shadcn/ui's semantic names, pointed at the palette above. */
 :root {
-  --radius: var(--radius-lg);
-
   --background: var(--color-cream);
   --foreground: var(--color-black);
   --card: var(--color-white);
