@@ -94,8 +94,7 @@ Build each component when a screen first needs it, and add it here.
 | CoverDetailsDialog | The information button on a cover card and the overlay it opens. Fills the screen on a phone |
 | ReadyPrice | The price, how much it changed, then short labelled facts: why, the cover limits and the dates |
 | Highlight | White words on red, for how much the price went up or down. One short phrase per screen |
-| ExclusionNote | The short version of what isn't covered, for the cover step and the quote page |
-| NotIncluded | The full card with a photo of what isn't covered, for the policy page. Information only, so no checkbox |
+| ExclusionNote | A short note on what isn't covered, for the cover step, quote and policy pages. Information only, so no checkbox |
 | Notice | Exclusions and errors, always with an icon and text |
 | SaveIndicator | Shows whether answers are saving, saved or couldn’t be saved |
 | DemoControls | Resetting the prototype, and how to see a payment fail |
@@ -105,7 +104,7 @@ Build each component when a screen first needs it, and add it here.
 ## States
 
 - Errors use an icon and a message, never colour alone.
-- Anything that isn't covered uses the warning triangle, on every page. On the cover step it's filled amber with a black outline.
+- Anything that isn't covered uses the warning triangle, on every page. In the short note it's filled amber with a black outline.
 - Steps: an empty circle (not started), a green tick (done), or amber with "!" (needs attention). Warn only about a step the customer has visited and left unfinished.
 - Other states: TODO
 

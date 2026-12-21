@@ -5,7 +5,7 @@ import { TODAY } from '@/lib/today'
 
 import { CoverSummary } from '../components/CoverSummary'
 import { DetailList } from '../components/DetailList'
-import { NotIncluded } from '../components/NotIncluded'
+import { ExclusionNote } from '../components/ExclusionNote'
 import { ScreenHeading } from '../components/ScreenHeading'
 import { paymentPlan } from '../model/purchase'
 import { useQuote } from '../state/quote-context'
@@ -101,7 +101,7 @@ export function ConfirmationScreen() {
         </h2>
         <CoverSummary answers={answers} />
       </section>
-      <NotIncluded />
+      <ExclusionNote />
     </div>
   )
 }

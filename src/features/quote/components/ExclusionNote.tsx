@@ -1,6 +1,6 @@
 import { TriangleAlertIcon } from 'lucide-react'
 
-/** A quiet version of NotIncluded, so it doesn't compete with the covers. */
+/** Kept small, so it doesn't compete with the covers or the price. */
 export function ExclusionNote() {
   return (
     <section aria-labelledby="exclusion-title" className="flex gap-4">
