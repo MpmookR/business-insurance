@@ -70,6 +70,7 @@
   --radius-4xl: var(--radius);
 
   --shadow-hard: 6px 6px 0 var(--color-black);
+  --shadow-edge: 0 2px 0 var(--color-green-dark);
 
   --animate-quote-progress: quote-progress 2.4s ease-out both;
 

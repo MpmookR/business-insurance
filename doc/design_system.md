@@ -69,6 +69,7 @@ Sizes, line heights and weights: TODO
 - `rounded-full` is for true pills and circles, and is never smoothed.
 - Smoothing uses CSS `corner-shape`, which not every browser supports. The others show plain 24px corners.
 - Hard shadow: `shadow-hard` (6px right, 6px down, no blur, black)
+- Button edge: `shadow-edge` (2px down, no blur, dark green). Main green buttons only. The button sinks into it when pressed
 
 ## Components
 
