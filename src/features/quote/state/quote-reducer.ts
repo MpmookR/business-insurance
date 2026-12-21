@@ -1,9 +1,12 @@
 import { type Answers, emptyAnswers } from '../model/answers'
 import { answersKey, type Quote } from '../model/quote'
+import type { PaymentFailure, Policy } from '../model/purchase'
 import {
   allQuestionsDone,
+  canAccept,
   type Draft,
   hasProgress,
+  isAccepted,
   type QuestionStep,
   type View,
   viewAfter,
@@ -19,6 +22,10 @@ export type QuoteAction =
   | { type: 'viewOpened'; view: View }
   | { type: 'quoteRequested' }
   | { type: 'quoteSettled'; quote: Extract<Quote, { answersKey: string }> }
+  | { type: 'quoteAccepted'; id: string }
+  | { type: 'paymentStarted' }
+  | { type: 'paymentFailed'; reason: PaymentFailure }
+  | { type: 'policyIssued'; policy: Policy }
   | { type: 'restarted' }
 
 const freshState: QuoteState = {
@@ -27,14 +34,28 @@ const freshState: QuoteState = {
   visited: ['activity'],
   quote: { status: 'idle' },
   previousPrice: null,
+  acceptance: null,
+  payment: { status: 'idle' },
+  policy: null,
   view: 'activity',
 }
 
-export const initialState = (saved: Draft | null): QuoteState =>
-  saved && hasProgress(saved) ? { ...saved, view: 'resume' } : freshState
+export function initialState(saved: Draft | null): QuoteState {
+  if (!saved || !hasProgress(saved)) return freshState
+  return { ...saved, view: saved.policy ? 'confirmation' : 'resume' }
+}
+
+/** An edit or a new quote means the customer has to accept again. */
+function cancelAcceptance(state: QuoteState): QuoteState {
+  return {
+    ...state,
+    acceptance: state.acceptance && { ...state.acceptance, isCurrent: false },
+    payment: { status: 'idle' },
+  }
+}
 
 const generate = (state: QuoteState): QuoteState => ({
-  ...state,
+  ...cancelAcceptance(state),
   quote: { status: 'generating', answersKey: answersKey(state.answers) },
 })
 
@@ -56,7 +77,12 @@ const open = (state: QuoteState, view: View): QuoteState =>
   })
 
 /** A price never outlives the answers behind it. */
-function changeAnswers(state: QuoteState, answers: Answers): QuoteState {
+function changeAnswers(current: QuoteState, answers: Answers): QuoteState {
+  if (current.policy || current.payment.status === 'processing') return current
+  if (JSON.stringify(answers) === JSON.stringify(current.answers)) {
+    return current
+  }
+  const state = cancelAcceptance(current)
   const { quote } = state
   const isStillPriced =
     'answersKey' in quote && quote.answersKey === answersKey(answers)
@@ -100,6 +126,36 @@ export function quoteReducer(
       return state.quote.status === 'generating' &&
         state.quote.answersKey === action.quote.answersKey
         ? { ...state, quote: action.quote }
+        : state
+    case 'quoteAccepted':
+      return canAccept(state)
+        ? open(
+            {
+              ...state,
+              acceptance: { id: action.id, isCurrent: true },
+              payment: { status: 'idle' },
+            },
+            'pay',
+          )
+        : state
+    case 'paymentStarted':
+      return isAccepted(state) && !state.policy
+        ? { ...state, payment: { status: 'processing' } }
+        : state
+    case 'paymentFailed':
+      return state.payment.status === 'processing'
+        ? { ...state, payment: { status: 'failed', reason: action.reason } }
+        : state
+    case 'policyIssued':
+      return state.payment.status === 'processing'
+        ? open(
+            {
+              ...state,
+              payment: { status: 'idle' },
+              policy: action.policy,
+            },
+            'confirmation',
+          )
         : state
     case 'restarted':
       return freshState

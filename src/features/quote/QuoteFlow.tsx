@@ -5,6 +5,9 @@ import { type ComponentType, useEffect } from 'react'
 import { DemoControls } from './components/DemoControls'
 import { StepBar, StepList } from './components/StepList'
 import { hasProgress, type View, viewTitles } from './model/steps'
+import { AcceptScreen } from './screens/AcceptScreen'
+import { ConfirmationScreen } from './screens/ConfirmationScreen'
+import { PaymentScreen } from './screens/PaymentScreen'
 import {
   ActivityScreen,
   BusinessScreen,
@@ -23,6 +26,9 @@ const screens: Record<View, ComponentType> = {
   cover: CoverScreen,
   details: DetailsScreen,
   quote: QuoteScreen,
+  accept: AcceptScreen,
+  pay: PaymentScreen,
+  confirmation: ConfirmationScreen,
 }
 
 export function QuoteFlow() {

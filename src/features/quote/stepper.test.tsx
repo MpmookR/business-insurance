@@ -65,7 +65,7 @@ test('changing an answer from the step list updates the price', async () => {
 
 test('the phone progress bar opens the same steps', async () => {
   const { user, container } = await renderQuote()
-  const toggle = button(/Step 6 of 6/)
+  const toggle = button(/Step 6 of 9/)
   await user.click(toggle)
   expect(toggle).toHaveAttribute('aria-expanded', 'true')
   await expectAccessible(container)
@@ -73,5 +73,5 @@ test('the phone progress bar opens the same steps', async () => {
     steps().getAllByRole('button', { name: 'Your cover, done' })[1],
   )
   expect(await heading('What would you like to protect?')).toHaveFocus()
-  expect(button(/Step 4 of 6/)).toHaveAttribute('aria-expanded', 'false')
+  expect(button(/Step 4 of 9/)).toHaveAttribute('aria-expanded', 'false')
 })

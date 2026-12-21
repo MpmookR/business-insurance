@@ -1,11 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import {
-  type ReactNode,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
+import { type ReactNode, useEffect, useLayoutEffect, useRef } from 'react'
 import { FormProvider, type Resolver, useForm } from 'react-hook-form'
 
 import { Button } from '@/components/ui/button'
@@ -20,6 +14,8 @@ interface EditableSectionProps {
   title: string
   heading?: 'h2' | 'h3'
   answers: Answers
+  isEditing: boolean
+  onEditingChange: (isEditing: boolean) => void
   onSave: (changes: Partial<Answers>) => void
   className?: string
   /** What the section shows when it isn't being edited. */
@@ -31,11 +27,12 @@ export function EditableSection({
   title,
   heading: Heading = 'h3',
   answers,
+  isEditing,
+  onEditingChange,
   onSave,
   className,
   children,
 }: EditableSectionProps) {
-  const [isEditing, setIsEditing] = useState(false)
   const editButton = useRef<HTMLButtonElement>(null)
   const wasEditing = useRef(false)
 
@@ -65,7 +62,7 @@ export function EditableSection({
             ref={editButton}
             variant="outline"
             className="text-base"
-            onClick={() => setIsEditing(true)}
+            onClick={() => onEditingChange(true)}
           >
             Edit <span className="sr-only">{title.toLowerCase()}</span>
           </Button>
@@ -75,9 +72,9 @@ export function EditableSection({
         <SectionEditor
           step={step}
           answers={answers}
-          onCancel={() => setIsEditing(false)}
+          onCancel={() => onEditingChange(false)}
           onSave={(changes) => {
-            setIsEditing(false)
+            onEditingChange(false)
             onSave(changes)
           }}
         />

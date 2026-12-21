@@ -48,7 +48,7 @@ test('welcomes a returning customer back to the next unfinished step', async () 
     completed: ['activity', 'business', 'contact'],
   })
   await heading('Welcome back, Alex')
-  expect(screen.getByText('Step 4 of 6')).toBeVisible()
+  expect(screen.getByText('Step 4 of 9')).toBeVisible()
   await expectAccessible(container)
   await user.click(button('Continue application'))
   await heading('What would you like to protect?')

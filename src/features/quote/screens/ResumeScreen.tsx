@@ -12,7 +12,7 @@ import {
 
 import { ScreenHeading } from '../components/ScreenHeading'
 import { ProgressBar } from '../components/StepList'
-import { nextUnfinishedView, views, viewTitles } from '../model/steps'
+import { isAccepted, resumeView, views, viewTitles } from '../model/steps'
 import { useQuote } from '../state/quote-context'
 
 export function ResumeScreen() {
@@ -21,8 +21,13 @@ export function ResumeScreen() {
 
   const firstName = state.answers.contactName.trim().split(/\s+/)[0]
   const businessName = state.answers.businessName.trim()
-  const next = nextUnfinishedView(state)
+  const next = resumeView(state)
   const hasPrice = state.quote.status === 'ready'
+  const buttonLabel = isAccepted(state)
+    ? 'Continue to payment'
+    : hasPrice
+      ? 'See my quote'
+      : 'Continue application'
   const position = views.indexOf(next) + 1
 
   return (
@@ -46,7 +51,7 @@ export function ResumeScreen() {
       </div>
       <div className="grid gap-3">
         <Button size="lg" className="text-base" onClick={() => openView(next)}>
-          {hasPrice ? 'See my quote' : 'Continue application'}
+          {buttonLabel}
           <ArrowRightIcon aria-hidden />
         </Button>
         <Button

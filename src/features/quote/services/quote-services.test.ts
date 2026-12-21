@@ -5,6 +5,7 @@ import { willowBakery } from '@/test/willow-bakery'
 import { answersKey } from '../model/quote'
 import type { Draft } from '../model/steps'
 import { LocalDraftStorage } from './draft-storage'
+import { CardDeclinedError, SimulatedPurchaseService } from './purchase-service'
 import { SimulatedQuoteService } from './quote-service'
 
 afterEach(() => localStorage.clear())
@@ -16,6 +17,9 @@ const draft: Draft = {
   visited: ['activity'],
   quote: { status: 'idle' },
   previousPrice: null,
+  acceptance: null,
+  payment: { status: 'idle' },
+  policy: null,
 }
 
 test('restores a saved draft', () => {
@@ -46,6 +50,31 @@ test('a quote interrupted by closing the page can be retried', () => {
     answersKey: key,
     reason: 'interrupted',
   })
+})
+
+test('a payment interrupted by closing the page can be retried', () => {
+  storage.save({ ...draft, payment: { status: 'processing' } })
+  expect(storage.load()?.payment).toEqual({
+    status: 'failed',
+    reason: 'interrupted',
+  })
+})
+
+test('one purchase pays once, and only a declined card can be retried', async () => {
+  const service = new SimulatedPurchaseService(0)
+  const request = { purchaseId: 'a', amount: 82, cardNumber: '' }
+  const declined = { ...request, cardNumber: '4000 0000 0000 0002' }
+  const accepted = { ...request, cardNumber: '4242 4242 4242 4242' }
+
+  await expect(service.purchase(declined)).rejects.toThrow(CardDeclinedError)
+  const paid = service.purchase(accepted)
+  expect(service.purchase(accepted)).toBe(paid)
+  await expect(paid).resolves.toMatchObject({
+    reference: 'DEMO-WB-001',
+    amountPaid: 82,
+    cardEnding: '4242',
+  })
+  expect(service.purchase(accepted)).toBe(paid)
 })
 
 test('repeated requests share one quote, and a failure can be retried', async () => {

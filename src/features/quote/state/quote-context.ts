@@ -10,6 +10,8 @@ export interface QuoteContextValue {
   completeStep: (step: QuestionStep) => void
   openView: (view: View) => void
   requestQuote: () => void
+  acceptQuote: () => void
+  pay: (cardNumber: string) => void
   restart: () => void
   failNextQuote: boolean
   setFailNextQuote: (fail: boolean) => void

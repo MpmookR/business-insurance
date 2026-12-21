@@ -1,4 +1,3 @@
-import { ArrowRightIcon } from 'lucide-react'
 import { type ReactNode, useEffect, useRef } from 'react'
 
 import { Button } from '@/components/ui/button'
@@ -14,10 +13,12 @@ interface PricePanelProps {
   answers: Answers
   previousPrice: PreviousPrice | null
   onRequest: () => void
+  /** The next step, when there is one. */
+  action: ReactNode
 }
 
 /** The top of the quote page: every state of the price, in one place. */
-export function PricePanel({ quote, ...props }: PricePanelProps) {
+export function PricePanel({ quote, action, ...props }: PricePanelProps) {
   const heading = useRef<HTMLHeadingElement>(null)
   const { title, body, announcement } = describe(quote, props)
   const isWorking = quote.status === 'generating'
@@ -44,6 +45,7 @@ export function PricePanel({ quote, ...props }: PricePanelProps) {
         {title}
       </h2>
       {body}
+      {action}
       <p role="status" className="sr-only">
         {announcement}
       </p>
@@ -59,7 +61,11 @@ interface PanelContent {
 
 function describe(
   quote: Quote,
-  { answers, previousPrice, onRequest }: Omit<PricePanelProps, 'quote'>,
+  {
+    answers,
+    previousPrice,
+    onRequest,
+  }: Omit<PricePanelProps, 'quote' | 'action'>,
 ): PanelContent {
   const outOfDate = previousPrice && <OutOfDatePrice {...previousPrice} />
 
@@ -72,7 +78,6 @@ function describe(
             <p>
               Your price is based on the answers below, so check they’re right.
             </p>
-            <RequestButton onRequest={onRequest} />
           </>
         ),
       }
@@ -192,18 +197,5 @@ function OutOfDatePrice({ monthlyPrice, employees }: PreviousPrice) {
       Your old price of <s>{formatPounds(monthlyPrice)}</s> a month was for{' '}
       {countEmployees(employees)}. It’s out of date, so you can’t buy at it.
     </p>
-  )
-}
-
-export function RequestButton({ onRequest }: { onRequest: () => void }) {
-  return (
-    <Button
-      size="lg"
-      className="text-base sm:justify-self-start"
-      onClick={onRequest}
-    >
-      Get my price
-      <ArrowRightIcon aria-hidden />
-    </Button>
   )
 }

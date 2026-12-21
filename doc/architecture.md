@@ -69,7 +69,9 @@ State uses React's reducer and context, so there is no extra state library.
 
 ## Database and storage
 
-No database. The draft, progress and quote are saved in the browser with localStorage. The behaviour is in [Product requirements](prd.md).
+No database. The draft, progress, quote, acceptance and policy are saved in the browser with localStorage. Card details stay in the payment form and are never saved, apart from the last four digits of the test card on the receipt.
+
+Payment is simulated behind the `PurchaseService` interface. Each acceptance has its own id, and one id can only pay once. Any edit to the answers cancels the acceptance. The behaviour is in [Product requirements](prd.md).
 
 ## External services
 

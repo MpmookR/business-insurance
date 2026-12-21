@@ -9,7 +9,7 @@ import {
   renderFlow,
 } from '@/test/render-flow'
 
-test('goes from the first question to the £65 quote', async () => {
+test('goes from the first question to an £82 policy', async () => {
   const { user, container } = renderFlow()
   const next = () => user.click(button('Next'))
   const type = (label: string, text: string) =>
@@ -78,5 +78,36 @@ test('goes from the first question to the £65 quote', async () => {
   expect(screen.getByText('Up to £15,000')).toBeVisible()
   expect(screen.getByText(/You pay the first £250/)).toBeVisible()
   expect(screen.getByText('Not covered')).toBeVisible()
+  await expectAccessible(container)
+
+  await user.click(button('Edit a few more details'))
+  await user.clear(screen.getByLabelText('How many employees do you have?'))
+  await type('How many employees do you have?', '4')
+  expect(
+    screen.queryByRole('button', { name: /Continue at/ }),
+  ).not.toBeInTheDocument()
+  await user.click(button('Save changes'))
+  await priceHeading('Your price')
+  await user.click(
+    screen.getAllByRole('button', { name: 'Continue at £82 a month' })[0],
+  )
+
+  await heading('Check and accept your quote')
+  expect(screen.getByText('£984')).toBeVisible()
+  await user.click(screen.getByLabelText(/We have 4 employees/))
+  await user.click(screen.getByLabelText(/I accept this quote at £82 a month/))
+  await user.click(button('Accept and go to payment'))
+
+  await heading('Pay your first £82')
+  expect(screen.getByLabelText('Name on card')).toHaveValue('Alex Morgan')
+  await user.click(button('Use this card: payment works'))
+  await user.click(button('Pay £82'))
+
+  expect(await heading('Willow Bakery is covered')).toHaveFocus()
+  expect(screen.getByText('DEMO-WB-001')).toBeVisible()
+  expect(screen.getByText('Active demo policy')).toBeVisible()
+  expect(screen.getByText('7 December 2026 to 6 December 2027')).toBeVisible()
+  expect(screen.getByText('£82 on 7 December 2026')).toBeVisible()
+  expect(screen.getByText('£902, in 11 monthly payments of £82')).toBeVisible()
   await expectAccessible(container)
 }, 30_000)

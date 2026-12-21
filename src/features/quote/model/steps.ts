@@ -1,8 +1,10 @@
 import { type Answers, emptyAnswers, stepSchemas } from './answers'
+import type { Acceptance, Payment, Policy } from './purchase'
 import type { PreviousPrice, Quote } from './quote'
 
 export type QuestionStep = keyof typeof stepSchemas
-export type View = QuestionStep | 'quote'
+export type PurchaseView = 'accept' | 'pay' | 'confirmation'
+export type View = QuestionStep | 'quote' | PurchaseView
 
 export interface Draft {
   answers: Answers
@@ -10,6 +12,9 @@ export interface Draft {
   visited: View[]
   quote: Quote
   previousPrice: PreviousPrice | null
+  acceptance: Acceptance | null
+  payment: Payment
+  policy: Policy | null
 }
 
 export const questionSteps: QuestionStep[] = [
@@ -20,7 +25,13 @@ export const questionSteps: QuestionStep[] = [
   'details',
 ]
 
-export const views: View[] = [...questionSteps, 'quote']
+export const views: View[] = [
+  ...questionSteps,
+  'quote',
+  'accept',
+  'pay',
+  'confirmation',
+]
 
 export const viewTitles: Record<View, string> = {
   activity: 'Type of business',
@@ -29,6 +40,9 @@ export const viewTitles: Record<View, string> = {
   cover: 'Choose your cover',
   details: 'A few more details',
   quote: 'Your quote',
+  accept: 'Check and accept',
+  pay: 'Pay',
+  confirmation: 'Your policy',
 }
 
 export interface Stage {
@@ -40,14 +54,14 @@ export const stages: Stage[] = [
   { title: 'Your business', views: ['activity', 'business', 'contact'] },
   { title: 'Your cover', views: ['cover', 'details'] },
   { title: 'Your quote', views: ['quote'] },
-  { title: 'Buy', views: [] },
+  { title: 'Buy', views: ['accept', 'pay', 'confirmation'] },
 ]
 
 const isStepDone = (draft: Draft, step: QuestionStep) =>
   draft.completed.includes(step) &&
   stepSchemas[step].safeParse(draft.answers).success
 
-/** The next unfinished step, or the quote. Also where to resume. */
+/** The next unfinished question, or the quote once they're all answered. */
 export const nextUnfinishedView = (draft: Draft): View =>
   questionSteps.find((step) => !isStepDone(draft, step)) ?? 'quote'
 
@@ -62,8 +76,27 @@ export function viewAfter(draft: Draft, step: QuestionStep): View {
   )
 }
 
-/** Any step already reached is open. The quote needs every answer. */
+/** Only an up-to-date price can be accepted. */
+export const canAccept = (draft: Draft) =>
+  draft.quote.status === 'ready' && allQuestionsDone(draft)
+
+export const isAccepted = (draft: Draft) =>
+  canAccept(draft) && Boolean(draft.acceptance?.isCurrent)
+
+/** Where a returning customer picks up. */
+export function resumeView(draft: Draft): View {
+  if (draft.policy) return 'confirmation'
+  return isAccepted(draft) ? 'pay' : nextUnfinishedView(draft)
+}
+
+/** Any step already reached is open. Nothing moves during or after payment. */
 export function canVisit(draft: Draft, view: View) {
+  if (draft.policy) return view === 'confirmation'
+  if (draft.payment.status === 'processing') return view === 'pay'
+  if (view === 'confirmation') return false
+  if (view === 'pay') return isAccepted(draft)
+  if (view === 'accept') return canAccept(draft)
+
   const next = nextUnfinishedView(draft)
   if (view === 'quote') return next === 'quote'
   return (
@@ -79,6 +112,13 @@ export function viewStatus(
   view: View,
   current: View,
 ): StepStatus {
+  if (view === 'confirmation') return draft.policy ? 'done' : 'todo'
+  if (view === 'accept') return isAccepted(draft) ? 'done' : 'todo'
+  if (view === 'pay') {
+    if (draft.policy) return 'done'
+    const hasFailed = isAccepted(draft) && draft.payment.status === 'failed'
+    return hasFailed && view !== current ? 'attention' : 'todo'
+  }
   if (view === 'quote') {
     if (!allQuestionsDone(draft)) return 'todo'
     if (draft.quote.status === 'ready') return 'done'

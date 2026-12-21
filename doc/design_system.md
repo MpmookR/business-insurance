@@ -93,7 +93,7 @@ Build each component when a screen first needs it, and add it here.
 | Notice | Exclusions and errors, always with an icon and text |
 | DemoControls | Making a quote fail and resetting the prototype |
 
-**Planned for the purchase part:** payment schedule; test card form; receipt
+**Purchase part:** cover summary; payment plan; test cards and payment form; policy card; receipt with a red "Paid" stamp
 
 ## States
 

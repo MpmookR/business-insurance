@@ -11,6 +11,10 @@ import {
 import type { Answers } from '../model/answers'
 import { hasProgress, type QuestionStep, type View } from '../model/steps'
 import type { DraftStorage } from '../services/draft-storage'
+import {
+  CardDeclinedError,
+  type PurchaseService,
+} from '../services/purchase-service'
 import type { QuoteService } from '../services/quote-service'
 import { QuoteContext } from './quote-context'
 import { initialState, quoteReducer } from './quote-reducer'
@@ -19,25 +23,26 @@ import { useViewHistory } from './use-view-history'
 interface QuoteProviderProps {
   children: ReactNode
   quoteService: QuoteService
+  purchaseService: PurchaseService
   draftStorage: DraftStorage
 }
 
 export function QuoteProvider({
   children,
   quoteService,
+  purchaseService,
   draftStorage,
 }: QuoteProviderProps) {
   const [state, dispatch] = useReducer(quoteReducer, draftStorage, (storage) =>
     initialState(storage.load()),
   )
   const [failNextQuote, setFailNextQuote] = useState(false)
-  const { answers, completed, visited, quote, previousPrice } = state
+  const { answers, quote, acceptance, payment } = state
 
   useEffect(() => {
-    const draft = { answers, completed, visited, quote, previousPrice }
-    if (hasProgress(draft)) draftStorage.save(draft)
+    if (hasProgress(state)) draftStorage.save(state)
     else draftStorage.clear()
-  }, [answers, completed, visited, quote, previousPrice, draftStorage])
+  }, [state, draftStorage])
 
   const openView = useCallback(
     (view: View) => dispatch({ type: 'viewOpened', view }),
@@ -67,6 +72,29 @@ export function QuoteProvider({
     if (generatingKey) void askForPrice(generatingKey)
   }, [generatingKey])
 
+  const pay = useCallback(
+    (cardNumber: string) => {
+      if (quote.status !== 'ready' || !acceptance?.isCurrent) return
+      if (payment.status === 'processing') return
+      dispatch({ type: 'paymentStarted' })
+      purchaseService
+        .purchase({
+          purchaseId: acceptance.id,
+          cardNumber,
+          amount: quote.monthlyPrice,
+        })
+        .then(
+          (policy) => dispatch({ type: 'policyIssued', policy }),
+          (error: unknown) =>
+            dispatch({
+              type: 'paymentFailed',
+              reason: error instanceof CardDeclinedError ? 'declined' : 'error',
+            }),
+        )
+    },
+    [quote, acceptance, payment.status, purchaseService],
+  )
+
   const value = useMemo(
     () => ({
       state,
@@ -78,12 +106,15 @@ export function QuoteProvider({
         dispatch({ type: 'answersChanged', answers: next }),
       completeStep: (step: QuestionStep) =>
         dispatch({ type: 'stepCompleted', step }),
+      acceptQuote: () =>
+        dispatch({ type: 'quoteAccepted', id: String(Date.now()) }),
+      pay,
       restart: () => {
         setFailNextQuote(false)
         dispatch({ type: 'restarted' })
       },
     }),
-    [state, openView, failNextQuote],
+    [state, openView, pay, failNextQuote],
   )
 
   return <QuoteContext value={value}>{children}</QuoteContext>

@@ -23,6 +23,9 @@ export function DemoControls() {
         <Button variant="outline" onClick={restart}>
           Reset the prototype
         </Button>
+        <p className="basis-full">
+          To see a payment fail, choose the declined test card at checkout.
+        </p>
       </div>
     </details>
   )

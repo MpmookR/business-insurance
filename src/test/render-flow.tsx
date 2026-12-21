@@ -7,9 +7,11 @@ import {
   LocalDraftStorage,
   QuoteFlow,
   QuoteProvider,
+  SimulatedPurchaseService,
   SimulatedQuoteService,
 } from '@/features/quote'
 import { answersKey } from '@/features/quote/model/quote'
+import type { PurchaseService } from '@/features/quote/services/purchase-service'
 import type { Draft } from '@/features/quote/model/steps'
 
 import { willowBakery } from './willow-bakery'
@@ -22,9 +24,15 @@ export const allDone: Draft = {
   visited: [],
   quote: { status: 'idle' },
   previousPrice: null,
+  acceptance: null,
+  payment: { status: 'idle' },
+  policy: null,
 }
 
-export function renderFlow(saved?: Draft) {
+export function renderFlow(
+  saved?: Draft,
+  purchaseService: PurchaseService = new SimulatedPurchaseService(20),
+) {
   localStorage.clear()
   window.history.replaceState(null, '', '/')
   if (saved) storage.save(saved)
@@ -32,6 +40,7 @@ export function renderFlow(saved?: Draft) {
   const view = render(
     <QuoteProvider
       quoteService={new SimulatedQuoteService(20)}
+      purchaseService={purchaseService}
       draftStorage={storage}
     >
       <QuoteFlow />
