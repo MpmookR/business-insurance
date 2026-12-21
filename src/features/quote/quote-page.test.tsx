@@ -28,7 +28,7 @@ test('correcting 2 employees to 4 updates the price on the same page', async () 
 
   await saveEmployees(user, '4')
   expect(await priceHeading('Updating your price')).toHaveFocus()
-  expect(screen.getByText(/It’s out of date/)).toBeVisible()
+  expect(screen.getByText('No longer valid')).toBeVisible()
   await expectAccessible(container)
 
   await priceHeading('Your price')
@@ -78,7 +78,7 @@ test('a failed recalculation keeps the correction and blocks the old price', asy
   failNextQuote()
   await saveEmployees(user, '4')
   await priceHeading('We couldn’t finish your quote')
-  expect(screen.getByText(/It’s out of date/)).toBeVisible()
+  expect(screen.getByText('No longer valid')).toBeVisible()
   expect(storage.load()?.answers.employees).toBe('4')
   await user.click(button('Try again'))
   await priceHeading('Your price')
@@ -88,8 +88,8 @@ test('a failed recalculation keeps the correction and blocks the old price', asy
 test('3 employees has no online price until it is corrected', async () => {
   const { user, container } = await renderQuote()
   await saveEmployees(user, '3')
-  await priceHeading('We can’t price this online')
-  expect(screen.getByText(/online price for 3 employees/)).toBeVisible()
+  await priceHeading('We can’t offer an online quote for these details')
+  expect(screen.getByText(/online quote for 3 employees/)).toBeVisible()
   await expectAccessible(container)
   await saveEmployees(user, '4')
   await priceHeading('Your price')
@@ -103,7 +103,7 @@ test('not trading yet turns off the year, without losing it', async () => {
   await user.click(screen.getByLabelText('I haven’t started trading yet'))
   expect(year).toBeDisabled()
   await user.click(button('Save changes'))
-  await priceHeading('We can’t price this online')
+  await priceHeading('We can’t offer an online quote for these details')
   expect(screen.getByText('Not trading yet')).toBeVisible()
 
   await user.click(button('Edit business details'))
@@ -128,4 +128,21 @@ test('changing back to an earlier answer shows the price being worked out', asyn
     const panel = within(screen.getByRole('region', { name: 'Your price' }))
     expect(panel.getByText(price)).toBeVisible()
   }
+})
+
+test('one cover alone leads straight back to choosing both', async () => {
+  const { user, container } = await renderQuote()
+  await user.click(button('Edit what you’re covered for'))
+  await user.click(screen.getByRole('checkbox', { name: /Your equipment/ }))
+  await user.click(button('Save changes'))
+  await priceHeading('We can’t offer an online quote for this cover')
+  expect(screen.getByText(/require both public liability/)).toBeVisible()
+  await expectAccessible(container)
+
+  await user.click(button('Review your cover'))
+  expect(screen.getByRole('checkbox', { name: /Your customers/ })).toHaveFocus()
+  await user.click(screen.getByRole('checkbox', { name: /Your equipment/ }))
+  await user.click(button('Save changes'))
+  await priceHeading('Your price')
+  expect(screen.getByText('£65')).toBeVisible()
 })

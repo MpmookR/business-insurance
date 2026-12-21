@@ -8,6 +8,7 @@ import { ExclusionNote } from '../components/ExclusionNote'
 import { PricePanel } from '../components/PricePanel'
 import { QuoteAction } from '../components/QuoteAction'
 import { ScreenHeading } from '../components/ScreenHeading'
+import { quoteHelp } from '../model/quote-help'
 import type { QuestionStep } from '../model/steps'
 import { summarise } from '../model/summary'
 import { useQuote } from '../state/quote-context'
@@ -36,6 +37,8 @@ export function QuoteScreen() {
       isEditing={editing.length > 0}
       onRequest={requestQuote}
       onContinue={() => openView('accept')}
+      help={quoteHelp(answers)}
+      onReview={(step) => setEditing([step])}
     />
   )
 

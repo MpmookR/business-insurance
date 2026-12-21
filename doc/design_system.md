@@ -94,6 +94,7 @@ Build each component when a screen first needs it, and add it here.
 | CoverFigure | One key amount with its label and explanation. The limit and the excess always get the same weight |
 | CoverCount | How many covers are selected, beside the intro on the cover step |
 | CoverDetailsDialog | The information button on a cover card and the overlay it opens. Fills the screen on a phone |
+| PreviousQuote | The old price, crossed out and marked "No longer valid" |
 | ReadyPrice | The price, how much it changed, then short labelled facts: why, the cover limits and the dates. The change is large and black, never red, so a higher price doesn't look like an error |
 | ExclusionNote | A short note on what isn't covered, for the cover step, quote, check and accept, and policy pages. Information only, so no checkbox |
 | Notice | Messages and errors, always with an icon and text. Not for exclusions, which aren't something to fix |

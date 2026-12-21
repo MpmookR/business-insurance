@@ -5,8 +5,10 @@ import { formatPounds } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 import type { Answers } from '../model/answers'
-import { countEmployees, type PreviousPrice, type Quote } from '../model/quote'
+import type { PreviousPrice, Quote } from '../model/quote'
+import { quoteHelp } from '../model/quote-help'
 import { Notice } from './Notice'
+import { PreviousQuote } from './PreviousQuote'
 import { ReadyPrice } from './ReadyPrice'
 
 interface PricePanelProps {
@@ -68,7 +70,7 @@ function describe(
     onRequest,
   }: Omit<PricePanelProps, 'quote' | 'action'>,
 ): PanelContent {
-  const outOfDate = previousPrice && <OutOfDatePrice {...previousPrice} />
+  const outOfDate = previousPrice && <PreviousQuote {...previousPrice} />
 
   switch (quote.status) {
     case 'idle':
@@ -123,27 +125,27 @@ function describe(
           </>
         ),
       }
-    case 'unavailable':
+    case 'unavailable': {
+      const help = quoteHelp(answers)
+      const title = help?.title ?? 'We can’t offer an online quote'
       return {
-        title: 'We can’t price this online',
-        announcement: 'We can’t price this online.',
+        title,
+        announcement: `${title}.`,
         body: (
           <>
-            <Notice title="Why there’s no price">
+            <Notice title="Why?">
               <ul className="grid gap-1">
                 {quote.reasons.map((reason) => (
                   <li key={reason}>{reason}</li>
                 ))}
               </ul>
             </Notice>
-            <p>
-              Your answers are saved. If something isn’t right, edit it below
-              and we’ll check again.
-            </p>
+            {help && <p>{help.advice}</p>}
             {outOfDate}
           </>
         ),
       }
+    }
     case 'ready':
       return {
         title: 'Your price',
@@ -157,13 +159,4 @@ function describe(
         ),
       }
   }
-}
-
-function OutOfDatePrice({ monthlyPrice, employees }: PreviousPrice) {
-  return (
-    <p>
-      Your old price of <s>{formatPounds(monthlyPrice)}</s> a month was for{' '}
-      {countEmployees(employees)}. It’s out of date, so you can’t buy at it.
-    </p>
-  )
 }

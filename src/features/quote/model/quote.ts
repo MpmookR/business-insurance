@@ -4,6 +4,7 @@ import { parsePounds } from '@/lib/format'
 
 import { BAKERY_ID } from './activities'
 import type { Answers } from './answers'
+import type { QuestionStep } from './steps'
 
 export const LIABILITY_LIMIT = 1_000_000
 export const EQUIPMENT_LIMIT = 15_000
@@ -64,41 +65,72 @@ export const answersKey = (answers: Answers) =>
 export const countEmployees = (count: number) =>
   `${count} ${count === 1 ? 'employee' : 'employees'}`
 
-/** Prices the supplied application only, and says what it can't price. */
-export function rate(answers: Answers): Rating {
-  const reasons: string[] = []
-  const monthlyPrice = monthlyPrices.get(Number(answers.employees))
+interface UnmetRule {
+  /** The step with the answer behind it. */
+  step: QuestionStep
+  reason: string
+}
+
+/** Why the answers can't have an online price, in the order of the questions. */
+export function unmetRules(answers: Answers): UnmetRule[] {
+  const unmet: UnmetRule[] = []
 
   if (answers.activity !== BAKERY_ID) {
-    reasons.push('We only price retail bakeries online.')
+    unmet.push({
+      step: 'activity',
+      reason: 'Our online quotes are currently for retail bakeries.',
+    })
   }
   if (answers.premises !== 'leased') {
-    reasons.push(
-      'Our online price is for one leased shop with equipment kept on site.',
-    )
+    unmet.push({
+      step: 'business',
+      reason:
+        'Our online quotes are currently for businesses with one leased shop and equipment kept on site.',
+    })
   }
   if (answers.notTradingYet) {
-    reasons.push('We only price businesses that are already trading online.')
+    unmet.push({
+      step: 'business',
+      reason:
+        'Our online quotes are currently for businesses that have started trading.',
+    })
   }
   if (!answers.liability || !answers.equipment) {
-    reasons.push(
-      'Our online price is for public liability and business equipment together.',
-    )
+    unmet.push({
+      step: 'cover',
+      reason:
+        'Our online quotes currently require both public liability and business equipment cover.',
+    })
   }
   if (
     answers.equipment &&
     parsePounds(answers.equipmentAmount) !== EQUIPMENT_LIMIT
   ) {
-    reasons.push('Our online price is for £15,000 of equipment cover.')
+    unmet.push({
+      step: 'cover',
+      reason: 'Our online quotes currently include £15,000 of equipment cover.',
+    })
   }
-  if (monthlyPrice === undefined) {
-    reasons.push(
-      `We don’t have an online price for ${countEmployees(Number(answers.employees))}.`,
-    )
+  if (!monthlyPrices.has(Number(answers.employees))) {
+    unmet.push({
+      step: 'details',
+      reason: `We don’t currently have an online quote for ${countEmployees(Number(answers.employees))}.`,
+    })
   }
   if (answers.claims !== 'none') {
-    reasons.push('We can’t price businesses with previous claims online.')
+    unmet.push({
+      step: 'details',
+      reason:
+        'Our online quotes are currently for businesses with no previous claims.',
+    })
   }
+  return unmet
+}
+
+/** Prices the supplied application only, and says what it can't price. */
+export function rate(answers: Answers): Rating {
+  const reasons = unmetRules(answers).map((rule) => rule.reason)
+  const monthlyPrice = monthlyPrices.get(Number(answers.employees))
 
   return monthlyPrice !== undefined && reasons.length === 0
     ? { status: 'ready', monthlyPrice }
