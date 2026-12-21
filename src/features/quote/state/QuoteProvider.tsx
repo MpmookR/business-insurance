@@ -9,7 +9,7 @@ import {
 } from 'react'
 
 import type { Answers } from '../model/answers'
-import { hasProgress, type QuestionStep, type View } from '../model/steps'
+import { type QuestionStep, type View } from '../model/steps'
 import type { DraftStorage } from '../services/draft-storage'
 import {
   CardDeclinedError,
@@ -18,6 +18,7 @@ import {
 import type { QuoteService } from '../services/quote-service'
 import { QuoteContext } from './quote-context'
 import { initialState, quoteReducer } from './quote-reducer'
+import { useAutosave } from './use-autosave'
 import { useViewHistory } from './use-view-history'
 
 interface QuoteProviderProps {
@@ -39,10 +40,7 @@ export function QuoteProvider({
   const [failNextQuote, setFailNextQuote] = useState(false)
   const { answers, quote, acceptance, payment } = state
 
-  useEffect(() => {
-    if (hasProgress(state)) draftStorage.save(state)
-    else draftStorage.clear()
-  }, [state, draftStorage])
+  const saveStatus = useAutosave(state, draftStorage)
 
   const openView = useCallback(
     (view: View) => dispatch({ type: 'viewOpened', view }),
@@ -98,6 +96,7 @@ export function QuoteProvider({
   const value = useMemo(
     () => ({
       state,
+      saveStatus,
       openView,
       requestQuote: () => dispatch({ type: 'quoteRequested' }),
       failNextQuote,
@@ -114,7 +113,7 @@ export function QuoteProvider({
         dispatch({ type: 'restarted' })
       },
     }),
-    [state, openView, pay, failNextQuote],
+    [state, saveStatus, openView, pay, failNextQuote],
   )
 
   return <QuoteContext value={value}>{children}</QuoteContext>

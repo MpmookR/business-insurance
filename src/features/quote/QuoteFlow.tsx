@@ -1,10 +1,10 @@
-import { CheckIcon } from 'lucide-react'
 import { MotionConfig, motion } from 'motion/react'
 import { type ComponentType, useEffect } from 'react'
 
 import { DemoControls } from './components/DemoControls'
+import { SaveIndicator } from './components/SaveIndicator'
 import { StepBar, StepList } from './components/StepList'
-import { hasProgress, type View, viewTitles } from './model/steps'
+import { type View, viewTitles } from './model/steps'
 import { AcceptScreen } from './screens/AcceptScreen'
 import { ConfirmationScreen } from './screens/ConfirmationScreen'
 import { PaymentScreen } from './screens/PaymentScreen'
@@ -32,7 +32,7 @@ const screens: Record<View, ComponentType> = {
 }
 
 export function QuoteFlow() {
-  const { state, openView } = useQuote()
+  const { state, saveStatus, openView } = useQuote()
   const { view } = state
 
   useEffect(() => {
@@ -46,12 +46,7 @@ export function QuoteFlow() {
       <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col gap-8 px-4 py-6 sm:px-8 lg:gap-12 lg:py-10">
         <header className="flex min-h-8 flex-wrap items-center justify-between gap-x-4">
           <p className="font-serif text-3xl font-bold">Cover</p>
-          {hasProgress(state) && (
-            <p className="flex items-center gap-2 text-muted-foreground">
-              <CheckIcon aria-hidden className="size-4" />
-              Saved automatically
-            </p>
-          )}
+          <SaveIndicator status={saveStatus} />
         </header>
         <main className="grow">
           {view === 'resume' ? (

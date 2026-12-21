@@ -17,7 +17,8 @@ import { type Draft, questionSteps, views } from '../model/steps'
 
 export interface DraftStorage {
   load(): Draft | null
-  save(draft: Draft): void
+  /** Returns false when the browser won't store it. */
+  save(draft: Draft): boolean
   clear(): void
 }
 
@@ -81,8 +82,10 @@ export class LocalDraftStorage implements DraftStorage {
           ...draft,
         }),
       )
+      return true
     } catch {
       // Storage can be full or blocked. The journey still works without it.
+      return false
     }
   }
 

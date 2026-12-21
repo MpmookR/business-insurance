@@ -101,7 +101,8 @@ test('payment problems are explained beside each field', async () => {
 })
 
 test('a declined card keeps the quote and details, and a retry buys once', async () => {
-  const service = new SimulatedPurchaseService(20)
+  // Long enough to click again before the payment finishes.
+  const service = new SimulatedPurchaseService(400)
   const purchase = vi.spyOn(service, 'purchase')
   const { user, container } = await renderPayment(service)
 

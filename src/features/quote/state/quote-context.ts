@@ -3,9 +3,11 @@ import { createContext, use } from 'react'
 import type { Answers } from '../model/answers'
 import type { QuestionStep, View } from '../model/steps'
 import type { QuoteState } from './quote-reducer'
+import type { SaveStatus } from './use-autosave'
 
 export interface QuoteContextValue {
   state: QuoteState
+  saveStatus: SaveStatus
   changeAnswers: (answers: Partial<Answers>) => void
   completeStep: (step: QuestionStep) => void
   openView: (view: View) => void
