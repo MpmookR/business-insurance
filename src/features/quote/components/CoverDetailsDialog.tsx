@@ -55,7 +55,7 @@ export function CoverDetailsDialog({
         className="flex max-h-dvh flex-col overflow-hidden border bg-background p-0 text-base max-sm:h-dvh max-sm:max-w-none max-sm:rounded-none max-sm:border-0 sm:max-h-[90dvh] sm:max-w-2xl"
       >
         {/* Scrolls inside the rounded corners, so the scrollbar is clipped. */}
-        <div className="overflow-y-auto">
+        <div className="scrollbar-muted overflow-y-auto">
           <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-background py-2 pr-3 pl-6 sm:pl-8">
             <p className="text-muted-foreground">Cover details</p>
             <DialogClose asChild>

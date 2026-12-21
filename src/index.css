@@ -186,6 +186,11 @@
   --color-ring: var(--ring);
 }
 
+/* A scrollbar in our own grey. 6.8:1 on cream, so it's easy to see. */
+@utility scrollbar-muted {
+  scrollbar-color: var(--color-muted-ink) transparent;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
