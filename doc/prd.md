@@ -73,7 +73,7 @@ The same before and after the correction.
 - "Today" is fixed as 7 December 2026.
 - Failures are triggered by a test card that always declines, and a small demo controls panel for quote and recalculation failures. There is a Reset button.
 - The product is called Cover.
-- Imagery is Mook's own bakery drawings, as a stretch goal. Every screen must work without images. AI-generated images are not used; see Future improvements.
+- The cover cards use two bakery photos chosen by Mook, in `src/features/quote/assets`. They came from ChatGPT, and their source and licence still need checking before the prototype is shared. They are decorative, so every screen must also work without them.
 
 ### Question layout
 
@@ -171,4 +171,4 @@ The assignment will be reviewed on:
 
 ## Future improvements
 
-- Photography for the cover cards. Check the company's policy on AI-generated images first, or use licensed photos.
+- Replace the cover card photos with licensed photos or Mook's own drawings. Check the company's policy on AI-generated images first.

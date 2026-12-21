@@ -3,6 +3,8 @@ import { useFormContext, useWatch } from 'react-hook-form'
 import { formatPounds, parsePounds } from '@/lib/format'
 import { TODAY } from '@/lib/today'
 
+import businessEquipmentImage from '../assets/business-equipment.jpg'
+import publicLiabilityImage from '../assets/public-liability.jpg'
 import { ActivitySearch } from '../components/ActivitySearch'
 import { ChoiceField } from '../components/ChoiceField'
 import { CoverCard } from '../components/CoverCard'
@@ -114,6 +116,7 @@ function CoverChoices() {
         <div className="grid gap-6 md:grid-cols-2">
           <CoverCard
             name="liability"
+            image={publicLiabilityImage}
             protects="Your customers"
             term="Public liability"
             situation="What if a customer slips in your shop?"
@@ -124,6 +127,7 @@ function CoverChoices() {
           </CoverCard>
           <CoverCard
             name="equipment"
+            image={businessEquipmentImage}
             protects="Your equipment"
             term="Business equipment"
             situation={
