@@ -19,7 +19,7 @@ test.each([
   { employees: '3' },
   { employees: '0' },
   { equipment: false },
-  { equipmentAmount: '20,000' },
+  { equipmentAmount: '25,000' },
   { claims: 'some' as const },
   { premises: 'other' as const },
   { premises: 'owned' as const },

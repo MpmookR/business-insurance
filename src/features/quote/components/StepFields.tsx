@@ -6,7 +6,11 @@ import { TODAY } from '@/lib/today'
 import { coverPhotos } from '../assets/cover-photos'
 import { BAKERY_ID } from '../model/activities'
 import type { Answers } from '../model/answers'
-import { claimsOptions, premisesOptions } from '../model/options'
+import {
+  claimsOptions,
+  equipmentAmountOptions,
+  premisesOptions,
+} from '../model/options'
 import { EQUIPMENT_LIMIT, LIABILITY_LIMIT } from '../model/quote'
 import type { QuestionStep } from '../model/steps'
 import { ActivitySearch } from './ActivitySearch'
@@ -15,6 +19,7 @@ import { ChoiceField } from './ChoiceField'
 import { CoverCard } from './CoverCard'
 import { FieldError } from './FieldError'
 import { MoneyField } from './MoneyField'
+import { SelectField } from './SelectField'
 import { TextField } from './TextField'
 
 const fieldsByStep = {
@@ -162,9 +167,10 @@ function CoverFields() {
       </fieldset>
       {equipment && (
         <div className="grid sm:grid-cols-2">
-          <MoneyField
+          <SelectField
             name="equipmentAmount"
             label="How much equipment cover do you need?"
+            options={equipmentAmountOptions}
           />
         </div>
       )}

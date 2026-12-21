@@ -3,6 +3,8 @@ import { z } from 'zod'
 import { parsePounds } from '@/lib/format'
 import { TODAY } from '@/lib/today'
 
+import { equipmentAmountOptions } from './options'
+
 /** Answers stay as typed, so an invalid entry is still there to correct. */
 export const answersSchema = z.object({
   activity: z.string(),
@@ -122,11 +124,14 @@ export const stepSchemas = {
           message: 'Choose at least one thing to protect',
         })
       }
-      if (cover.equipment && !(parsePounds(cover.equipmentAmount) > 0)) {
+      const isListed = equipmentAmountOptions.some(
+        (option) => option.value === cover.equipmentAmount,
+      )
+      if (cover.equipment && !isListed) {
         context.addIssue({
           code: 'custom',
           path: ['equipmentAmount'],
-          message: 'Enter roughly what your equipment is worth, in pounds',
+          message: 'Choose how much equipment cover you need',
         })
       }
     }),

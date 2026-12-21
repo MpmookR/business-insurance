@@ -6,7 +6,7 @@ import { groupThousands } from '@/lib/format'
 import type { Answers } from '../model/answers'
 import { LabelledInput, type LabelledInputProps } from './LabelledInput'
 
-type MoneyAnswer = 'equipmentAmount' | 'turnover'
+type MoneyAnswer = 'turnover'
 
 interface MoneyFieldProps extends Omit<
   LabelledInputProps,
