@@ -119,7 +119,7 @@ Build each component when a screen first needs it, and add it here.
 | CoverSummary | Each cover with its limit on the right. The excess is the same size, in a soft green box |
 | CoverPeriod | The first and last day of cover |
 | ReadyPrice | The price, how much it changed, then short labelled facts: why, the cover limits and the dates. The change is large and black, never red, so a higher price doesn't look like an error |
-| ExclusionNote | A short note on what isn't covered, for the cover step, quote, review and accept, and policy pages. Information only, so no checkbox |
+| ExclusionNote | What isn't covered. Explained in full on the cover step, review and accept, and policy pages, and as one short line on the quote. Information only, so no checkbox |
 | Notice | Messages and errors, always with an icon and text. Not for exclusions, which aren't something to fix |
 | SaveIndicator | Shows whether answers are saving, saved or couldn’t be saved |
 | Disclosure | A heading that opens and closes what's under it, with the same motion as the step list |

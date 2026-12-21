@@ -63,7 +63,7 @@ export function QuoteScreen() {
           <CoverSummary answers={answers} />
         </div>
       </EditableSection>
-      <ExclusionNote />
+      <ExclusionNote stage="quote" />
       <section aria-labelledby="answers-title" className="grid gap-4">
         <h2 id="answers-title" className="font-serif text-3xl font-semibold">
           Your answers

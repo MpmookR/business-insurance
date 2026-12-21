@@ -57,6 +57,8 @@ test('goes from the first question to an £82 policy', async () => {
     screen.getByText(/your ingredients or baked goods go off/),
   ).toBeVisible()
   await expectAccessible(container)
+  expect(screen.getByRole('heading', { name: 'Good to know' })).toBeVisible()
+  expect(screen.getByText(/Stock spoilage isn’t covered/)).toBeVisible()
   await user.click(button('Continue with 2 covers'))
 
   await heading('A few more details')
@@ -80,7 +82,7 @@ test('goes from the first question to an £82 policy', async () => {
   expect(screen.getByText('£15,000')).toBeVisible()
   expect(screen.getByText('£250')).toBeVisible()
   expect(
-    screen.getByRole('heading', { name: 'What isn’t covered' }),
+    screen.getByRole('heading', { name: 'Not covered: Stock spoilage' }),
   ).toBeVisible()
   await expectAccessible(container)
 
@@ -97,6 +99,12 @@ test('goes from the first question to an £82 policy', async () => {
   )
 
   await heading('Review and accept your quote')
+  expect(
+    screen.getByRole('heading', {
+      name: 'Before you accept: what isn’t covered',
+    }),
+  ).toBeVisible()
+  expect(screen.getByText(/Stock spoilage isn’t covered/)).toBeVisible()
   expect(screen.getByText('£984')).toBeVisible()
   await user.click(screen.getByLabelText(/We have 4 employees/))
   await user.click(screen.getByLabelText(/I accept this quote at £82 a month/))

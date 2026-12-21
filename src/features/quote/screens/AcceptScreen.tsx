@@ -55,7 +55,7 @@ export function AcceptScreen() {
         </div>
         <CoverSummary answers={answers} />
       </section>
-      <ExclusionNote isFinalCheck />
+      <ExclusionNote stage="accept" />
       <AcceptanceForm
         answers={answers}
         monthlyPrice={quote.monthlyPrice}

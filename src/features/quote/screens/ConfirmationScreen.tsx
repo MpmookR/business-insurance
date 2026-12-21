@@ -101,7 +101,7 @@ export function ConfirmationScreen() {
         </h2>
         <CoverSummary answers={answers} />
       </section>
-      <ExclusionNote />
+      <ExclusionNote stage="policy" />
     </div>
   )
 }
