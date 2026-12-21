@@ -5,6 +5,7 @@ import {
   useEffectEvent,
   useMemo,
   useReducer,
+  useState,
 } from 'react'
 
 import type { Answers } from '../model/answers'
@@ -36,6 +37,7 @@ export function QuoteProvider({
   const [state, dispatch] = useReducer(quoteReducer, draftStorage, (storage) =>
     initialState(storage.load()),
   )
+  const [failNextQuote, setFailNextQuote] = useState(false)
   const { answers, quote, acceptance, payment } = state
 
   const saveStatus = useAutosave(state, draftStorage)
@@ -47,7 +49,7 @@ export function QuoteProvider({
   useViewHistory(state, openView)
 
   const askForPrice = useEffectEvent((key: string) =>
-    quoteService.requestQuote(answers).then(
+    quoteService.requestQuote(answers, { simulateFailure: failNextQuote }).then(
       (rating) =>
         dispatch({
           type: 'quoteSettled',
@@ -58,6 +60,7 @@ export function QuoteProvider({
           type: 'quoteSettled',
           quote: { status: 'failed', answersKey: key, reason: 'error' },
         })
+        setFailNextQuote(false)
       },
     ),
   )
@@ -103,11 +106,14 @@ export function QuoteProvider({
       acceptQuote: () =>
         dispatch({ type: 'quoteAccepted', id: String(Date.now()) }),
       pay,
+      failNextQuote,
+      setFailNextQuote,
       restart: () => {
+        setFailNextQuote(false)
         dispatch({ type: 'restarted' })
       },
     }),
-    [state, saveStatus, openView, pay],
+    [state, saveStatus, openView, pay, failNextQuote],
   )
 
   return <QuoteContext value={value}>{children}</QuoteContext>

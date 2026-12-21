@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { expect, vi } from 'vitest'
+import userEvent, { type UserEvent } from '@testing-library/user-event'
+import { expect } from 'vitest'
 import { axe } from 'vitest-axe'
 
 import {
@@ -76,8 +76,11 @@ export async function expectAccessible(container: HTMLElement) {
   expect(await axe(container)).toHaveNoViolations()
 }
 
-/** Makes the pricing service fail once, as a dropped connection would. */
-export const failNextQuote = () =>
-  vi
-    .spyOn(SimulatedQuoteService.prototype, 'requestQuote')
-    .mockRejectedValueOnce(new Error('No connection'))
+/** Uses the reviewers' switch, so the tests prove that it works. */
+export async function failNextQuote(user: UserEvent) {
+  await user.click(screen.getByText('Demo controls'))
+  await user.click(failureSwitch())
+}
+
+export const failureSwitch = () =>
+  screen.getByRole('checkbox', { name: 'Make the next price update fail' })

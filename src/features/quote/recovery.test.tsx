@@ -72,7 +72,7 @@ test('starting again needs confirming, then clears the draft', async () => {
 test('a failed quote shows no price, keeps the answers and can be retried', async () => {
   const { user, container } = renderFlow(allDone)
   await user.click(button('Continue application'))
-  failNextQuote()
+  await failNextQuote(user)
   await user.click(screen.getAllByRole('button', { name: 'Get my price' })[0])
   await priceHeading('We couldn’t finish your quote')
   expect(screen.queryByText('£65')).not.toBeInTheDocument()

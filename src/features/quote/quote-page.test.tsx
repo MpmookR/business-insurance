@@ -6,6 +6,7 @@ import {
   button,
   expectAccessible,
   failNextQuote,
+  failureSwitch,
   priceHeading,
   renderQuote,
   storage,
@@ -75,11 +76,15 @@ test('an edit that cannot change the price keeps the quote', async () => {
 
 test('a failed recalculation keeps the correction and blocks the old price', async () => {
   const { user } = await renderQuote()
-  failNextQuote()
+  await failNextQuote(user)
   await saveEmployees(user, '4')
   await priceHeading('We couldn’t finish your quote')
   expect(screen.getByText('No longer valid')).toBeVisible()
   expect(storage.load()?.answers.employees).toBe('4')
+  expect(
+    screen.queryByRole('button', { name: /Continue at/ }),
+  ).not.toBeInTheDocument()
+  expect(failureSwitch()).not.toBeChecked()
   await user.click(button('Try again'))
   await priceHeading('Your price')
   expect(screen.getByText('£82')).toBeVisible()

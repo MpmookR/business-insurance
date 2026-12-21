@@ -69,7 +69,7 @@ Sizes in use. They come from Tailwind's default scale and are set in `rem`, so t
 | Small heading, or text beside a price | 20/28px | Hanken Grotesk, 400 or 600 | `text-xl` |
 | Intro, or a row that matters more | 18/28px | Hanken Grotesk, 400 to 600 | `text-lg` |
 | Body, labels, inputs and buttons | 16/24px | Hanken Grotesk, 400 to 600 | `text-base` |
-| Status labels, step numbers and minor buttons | 14/20px | Hanken Grotesk, 500 | `text-sm` |
+| Status labels and step numbers | 14/20px | Hanken Grotesk, 500 | `text-sm` |
 
 - 14px is the smallest size. Use it for short labels only, never for sentences.
 - Show importance with size first, then weight, then colour.
@@ -119,7 +119,7 @@ Build each component when a screen first needs it, and add it here.
 | ExclusionNote | A short note on what isn't covered, for the cover step, quote, review and accept, and policy pages. Information only, so no checkbox |
 | Notice | Messages and errors, always with an icon and text. Not for exclusions, which aren't something to fix |
 | SaveIndicator | Shows whether answers are saving, saved or couldn’t be saved |
-| DemoControls | Resetting the prototype, and how to see a payment fail |
+| DemoControls | For reviewers only: one switch that makes the next price update fail, and Reset |
 
 **Purchase part:** cover summary; payment plan; test cards and payment form; policy card; receipt with a red "Paid" stamp
 
