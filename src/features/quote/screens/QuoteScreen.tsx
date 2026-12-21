@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { CoverSummary } from '../components/CoverSummary'
 import { DetailList } from '../components/DetailList'
 import { EditableSection } from '../components/EditableSection'
-import { NotIncluded } from '../components/NotIncluded'
+import { ExclusionNote } from '../components/ExclusionNote'
 import { PricePanel } from '../components/PricePanel'
 import { QuoteAction } from '../components/QuoteAction'
 import { ScreenHeading } from '../components/ScreenHeading'
@@ -55,7 +55,7 @@ export function QuoteScreen() {
       >
         <CoverSummary answers={answers} />
       </EditableSection>
-      <NotIncluded />
+      <ExclusionNote />
       <section aria-labelledby="answers-title" className="grid gap-4">
         <h2 id="answers-title" className="font-serif text-3xl font-semibold">
           Your answers

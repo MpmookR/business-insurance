@@ -57,7 +57,9 @@ export function CoverScreen() {
       nextLabel={coverButtonLabels[Number(liability) + Number(equipment)]}
     >
       <StepFields step="cover" />
-      <ExclusionNote />
+      <div className="border-t pt-6">
+        <ExclusionNote />
+      </div>
     </StepForm>
   )
 }

@@ -77,7 +77,9 @@ test('goes from the first question to an £82 policy', async () => {
   expect(screen.getByText('Up to £1,000,000')).toBeVisible()
   expect(screen.getByText('Up to £15,000')).toBeVisible()
   expect(screen.getByText('£250')).toBeVisible()
-  expect(screen.getByText('Not covered')).toBeVisible()
+  expect(
+    screen.getByRole('heading', { name: 'What isn’t covered' }),
+  ).toBeVisible()
   await expectAccessible(container)
 
   await user.click(button('Edit a few more details'))

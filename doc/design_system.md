@@ -92,8 +92,8 @@ Build each component when a screen first needs it, and add it here.
 | CoverFigure | One key amount with its label and explanation. The limit and the excess always get the same weight |
 | CoverCount | How many covers are selected, beside the intro on the cover step |
 | CoverDetailsDialog | The information button on a cover card and the overlay it opens. Fills the screen on a phone |
-| ExclusionNote | The short version of what isn't covered, for the cover step |
-| NotIncluded | The full card with a photo of what isn't covered. Information only, so no checkbox |
+| ExclusionNote | The short version of what isn't covered, for the cover step and the quote page |
+| NotIncluded | The full card with a photo of what isn't covered, for the policy page. Information only, so no checkbox |
 | Notice | Exclusions and errors, always with an icon and text |
 | SaveIndicator | Shows whether answers are saving, saved or couldn’t be saved |
 | DemoControls | Resetting the prototype, and how to see a payment fail |
