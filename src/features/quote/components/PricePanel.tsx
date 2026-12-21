@@ -28,8 +28,11 @@ export function PricePanel({ quote, action, ...props }: PricePanelProps) {
   const isWorking = quote.status === 'generating'
 
   // Brings the price back into view when an edit further down changes it.
+  // Scrolls on purpose: iPhone Safari doesn't scroll to a focused heading.
   useEffect(() => {
-    if (isWorking) heading.current?.focus()
+    if (!isWorking) return
+    heading.current?.scrollIntoView?.({ block: 'start' })
+    heading.current?.focus({ preventScroll: true })
   }, [isWorking])
 
   return (
