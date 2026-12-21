@@ -1,13 +1,13 @@
 import { type ReactNode, useEffect, useRef } from 'react'
 
 import { Button } from '@/components/ui/button'
-import { formatDate, formatPounds, policyEndDate } from '@/lib/format'
+import { formatPounds } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 import type { Answers } from '../model/answers'
 import { countEmployees, type PreviousPrice, type Quote } from '../model/quote'
-import { Highlight } from './Highlight'
 import { Notice } from './Notice'
+import { ReadyPrice } from './ReadyPrice'
 
 interface PricePanelProps {
   quote: Quote
@@ -148,49 +148,18 @@ function describe(
           </>
         ),
       }
-    case 'ready': {
-      const employees = Number(answers.employees)
-      const price = formatPounds(quote.monthlyPrice)
-      const change = previousPrice
-        ? quote.monthlyPrice - previousPrice.monthlyPrice
-        : 0
+    case 'ready':
       return {
         title: 'Your price',
-        announcement: `Your price is ${price} a month.`,
+        announcement: `Your price is ${formatPounds(quote.monthlyPrice)} a month.`,
         body: (
-          <>
-            <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2">
-              <p>
-                <span className="font-serif text-6xl font-semibold md:text-7xl">
-                  {price}
-                </span>{' '}
-                <span className="text-xl">a month</span>
-              </p>
-              {previousPrice && change !== 0 && (
-                <p className="text-xl">
-                  Was <s>{formatPounds(previousPrice.monthlyPrice)}</s> a month
-                </p>
-              )}
-            </div>
-            {previousPrice && change !== 0 && (
-              <p className="font-semibold">
-                <Highlight>
-                  {formatPounds(Math.abs(change))}{' '}
-                  {change > 0 ? 'more' : 'less'} a month,
-                </Highlight>{' '}
-                because you now have {countEmployees(employees)} instead of{' '}
-                {previousPrice.employees}. Your cover limits are the same.
-              </p>
-            )}
-            <p>
-              Based on {countEmployees(employees)}. Cover runs from{' '}
-              {formatDate(answers.startDate)} to{' '}
-              {formatDate(policyEndDate(answers.startDate))}.
-            </p>
-          </>
+          <ReadyPrice
+            monthlyPrice={quote.monthlyPrice}
+            answers={answers}
+            previousPrice={previousPrice}
+          />
         ),
       }
-    }
   }
 }
 
