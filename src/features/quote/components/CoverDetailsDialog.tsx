@@ -45,7 +45,10 @@ export function CoverDetailsDialog({
         <Button
           type="button"
           variant="ghost"
-          className={cn('-mx-2 gap-2 px-2 text-base', className)}
+          className={cn(
+            '-mx-2 h-auto min-h-11 gap-2 px-2 text-left text-base whitespace-normal',
+            className,
+          )}
         >
           <InfoIcon aria-hidden className="size-5" />
           <span className="underline underline-offset-4">

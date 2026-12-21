@@ -3,6 +3,7 @@ import { type ComponentType, useEffect } from 'react'
 
 import { preloadCoverPhotos } from './assets/cover-photos'
 import { DemoControls } from './components/DemoControls'
+import { DemoGuide } from './components/DemoGuide'
 import { SaveIndicator } from './components/SaveIndicator'
 import { StepBar, StepList } from './components/StepList'
 import { type View, viewTitles } from './model/steps'
@@ -49,7 +50,10 @@ export function QuoteFlow() {
       <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col gap-8 px-4 py-6 sm:px-8 lg:gap-12 lg:py-10">
         <header className="flex min-h-8 flex-wrap items-center justify-between gap-x-4">
           <p className="font-serif text-3xl font-bold">Cover</p>
-          <SaveIndicator status={saveStatus} />
+          <div className="flex min-w-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-6">
+            <DemoGuide />
+            <SaveIndicator status={saveStatus} />
+          </div>
         </header>
         <main className="grow">
           {view === 'resume' ? (
