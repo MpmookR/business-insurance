@@ -1,52 +1,20 @@
-import {
-  CheckIcon,
-  LoaderCircleIcon,
-  type LucideIcon,
-  TriangleAlertIcon,
-} from 'lucide-react'
-import { motion } from 'motion/react'
-
-import { cn } from '@/lib/utils'
+import { CheckIcon, type LucideIcon, TriangleAlertIcon } from 'lucide-react'
 
 import type { SaveStatus } from '../state/use-autosave'
 
-const looks: Record<
-  Exclude<SaveStatus, 'empty'>,
-  { label: string; Icon: LucideIcon; iconClass?: string }
-> = {
-  saving: {
-    label: 'Saving…',
-    Icon: LoaderCircleIcon,
-    iconClass: 'animate-spin',
-  },
+const looks: Record<SaveStatus, { label: string; Icon: LucideIcon }> = {
+  empty: { label: 'Answers save as you go', Icon: CheckIcon },
   saved: { label: 'Saved', Icon: CheckIcon },
   failed: { label: 'Couldn’t save', Icon: TriangleAlertIcon },
 }
 
+/** Stays still while the customer types. It only changes when saving fails. */
 export function SaveIndicator({ status }: { status: SaveStatus }) {
-  const look = status === 'empty' ? null : looks[status]
+  const { label, Icon } = looks[status]
   return (
-    <div>
-      {look && (
-        <p
-          aria-hidden
-          className="flex items-center gap-2 text-muted-foreground"
-        >
-          <motion.span
-            key={status}
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-          >
-            <look.Icon className={cn('size-4', look.iconClass)} />
-          </motion.span>
-          {look.label}
-        </p>
-      )}
-      {/* Announces only the result, so it doesn't talk over typing. */}
-      <p role="status" className="sr-only">
-        {status === 'saving' ? '' : look?.label}
-      </p>
-    </div>
+    <p role="status" className="flex items-center gap-2 text-muted-foreground">
+      <Icon aria-hidden className="size-4" />
+      {label}
+    </p>
   )
 }

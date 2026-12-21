@@ -88,7 +88,7 @@ function describe(
     case 'outdated':
     case 'generating': {
       const title = previousPrice
-        ? 'Updating your price'
+        ? 'Working out your new price'
         : 'Working out your price'
       return {
         title,
@@ -102,7 +102,6 @@ function describe(
             >
               <div className="h-full origin-left animate-quote-progress bg-green" />
             </div>
-            {outOfDate}
           </>
         ),
       }

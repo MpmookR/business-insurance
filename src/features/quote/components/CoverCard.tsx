@@ -1,6 +1,8 @@
 import { CheckIcon } from 'lucide-react'
 import { useFormContext } from 'react-hook-form'
 
+import type { Photo } from '../assets/cover-photos'
+
 import type { Answers } from '../model/answers'
 import { coverDetails } from '../model/cover-details'
 import { CoverDetailsDialog } from './CoverDetailsDialog'
@@ -8,7 +10,7 @@ import { CoverFigure } from './CoverFigure'
 
 interface CoverCardProps {
   name: 'liability' | 'equipment'
-  image: string
+  photo: Photo
   protects: string
   term: string
   situation: string
@@ -19,7 +21,7 @@ interface CoverCardProps {
 /** Leads with what matters to the owner, then gives the insurance term. */
 export function CoverCard({
   name,
-  image,
+  photo,
   protects,
   term,
   situation,
@@ -33,7 +35,9 @@ export function CoverCard({
     <div className="group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border bg-white transition-shadow has-checked:shadow-hard has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
       {/* Decorative: the text below says everything the picture does. */}
       <img
-        src={image}
+        {...photo}
+        sizes="(min-width: 768px) 360px, 100vw"
+        decoding="async"
         alt=""
         className="aspect-video w-full border-b object-cover"
       />
@@ -74,7 +78,7 @@ export function CoverCard({
         {/* Sits above the stretched label, so opening it never ticks the box. */}
         <CoverDetailsDialog
           details={coverDetails[name]}
-          image={image}
+          photo={photo}
           limit={limit}
           className="relative z-10 self-start"
         />

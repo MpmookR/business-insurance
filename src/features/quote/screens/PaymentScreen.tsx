@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form'
 import { Button } from '@/components/ui/button'
 import { formatPounds } from '@/lib/format'
 
+import { fullName } from '../model/answers'
 import { LabelledInput } from '../components/LabelledInput'
 import { Notice } from '../components/Notice'
 import { PaymentPlan } from '../components/PaymentPlan'
@@ -27,7 +28,7 @@ export function PaymentScreen() {
     useForm<PaymentDetails>({
       // Card details stay in this form. They are never saved.
       defaultValues: {
-        cardName: answers.contactName,
+        cardName: fullName(answers),
         receiptEmail: answers.email,
         cardNumber: '',
         expiry: '',

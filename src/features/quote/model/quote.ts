@@ -56,7 +56,12 @@ export type Rating =
   | { status: 'unavailable'; reasons: string[] }
 
 /** These can't change the price, so editing them keeps the quote. */
-const notPriced: (keyof Answers)[] = ['businessName', 'contactName', 'email']
+const notPriced: (keyof Answers)[] = [
+  'businessName',
+  'firstName',
+  'lastName',
+  'email',
+]
 
 /** Identifies the answers a price depends on. */
 export const answersKey = (answers: Answers) =>

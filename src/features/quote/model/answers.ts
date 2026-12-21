@@ -13,7 +13,8 @@ export const answersSchema = z.object({
   premises: z.enum(['', 'leased', 'owned', 'other']),
   tradingSince: z.string(),
   notTradingYet: z.boolean().default(false),
-  contactName: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
   email: z.string(),
   liability: z.boolean(),
   equipment: z.boolean(),
@@ -35,7 +36,8 @@ export const emptyAnswers: Answers = {
   premises: '',
   tradingSince: '',
   notTradingYet: false,
-  contactName: '',
+  firstName: '',
+  lastName: '',
   email: '',
   liability: false,
   equipment: false,
@@ -100,7 +102,8 @@ export const stepSchemas = {
       }
     }),
   contact: z.object({
-    contactName: required('Enter your full name'),
+    firstName: required('Enter your first name'),
+    lastName: required('Enter your last name'),
     email: required('Enter your email address').pipe(
       z.email('Enter an email address like name@example.com'),
     ),
@@ -126,7 +129,7 @@ export const stepSchemas = {
         context.addIssue({
           code: 'custom',
           path: ['equipmentAmount'],
-          message: 'Enter an amount in pounds, such as 15,000',
+          message: 'Enter roughly what your equipment is worth, in pounds',
         })
       }
     }),
@@ -136,3 +139,7 @@ export const stepSchemas = {
     claims: z.string().min(1, 'Choose whether you’ve made a claim before'),
   }),
 }
+
+/** First and last name together, as they appear on the policy. */
+export const fullName = (answers: Pick<Answers, 'firstName' | 'lastName'>) =>
+  `${answers.firstName.trim()} ${answers.lastName.trim()}`.trim()

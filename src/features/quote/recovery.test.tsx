@@ -40,7 +40,7 @@ test('keeps answers when going back, including with the browser', async () => {
   expect(screen.getByLabelText('Postcode')).toHaveValue('BS1 4QA')
   act(() => window.history.back())
   await heading('Who should we contact?')
-  expect(screen.getByLabelText('Full name')).toHaveValue('Alex Morgan')
+  expect(screen.getByLabelText('First name')).toHaveValue('Alex')
 })
 
 test('welcomes a returning customer back to the next unfinished step', async () => {

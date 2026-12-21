@@ -19,7 +19,7 @@ export function ResumeScreen() {
   const { state, openView, restart } = useQuote()
   const [isConfirming, setIsConfirming] = useState(false)
 
-  const firstName = state.answers.contactName.trim().split(/\s+/)[0]
+  const firstName = state.answers.firstName.trim()
   const businessName = state.answers.businessName.trim()
   const next = resumeView(state)
   const hasPrice = state.quote.status === 'ready'

@@ -44,7 +44,8 @@ test('goes from the first question to an £82 policy', async () => {
   await next()
 
   await heading('Who should we contact?')
-  await type('Full name', 'Alex Morgan')
+  await type('First name', 'Alex')
+  await type('Last name', 'Morgan')
   await type('Email address', 'alex@willowbakery.example')
   await expectAccessible(container)
   await next()

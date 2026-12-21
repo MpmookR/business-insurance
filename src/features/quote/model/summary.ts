@@ -1,7 +1,7 @@
 import { formatPounds, parsePounds } from '@/lib/format'
 
 import { activityLabel } from './activities'
-import type { Answers } from './answers'
+import { type Answers, fullName } from './answers'
 import { claimsOptions, optionLabel, premisesOptions } from './options'
 import type { QuestionStep } from './steps'
 
@@ -44,7 +44,7 @@ export function summarise(answers: Answers): SummarySection[] {
       step: 'contact',
       title: 'Contact',
       rows: [
-        { label: 'Name', value: answers.contactName },
+        { label: 'Name', value: fullName(answers) },
         { label: 'Email', value: answers.email },
       ],
     },

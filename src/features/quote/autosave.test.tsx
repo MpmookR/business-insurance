@@ -19,21 +19,15 @@ async function renderContact() {
   return view
 }
 
-test('shows saving while typing, then saved after a pause', async () => {
+test('stays on saved while typing, and saves every letter', async () => {
   const { user, container } = await renderContact()
   expect(screen.getByRole('status')).toHaveTextContent('Saved')
 
-  await user.type(screen.getByLabelText('Full name'), 'a')
-  expect(screen.getByText('Saving…')).toBeVisible()
-  expect(screen.getByRole('status')).toBeEmptyDOMElement()
-  expect(storage.load()?.answers.contactName).toBe('Alex Morgana')
-  await expectAccessible(container)
-
-  await vi.waitFor(
-    () => expect(screen.getByRole('status')).toHaveTextContent('Saved'),
-    2000,
-  )
+  await user.type(screen.getByLabelText('Last name'), 'a')
+  expect(screen.getByRole('status')).toHaveTextContent('Saved')
   expect(screen.queryByText('Saving…')).not.toBeInTheDocument()
+  expect(storage.load()?.answers.lastName).toBe('Morgana')
+  await expectAccessible(container)
 })
 
 test('never claims to have saved when the browser refuses', async () => {
@@ -41,7 +35,7 @@ test('never claims to have saved when the browser refuses', async () => {
   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
     throw new Error('Storage is full')
   })
-  await user.type(screen.getByLabelText('Full name'), 'a')
+  await user.type(screen.getByLabelText('Last name'), 'a')
   await vi.waitFor(
     () => expect(screen.getByRole('status')).toHaveTextContent('Couldn’t save'),
     2000,

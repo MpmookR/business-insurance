@@ -114,14 +114,14 @@ Build each component when a screen first needs it, and add it here.
 | CoverFigure | One key amount with its label and explanation. The limit and the excess always get the same weight |
 | CoverCount | How many covers are selected, beside the intro on the cover step. Green with a tick once there's at least one, a plain outline at none |
 | CoverDetailsDialog | "What's covered and what's not" on a cover card, and the overlay it opens. Fills the screen on a phone |
-| PreviousQuote | The old price, crossed out and marked "No longer valid" |
+| PreviousQuote | The old price, crossed out and marked "No longer valid". Only when a new price can't be given, never while one is being worked out |
 | PaymentPlan | What's due today, largest and in dark green, then the payments left, fees and the yearly total |
 | CoverSummary | Each cover with its limit on the right. The excess is the same size, in a soft green box |
 | CoverPeriod | The first and last day of cover |
 | ReadyPrice | The price, how much it changed, then short labelled facts: why, the cover limits and the dates. The change is large and black, never red, so a higher price doesn't look like an error |
 | ExclusionNote | What isn't covered. Explained in full on the cover step, review and accept, and policy pages, and as one short line on the quote. Information only, so no checkbox |
 | Notice | Messages and errors, always with an icon and text. Not for exclusions, which aren't something to fix |
-| SaveIndicator | Shows whether answers are saving, saved or couldn’t be saved |
+| SaveIndicator | "Answers save as you go" before the first answer, then "Saved", or "Couldn’t save". It stays still while the customer types |
 | Disclosure | A heading that opens and closes what's under it, with the same motion as the step list |
 | DemoControls | For reviewers only, closed at first: starting over, and short steps to see a price update or a payment fail |
 

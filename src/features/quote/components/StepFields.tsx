@@ -3,8 +3,7 @@ import { useFormContext, useWatch } from 'react-hook-form'
 import { formatPounds, parsePounds } from '@/lib/format'
 import { TODAY } from '@/lib/today'
 
-import businessEquipmentImage from '../assets/business-equipment.jpg'
-import publicLiabilityImage from '../assets/public-liability.jpg'
+import { coverPhotos } from '../assets/cover-photos'
 import { BAKERY_ID } from '../model/activities'
 import type { Answers } from '../model/answers'
 import { claimsOptions, premisesOptions } from '../model/options'
@@ -94,7 +93,18 @@ function BusinessFields() {
 function ContactFields() {
   return (
     <>
-      <TextField name="contactName" label="Full name" autoComplete="name" />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <TextField
+          name="firstName"
+          label="First name"
+          autoComplete="given-name"
+        />
+        <TextField
+          name="lastName"
+          label="Last name"
+          autoComplete="family-name"
+        />
+      </div>
       <TextField
         name="email"
         label="Email address"
@@ -123,7 +133,7 @@ function CoverFields() {
         <div className="grid gap-6 md:grid-cols-2">
           <CoverCard
             name="liability"
-            image={publicLiabilityImage}
+            photo={coverPhotos.liability}
             protects="Your customers"
             term="Public liability"
             situation="What if a customer slips in your shop?"
@@ -132,7 +142,7 @@ function CoverFields() {
           />
           <CoverCard
             name="equipment"
-            image={businessEquipmentImage}
+            photo={coverPhotos.equipment}
             protects="Your equipment"
             term="Business equipment"
             situation={
@@ -176,7 +186,6 @@ function DetailsFields() {
         name="employees"
         label="How many employees do you have?"
         inputMode="numeric"
-        className="sm:max-w-80"
       />
       <TextField
         name="turnover"
@@ -184,7 +193,6 @@ function DetailsFields() {
         hint="Turnover is everything your business takes in a year, before costs."
         prefix="£"
         inputMode="numeric"
-        className="sm:max-w-96"
       />
       <ChoiceField
         name="claims"

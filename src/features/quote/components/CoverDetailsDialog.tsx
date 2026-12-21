@@ -19,12 +19,13 @@ import {
 } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
 
+import type { Photo } from '../assets/cover-photos'
 import type { CoverDetails } from '../model/cover-details'
 import { CoverFigure } from './CoverFigure'
 
 interface CoverDetailsDialogProps {
   details: CoverDetails
-  image: string
+  photo: Photo
   limit: string
   className?: string
 }
@@ -32,7 +33,7 @@ interface CoverDetailsDialogProps {
 /** A text button that opens a longer explanation of one cover. */
 export function CoverDetailsDialog({
   details,
-  image,
+  photo,
   limit,
   className,
 }: CoverDetailsDialogProps) {
@@ -81,7 +82,8 @@ export function CoverDetailsDialog({
             <div className="grid gap-4">
               {/* Decorative: the story below it says what matters. */}
               <img
-                src={image}
+                {...photo}
+                sizes="(min-width: 640px) 672px, 100vw"
                 alt=""
                 className="aspect-video w-full rounded-xl border object-cover"
               />

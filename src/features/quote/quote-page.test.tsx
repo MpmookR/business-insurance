@@ -28,8 +28,8 @@ test('correcting 2 employees to 4 updates the price on the same page', async () 
   await user.click(button('Cancel'))
 
   await saveEmployees(user, '4')
-  expect(await priceHeading('Updating your price')).toHaveFocus()
-  expect(screen.getByText('No longer valid')).toBeVisible()
+  expect(await priceHeading('Working out your new price')).toHaveFocus()
+  expect(screen.queryByText('No longer valid')).not.toBeInTheDocument()
   await expectAccessible(container)
 
   await priceHeading('Your price')
@@ -65,9 +65,9 @@ test('an invalid edit is explained in place and does not touch the quote', async
 test('an edit that cannot change the price keeps the quote', async () => {
   const { user } = await renderQuote()
   await user.click(button('Edit contact'))
-  const name = screen.getByLabelText('Full name')
+  const name = screen.getByLabelText('First name')
   await user.clear(name)
-  await user.type(name, 'Sam Morgan')
+  await user.type(name, 'Sam')
   await user.click(button('Save changes'))
   expect(screen.getByText('Sam Morgan')).toBeVisible()
   expect(storage.load()?.quote.status).toBe('ready')
@@ -132,7 +132,7 @@ test('changing back to an earlier answer shows the price being worked out', asyn
     ['4', '£82'],
   ]) {
     await saveEmployees(user, employees)
-    await priceHeading('Updating your price')
+    await priceHeading('Working out your new price')
     await priceHeading('Your price')
     const panel = within(screen.getByRole('region', { name: 'Your price' }))
     expect(panel.getByText(price)).toBeVisible()

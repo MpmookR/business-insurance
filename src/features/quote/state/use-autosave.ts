@@ -3,20 +3,14 @@ import { useEffect, useState } from 'react'
 import { type Draft, hasProgress } from '../model/steps'
 import type { DraftStorage } from '../services/draft-storage'
 
-export type SaveStatus = 'empty' | 'saving' | 'saved' | 'failed'
-
-/** How long typing has to pause before the answers count as settled. */
-const SETTLE_MS = 800
+export type SaveStatus = 'empty' | 'saved' | 'failed'
 
 /**
  * Saves every change straight away, so closing the page loses nothing.
- * The status waits for a pause, so it doesn't flicker with each letter.
+ * Saving is instant, so the status only changes when it starts or fails.
  */
 export function useAutosave(draft: Draft, storage: DraftStorage): SaveStatus {
-  const [settled, setSettled] = useState({
-    answers: draft.answers,
-    isSaved: true,
-  })
+  const [isSaved, setIsSaved] = useState(true)
 
   useEffect(() => {
     if (!hasProgress(draft)) {
@@ -24,14 +18,11 @@ export function useAutosave(draft: Draft, storage: DraftStorage): SaveStatus {
       return
     }
     const isSaved = storage.save(draft)
-    const timer = setTimeout(
-      () => setSettled({ answers: draft.answers, isSaved }),
-      SETTLE_MS,
-    )
-    return () => clearTimeout(timer)
+    // Reported after the render, as the browser storage is outside React.
+    const report = setTimeout(() => setIsSaved(isSaved))
+    return () => clearTimeout(report)
   }, [draft, storage])
 
   if (!hasProgress(draft)) return 'empty'
-  if (settled.answers !== draft.answers) return 'saving'
-  return settled.isSaved ? 'saved' : 'failed'
+  return isSaved ? 'saved' : 'failed'
 }

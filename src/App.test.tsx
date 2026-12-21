@@ -9,5 +9,5 @@ test('a new visitor starts on the first question', () => {
   expect(
     screen.getByRole('heading', { name: 'What does your business do?' }),
   ).toBeVisible()
-  expect(screen.queryByText('Saved')).not.toBeInTheDocument()
+  expect(screen.getByRole('status')).toHaveTextContent('Answers save as you go')
 })

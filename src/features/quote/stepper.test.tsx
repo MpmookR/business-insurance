@@ -58,7 +58,7 @@ test('changing an answer from the step list updates the price', async () => {
   expect(step('Your quote')).toBeDisabled()
   await user.type(employees, '4')
   await user.click(button('Save and return to your quote'))
-  await priceHeading('Updating your price')
+  await priceHeading('Working out your new price')
   await priceHeading('Your price')
   expect(screen.getByText('£82')).toBeVisible()
 })

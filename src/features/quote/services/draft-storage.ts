@@ -23,7 +23,8 @@ export interface DraftStorage {
 }
 
 const STORAGE_KEY = 'cover-draft'
-const VERSION = 1
+// 2: the contact's name is split into first and last name.
+const VERSION = 2
 
 const versionSchema = z.object({ version: z.literal(VERSION) })
 

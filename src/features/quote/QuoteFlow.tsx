@@ -1,6 +1,7 @@
 import { MotionConfig, motion } from 'motion/react'
 import { type ComponentType, useEffect } from 'react'
 
+import { preloadCoverPhotos } from './assets/cover-photos'
 import { DemoControls } from './components/DemoControls'
 import { SaveIndicator } from './components/SaveIndicator'
 import { StepBar, StepList } from './components/StepList'
@@ -34,6 +35,8 @@ const screens: Record<View, ComponentType> = {
 export function QuoteFlow() {
   const { state, saveStatus, openView } = useQuote()
   const { view } = state
+
+  useEffect(preloadCoverPhotos, [])
 
   useEffect(() => {
     const title = view === 'resume' ? 'Welcome back' : viewTitles[view]

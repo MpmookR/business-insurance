@@ -67,9 +67,9 @@ test('any edit after accepting asks the customer to accept again', async () => {
   })
   await heading('Your quote for Willow Bakery')
   await user.click(button('Edit contact'))
-  const name = screen.getByLabelText('Full name')
+  const name = screen.getByLabelText('First name')
   await user.clear(name)
-  await user.type(name, 'Sam Morgan')
+  await user.type(name, 'Sam')
   await user.click(button('Save changes'))
   expect(screen.getByText('£82')).toBeVisible()
 
