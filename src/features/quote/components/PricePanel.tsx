@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 
 import type { Answers } from '../model/answers'
 import { countEmployees, type PreviousPrice, type Quote } from '../model/quote'
+import { Highlight } from './Highlight'
 import { Notice } from './Notice'
 
 interface PricePanelProps {
@@ -173,10 +174,12 @@ function describe(
             </div>
             {previousPrice && change !== 0 && (
               <p className="font-semibold">
-                {formatPounds(Math.abs(change))} {change > 0 ? 'more' : 'less'}{' '}
-                a month, because you now have {countEmployees(employees)}{' '}
-                instead of {previousPrice.employees}. Your cover limits are the
-                same.
+                <Highlight>
+                  {formatPounds(Math.abs(change))}{' '}
+                  {change > 0 ? 'more' : 'less'} a month,
+                </Highlight>{' '}
+                because you now have {countEmployees(employees)} instead of{' '}
+                {previousPrice.employees}. Your cover limits are the same.
               </p>
             )}
             <p>

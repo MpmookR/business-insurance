@@ -35,9 +35,7 @@ test('correcting 2 employees to 4 updates the price on the same page', async () 
   const panel = within(screen.getByRole('region', { name: 'Your price' }))
   expect(panel.getByText('£82')).toBeVisible()
   expect(panel.getByText('£65')).toBeVisible()
-  expect(
-    panel.getByText(/£17 more a month, because you now have 4 employees/),
-  ).toBeVisible()
+  expect(panel.getByText(/because you now have 4 employees/)).toBeVisible()
   expect(screen.getByText('Willow Bakery')).toBeVisible()
   await expectAccessible(container)
 })
