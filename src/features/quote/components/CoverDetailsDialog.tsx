@@ -1,4 +1,5 @@
 import {
+  ChevronRightIcon,
   CircleCheckIcon,
   CircleXIcon,
   InfoIcon,
@@ -28,7 +29,7 @@ interface CoverDetailsDialogProps {
   className?: string
 }
 
-/** An information button that opens a longer explanation of one cover. */
+/** A text button that opens a longer explanation of one cover. */
 export function CoverDetailsDialog({
   details,
   image,
@@ -42,12 +43,15 @@ export function CoverDetailsDialog({
       <DialogTrigger asChild>
         <Button
           type="button"
-          variant="outline"
-          size="icon"
-          className={cn('rounded-full', className)}
+          variant="ghost"
+          className={cn('-mx-2 gap-2 px-2 text-base', className)}
         >
-          <InfoIcon aria-hidden className="size-6" />
-          <span className="sr-only">More about {title.toLowerCase()}</span>
+          <InfoIcon aria-hidden className="size-5" />
+          <span className="underline underline-offset-4">
+            What’s covered and what’s not
+          </span>
+          <span className="sr-only">: {title.toLowerCase()}</span>
+          <ChevronRightIcon aria-hidden className="size-5" />
         </Button>
       </DialogTrigger>
       <DialogContent

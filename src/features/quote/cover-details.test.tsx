@@ -23,7 +23,7 @@ async function renderCover() {
 
 test('explains a cover without selecting it, then returns to the card', async () => {
   const { user } = await renderCover()
-  const info = button('More about public liability insurance')
+  const info = button(/what’s not.*public liability insurance/)
   await user.click(info)
 
   const dialog = screen.getByRole('dialog', {
@@ -45,7 +45,7 @@ test('explains a cover without selecting it, then returns to the card', async ()
 
 test('shows the chosen equipment amount and closes with Escape', async () => {
   const { user } = await renderCover()
-  const info = button('More about business equipment insurance')
+  const info = button(/what’s not.*business equipment insurance/)
   info.focus()
   await user.keyboard('{Enter}')
   const dialog = screen.getByRole('dialog', {

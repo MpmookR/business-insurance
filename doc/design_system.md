@@ -110,8 +110,8 @@ Build each component when a screen first needs it, and add it here.
 | CoverCard | Choosing a cover: what it protects, the term, limit and excess |
 | ActionRow | The main button from the middle to the right edge, with Back or Cancel on the left. Both fill the width on a phone |
 | CoverFigure | One key amount with its label and explanation. The limit and the excess always get the same weight |
-| CoverCount | How many covers are selected, beside the intro on the cover step |
-| CoverDetailsDialog | The information button on a cover card and the overlay it opens. Fills the screen on a phone |
+| CoverCount | How many covers are selected, beside the intro on the cover step. Green with a tick once there's at least one, a plain outline at none |
+| CoverDetailsDialog | "What's covered and what's not" on a cover card, and the overlay it opens. Fills the screen on a phone |
 | PreviousQuote | The old price, crossed out and marked "No longer valid" |
 | PaymentPlan | What's due today, largest and in dark green, then the payments left, fees and the yearly total |
 | CoverSummary | Each cover with its limit on the right. The excess is the same size, in a soft green box |
