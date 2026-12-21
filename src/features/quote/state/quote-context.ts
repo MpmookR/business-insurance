@@ -1,0 +1,24 @@
+import { createContext, use } from 'react'
+
+import type { Answers } from '../model/answers'
+import type { QuestionStep, View } from '../model/steps'
+import type { QuoteState } from './quote-reducer'
+
+export interface QuoteContextValue {
+  state: QuoteState
+  changeAnswers: (answers: Answers) => void
+  completeStep: (step: QuestionStep) => void
+  openView: (view: View) => void
+  requestQuote: () => Promise<void>
+  restart: () => void
+  failNextQuote: boolean
+  setFailNextQuote: (fail: boolean) => void
+}
+
+export const QuoteContext = createContext<QuoteContextValue | null>(null)
+
+export function useQuote() {
+  const value = use(QuoteContext)
+  if (!value) throw new Error('useQuote must be used inside QuoteProvider')
+  return value
+}

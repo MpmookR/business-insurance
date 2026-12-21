@@ -1,0 +1,68 @@
+import { CheckIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { useFormContext } from 'react-hook-form'
+
+import type { Answers } from '../model/answers'
+
+interface CoverCardProps {
+  name: 'liability' | 'equipment'
+  protects: string
+  term: string
+  situation: string
+  explanation: string
+  limit: string
+  children: ReactNode
+}
+
+/** Leads with what matters to the owner, then gives the insurance term. */
+export function CoverCard({
+  name,
+  protects,
+  term,
+  situation,
+  explanation,
+  limit,
+  children,
+}: CoverCardProps) {
+  const { register } = useFormContext<Answers>()
+
+  return (
+    <label className="group flex cursor-pointer flex-col gap-4 rounded-xl border bg-white p-6 transition-shadow has-checked:shadow-hard has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
+      <span className="flex items-start justify-between gap-4">
+        <span id={`${name}-name`} className="grid gap-1">
+          <span className="font-serif text-2xl font-semibold">{protects}</span>
+          <span className="font-medium">{term}</span>
+        </span>
+        <span className="flex items-center gap-2">
+          <span aria-hidden className="hidden group-has-checked:inline">
+            Selected
+          </span>
+          <input
+            type="checkbox"
+            className="peer sr-only"
+            aria-labelledby={`${name}-name`}
+            aria-describedby={`${name}-details`}
+            {...register(name)}
+          />
+          <span
+            aria-hidden
+            className="grid size-8 place-items-center rounded-full border bg-white text-transparent peer-checked:bg-green peer-checked:text-white"
+          >
+            <CheckIcon className="size-5" />
+          </span>
+        </span>
+      </span>
+      <span id={`${name}-details`} className="flex grow flex-col gap-4">
+        <span className="rounded-lg bg-green-light px-4 py-3 font-medium">
+          {situation}
+        </span>
+        <span className="text-muted-foreground">{explanation}</span>
+        <span className="grid gap-1 border-t pt-4">
+          <span className="text-muted-foreground">Cover limit</span>
+          <span className="text-2xl font-semibold">{limit}</span>
+          <span className="text-muted-foreground">{children}</span>
+        </span>
+      </span>
+    </label>
+  )
+}

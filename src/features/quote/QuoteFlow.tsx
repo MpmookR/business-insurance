@@ -1,0 +1,91 @@
+import { CheckIcon } from 'lucide-react'
+import { MotionConfig, motion } from 'motion/react'
+import { type ComponentType, useEffect } from 'react'
+
+import { DemoControls } from './components/DemoControls'
+import { StepBar, StepList } from './components/StepList'
+import { hasProgress, type View, viewTitles } from './model/steps'
+import {
+  ActivityScreen,
+  BusinessScreen,
+  ContactScreen,
+  CoverScreen,
+  DetailsScreen,
+} from './screens/QuestionScreens'
+import { QuoteScreen } from './screens/QuoteScreen'
+import { ResumeScreen } from './screens/ResumeScreen'
+import { ReviewScreen } from './screens/ReviewScreen'
+import { useQuote } from './state/quote-context'
+
+const screens: Record<View, ComponentType> = {
+  activity: ActivityScreen,
+  business: BusinessScreen,
+  contact: ContactScreen,
+  cover: CoverScreen,
+  details: DetailsScreen,
+  review: ReviewScreen,
+  quote: QuoteScreen,
+}
+
+export function QuoteFlow() {
+  const { state, openView } = useQuote()
+  const { view } = state
+
+  useEffect(() => {
+    const title = view === 'resume' ? 'Welcome back' : viewTitles[view]
+    document.title = `${title} | Cover`
+    window.scrollTo?.({ top: 0 })
+  }, [view])
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col gap-8 px-4 py-6 sm:px-8 lg:gap-12 lg:py-10">
+        <header className="flex min-h-8 flex-wrap items-center justify-between gap-x-4">
+          <p className="font-serif text-3xl font-bold">Cover</p>
+          {hasProgress(state) && (
+            <p className="flex items-center gap-2 text-muted-foreground">
+              <CheckIcon aria-hidden className="size-4" />
+              Saved automatically
+            </p>
+          )}
+        </header>
+        <main className="grow">
+          {view === 'resume' ? (
+            <ResumeScreen />
+          ) : (
+            <JourneyScreen view={view} onOpen={openView} />
+          )}
+        </main>
+        <footer>
+          <DemoControls />
+        </footer>
+      </div>
+    </MotionConfig>
+  )
+}
+
+function JourneyScreen({
+  view,
+  onOpen,
+}: {
+  view: View
+  onOpen: (view: View) => void
+}) {
+  const { state } = useQuote()
+  const Screen = screens[view]
+  return (
+    <div className="grid items-start gap-8 lg:grid-cols-[16rem_1fr] lg:gap-16">
+      <StepList draft={state} view={view} onOpen={onOpen} />
+      <StepBar view={view} />
+      <motion.div
+        key={view}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: 'easeOut' }}
+        className="max-w-3xl min-w-0"
+      >
+        <Screen />
+      </motion.div>
+    </div>
+  )
+}

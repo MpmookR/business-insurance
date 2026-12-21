@@ -44,6 +44,7 @@ The values live in [`src/index.css`](../src/index.css), the source of truth. Thi
 | `pink` | `#FBA49A` | Fill only, with black text |
 | `lime` | `#D5DF7E` | Fill only, with black text |
 | `disabled-bg` | `#E9E7D6` | Disabled controls |
+| `selection-start` | `#1F5FD1` | Selected text only, before it fades to red |
 
 ## Typography
 
@@ -70,26 +71,25 @@ Sizes, line heights and weights: TODO
 
 ## Components
 
-A starting list, not a fixed one. Build each component when a screen first needs it, and add it here.
+Build each component when a screen first needs it, and add it here.
 
-**Ready** (`src/components/ui`): Button, Input, Label, Textarea, Card, Badge, Popover, Command, Dialog, InputGroup
+**Base** (`src/components/ui`): Button, Input, Label, Textarea, Card, Badge, Popover, Command, Dialog, InputGroup
 
-**Planned**
+**Quote journey** (`src/features/quote/components`)
 
 | Component | Used for |
 | --- | --- |
-| Step list | Progress through the four stages; a compact bar on phones |
-| Form field | Label, hint, input and error together |
-| Business search | The first question, with its list of activities |
-| Cover card | Choosing a cover: what it protects, the term, limit and excess |
-| Notice | Exclusions, errors and out-of-date prices, always icon and text |
-| Term explainer | An everyday explanation of an insurance or payment term |
-| Answer row | One answer with Edit, Save and Cancel in place |
-| Price summary | Monthly price, and £65 beside £82 after a change |
-| Payment schedule | Dates and amounts |
-| Resume card | Welcome back, progress, continue or start again |
-| Progress state | Quote, recalculation and payment in progress |
-| Demo controls | Triggering failures and resetting the prototype |
+| StepList, StepBar | Progress on desktop; a compact bar on iPad and phone |
+| StepForm | One question screen: heading, fields, Back and Next |
+| ScreenHeading | The page heading, which takes focus when a screen opens |
+| TextField, ChoiceField | Label, hint, control and error together |
+| ActivitySearch | The first question, with its list of activities |
+| CoverCard | Choosing a cover: what it protects, the term, limit and excess |
+| StockExclusion | The stock spoilage exclusion, in everyday words |
+| Notice | Exclusions and errors, always with an icon and text |
+| DemoControls | Making a quote fail and resetting the prototype |
+
+**Planned for the purchase part:** answer row with Edit, Save and Cancel in place; price comparison; payment schedule; test card form; receipt
 
 ## States
 

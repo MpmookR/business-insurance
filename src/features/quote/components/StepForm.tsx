@@ -1,0 +1,81 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react'
+import { type ReactNode, useEffect } from 'react'
+import { FormProvider, type Resolver, useForm } from 'react-hook-form'
+
+import { Button } from '@/components/ui/button'
+
+import { type Answers, stepSchemas } from '../model/answers'
+import {
+  allQuestionsDone,
+  questionSteps,
+  type QuestionStep,
+} from '../model/steps'
+import { useQuote } from '../state/quote-context'
+import { ScreenHeading } from './ScreenHeading'
+
+interface StepFormProps {
+  step: QuestionStep
+  title: string
+  intro?: string
+  children: ReactNode
+}
+
+export function StepForm({ step, title, intro, children }: StepFormProps) {
+  const { state, changeAnswers, completeStep, openView } = useQuote()
+  const form = useForm<Answers>({
+    defaultValues: state.answers,
+    // Each step checks only its own part of the answers.
+    resolver: zodResolver(stepSchemas[step]) as unknown as Resolver<Answers>,
+  })
+
+  useEffect(
+    () =>
+      form.subscribe({
+        formState: { values: true },
+        callback: ({ values }) => changeAnswers({ ...values }),
+      }),
+    [form, changeAnswers],
+  )
+
+  const position = questionSteps.indexOf(step)
+  const isEditing = allQuestionsDone(state)
+
+  return (
+    <FormProvider {...form}>
+      <form
+        noValidate
+        onSubmit={form.handleSubmit(() => completeStep(step))}
+        className="grid gap-8"
+      >
+        <div className="grid gap-3">
+          <ScreenHeading autoFocus={position > 0 || state.completed.length > 0}>
+            {title}
+          </ScreenHeading>
+          {intro && <p className="text-lg text-muted-foreground">{intro}</p>}
+        </div>
+        {children}
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
+          {position > 0 && !isEditing ? (
+            <Button
+              variant="ghost"
+              size="lg"
+              className="text-base"
+              onClick={() => openView(questionSteps[position - 1])}
+              type="button"
+            >
+              <ArrowLeftIcon aria-hidden />
+              Back
+            </Button>
+          ) : (
+            <span />
+          )}
+          <Button type="submit" size="lg" className="text-base">
+            {isEditing ? 'Save and return to your answers' : 'Next'}
+            <ArrowRightIcon aria-hidden />
+          </Button>
+        </div>
+      </form>
+    </FormProvider>
+  )
+}

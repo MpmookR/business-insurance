@@ -47,6 +47,9 @@
   --color-lime: #d5df7e;
   --color-disabled-bg: #e9e7d6;
 
+  /* Where the text selection starts before it fades to red. White on it: 5.8:1. */
+  --color-selection-start: #1f5fd1;
+
   --font-serif: 'Fraunces Variable', Georgia, serif;
   --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
   --font-hand: 'Caveat', cursive;
@@ -65,6 +68,33 @@
   --radius-4xl: var(--radius);
 
   --shadow-hard: 6px 6px 0 var(--color-black);
+
+  --animate-quote-progress: quote-progress 2.4s ease-out both;
+
+  @keyframes quote-progress {
+    from {
+      transform: scaleX(0.05);
+    }
+    to {
+      transform: scaleX(0.95);
+    }
+  }
+}
+
+/* Selected text fades from blue to red. useSelectionColour sets the attribute. */
+@property --selection {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c4381d;
+}
+
+:root {
+  --selection: var(--color-selection-start);
+}
+
+:root[data-selecting] {
+  --selection: var(--color-red);
+  transition: --selection 600ms ease-out;
 }
 
 /*
@@ -163,7 +193,7 @@
   }
 
   ::selection {
-    background-color: var(--color-red);
+    background-color: var(--selection);
     color: var(--color-white);
   }
 }

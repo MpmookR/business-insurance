@@ -68,7 +68,7 @@ The same before and after the correction.
 - The customer can never accept or pay an out-of-date price. Saving an employee change recalculates the quote automatically, and acceptance and checkout stay blocked until the new price is ready.
 - Answers are edited in place on the quote review page, without going back through the questionnaire. Save recalculates the quote on the same page. Cancel changes nothing.
 - A customer who confirms that 2 employees is correct can buy at £65 a month.
-- For employee counts other than 2 or 4, say "We can't price this online". Keep the answers and show no price.
+- For employee counts other than 2 or 4, say "We can't price this online". Keep the answers and show no price. The same applies to a business that isn't a bakery, a single cover, an equipment amount other than £15,000, or a previous claim, because the assignment gives no price for them.
 - Every insurance and payment term is explained in everyday words where it appears.
 - "Today" is fixed as 7 December 2026.
 - Failures are triggered by a test card that always declines, and a small demo controls panel for quote and recalculation failures. There is a Reset button.

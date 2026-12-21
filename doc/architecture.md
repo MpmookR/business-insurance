@@ -49,7 +49,22 @@ src/
 
 ## Data flow
 
-TODO
+The quote journey lives in `src/features/quote`, split by responsibility:
+
+| Folder | Responsibility |
+| --- | --- |
+| `model/` | Answers, validation, steps, pricing and summary. No React. |
+| `services/` | The simulated quote service and draft storage, behind interfaces |
+| `state/` | The reducer, provider and browser history |
+| `components/`, `screens/` | The interface |
+
+1. A screen edits the answers. They are saved as typed, on every change.
+2. Next validates only that step, then opens the next unfinished one.
+3. Submitting asks the quote service for a price. Repeat requests share one quote.
+4. Each quote is tied to the exact answers behind it. Changing an answer removes the quote.
+5. The draft is saved in the browser. A returning customer sees the welcome-back card.
+
+State uses React's reducer and context, so there is no extra state library.
 
 ## Database and storage
 
