@@ -123,7 +123,7 @@ A customer who left part-way sees a welcome-back card before the questions: "Wel
 7. **Review the quote.** Make the limits, excess and exclusion easy to understand.
 8. **Correct the answers.** Open the saved answers in context and change 2 to 4. Keep the other answers. Allow cancelling.
 9. **Recalculate.** Show progress, then £82 beside the previous £65. Explain that the £17 increase comes from the corrected employee count. Cover is unchanged.
-10. **Accept.** Show the cover, dates and payment schedule. Require explicit acceptance of the latest quote. Any later edit cancels an earlier acceptance.
+10. **Accept.** Show the cover, dates and payment schedule. Require two confirmations: that the answers are right, naming the employee count, and that the customer accepts the latest quote, including the cover, exclusions and payment schedule. Any later edit cancels an earlier acceptance.
 11. **Demo checkout.** Use clearly labelled test payment details. Show processing, then success. Prevent repeat submissions.
 12. **Confirmation.** Show the active demo policy, payment receipt, policy reference, cover dates, four employees and agreed price.
 
