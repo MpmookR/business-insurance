@@ -108,7 +108,7 @@ Build each component when a screen first needs it, and add it here.
 
 ## Responsive rules
 
-Nothing moves between screens on desktop and iPad: the step list always shows every step, headings fit on one line, and every question screen has an intro line, so the questions start at the same height. On desktop the step list stays in view while the page scrolls.
+The step list and the questions start in the same place on every screen on desktop and iPad: headings fit on one line, and every question screen has an intro line, so the questions start at the same height. On desktop the step list stays in view while the page scrolls. Only the current stage shows its steps, and it glides open and closed (instantly with reduced motion).
 
 Design for desktop first, then check every screen on iPad and phone before it counts as finished.
 

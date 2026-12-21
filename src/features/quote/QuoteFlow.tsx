@@ -77,7 +77,7 @@ function JourneyScreen({
       <nav
         aria-label="Progress"
         // Follows the page only when the whole list fits on the screen.
-        className="lg:[@media(min-height:44rem)]:sticky lg:[@media(min-height:44rem)]:top-10"
+        className="lg:[@media(min-height:32rem)]:sticky lg:[@media(min-height:32rem)]:top-10"
       >
         <div className="-ml-2 hidden lg:block">
           <StepList draft={state} view={view} onOpen={onOpen} />

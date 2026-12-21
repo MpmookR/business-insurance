@@ -16,6 +16,7 @@ import {
   viewStatus,
   viewTitles,
 } from '../model/steps'
+import { Collapse } from './Collapse'
 
 interface StepListProps {
   draft: Draft
@@ -29,7 +30,7 @@ const statusText: Record<StepStatus, string> = {
   attention: ', needs attention',
 }
 
-/** Every step always shows, so the list keeps its shape between screens. */
+/** Only the current stage lists its steps. The others stay folded away. */
 export function StepList({ draft, view, onOpen }: StepListProps) {
   return (
     <ol className="grid gap-3">
@@ -38,7 +39,7 @@ export function StepList({ draft, view, onOpen }: StepListProps) {
         const status = stageStatus(draft, stage, view)
         const entry = stageEntry(draft, stage, view)
         return (
-          <li key={stage.title} className="grid gap-1">
+          <li key={stage.title}>
             <StepButton
               className={cn('text-lg', isCurrent && 'font-semibold')}
               // A stage with one screen is that step. Others list theirs below.
@@ -47,9 +48,9 @@ export function StepList({ draft, view, onOpen }: StepListProps) {
               onClick={() => entry && onOpen(entry)}
             >
               <StatusCircle
-                // The steps below already say what a longer stage needs.
+                // The steps below already say what the current stage needs.
                 status={
-                  status === 'attention' && stage.views.length > 1
+                  isCurrent && status === 'attention' && stage.views.length > 1
                     ? 'todo'
                     : status
                 }
@@ -60,8 +61,8 @@ export function StepList({ draft, view, onOpen }: StepListProps) {
               {stage.title}
               <span className="sr-only">{statusText[status]}</span>
             </StepButton>
-            {stage.views.length > 1 && (
-              <ul className="ml-6 grid border-l pl-2">
+            <Collapse isOpen={isCurrent && stage.views.length > 1}>
+              <ul className="mt-1 ml-6 grid border-l pl-2">
                 {stage.views.map((item) => {
                   const itemStatus = viewStatus(draft, item, view)
                   return (
@@ -88,7 +89,7 @@ export function StepList({ draft, view, onOpen }: StepListProps) {
                   )
                 })}
               </ul>
-            )}
+            </Collapse>
           </li>
         )
       })}
@@ -189,12 +190,12 @@ export function StepBar({ draft, view, onOpen }: StepListProps) {
         />
       </Button>
       <ProgressBar value={position / views.length} />
-      <div
-        id="step-list"
-        hidden={!isOpen}
-        className="mt-2 rounded-xl border bg-white p-4"
-      >
-        {isOpen && <StepList draft={draft} view={view} onOpen={open} />}
+      <div id="step-list">
+        <Collapse isOpen={isOpen}>
+          <div className="mt-2 rounded-xl border bg-white p-4">
+            <StepList draft={draft} view={view} onOpen={open} />
+          </div>
+        </Collapse>
       </div>
     </div>
   )
