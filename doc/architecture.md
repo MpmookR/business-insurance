@@ -53,7 +53,7 @@ TODO
 
 ## Database and storage
 
-TODO
+No database. The draft, progress and quote are saved in the browser with localStorage. The behaviour is in [Product requirements](prd.md).
 
 ## External services
 
@@ -61,7 +61,7 @@ None yet.
 
 ## Deployment
 
-TODO
+The GitHub repository is `MpmookR/corgi`. Vercel will deploy from it (not set up yet). Build command: `npm run build`. Output folder: `dist`.
 
 ## Scalability notes
 

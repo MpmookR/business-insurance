@@ -1,50 +1,174 @@
 # Product Requirements Document
 
-Use this document to define the product, its users, and the scope of the first version.
+Source: [Design engineer assignment](https://docs.google.com/document/d/1j04BR6pRQypPkfaAMPwdfNuifeqGZCDn2SB3nbbfxhs/edit) (Corgi, November 2026). If this file and the assignment disagree, the assignment is right.
 
-## Suggested Sections
+## Overview
 
-| Section | What to include |
+Design and build the quoting and purchase experience for Willow Bakery, a business that needs insurance. The prototype must be interactive from its first screen to a clear outcome.
+
+The assignment accepts the entire journey or one part of it. **Scope: the full journey, from the first question to purchase confirmation** (to be confirmed by Mook).
+
+## User
+
+Alex Morgan owns Willow Bakery and is a new customer. There is no account, sign-in or saved quote. Alex enters 2 employees, gets a quote, then realises the correct number is 4.
+
+## Data
+
+Treat 7 December 2026 as today's date. All of this is fictional.
+
+### Application answers
+
+| Detail | Answer |
 | --- | --- |
-| Product overview | Name, one-line description, and product vision. |
-| Problem | The user problem the product is solving. |
-| Goal | The outcome the product should create. |
-| Target users | Who the product is designed for. |
-| Core features | The essential functionality for the first version. |
-| User flows | The key journeys users need to complete. |
-| Requirements | Functional, UX, performance, and platform requirements. |
-| Success metrics | How you will know the product is working. |
-| Out of scope | What should not be built yet. |
+| Business name | Willow Bakery |
+| Business activity | Retail bakery selling bread, cakes and pastries |
+| Premises | One leased shop with equipment kept on site |
+| Business address | 24 Willow Lane, Bristol, BS1 4QA |
+| Contact | Alex Morgan, alex@willowbakery.example |
+| Trading since | 2023 |
+| Annual turnover | £180,000 |
+| Employees | 2 at first, corrected to 4 after quote review |
+| Previous insurance claims | None |
+| Cover needed | Public liability and business equipment |
+| Equipment cover amount | £15,000 |
+| Cover start date | 7 December 2026 |
 
-## Example Product Requirements
+### Prices
 
-### Product Overview
+| Employees | Monthly price |
+| --- | --- |
+| 2 | £65 |
+| 4 | £82 |
 
-**Product:** AI Portfolio Builder
+These are the only two prices. Do not invent others.
 
-**Goal:** Help creators launch a portfolio in under 10 minutes.
+### Cover
 
-### Problem
+The same before and after the correction.
 
-Creators need a faster way to build professional portfolios without spending hours designing or coding.
+| Detail | Value |
+| --- | --- |
+| Public liability | Up to £1,000,000 |
+| Business equipment | £15,000 of cover |
+| Equipment claims excess | £250 per equipment claim |
+| Exclusion | Stock spoilage |
 
-### Target Users
+### Checkout
 
-- Creators
-- Freelancers
-- Students
-- Job seekers
+| Detail | Value |
+| --- | --- |
+| Cover dates | 7 December 2026 to 6 December 2027 |
+| Policy reference | DEMO-WB-001 |
+| Payments | 12 equal monthly payments of £82, £984 in total |
+| Due at checkout | The first £82 |
+| Extra fees | None |
 
-### Core Features
+## Decisions
 
-- AI website generation
-- Customizable templates
-- Project showcase
-- One-click publishing
-- Analytics
+- The customer can never accept or pay an out-of-date price. Saving an employee change recalculates the quote automatically, and acceptance and checkout stay blocked until the new price is ready.
+- Answers are edited in place on the quote review page, without going back through the questionnaire. Save recalculates the quote on the same page. Cancel changes nothing.
+- A customer who confirms that 2 employees is correct can buy at £65 a month.
+- For employee counts other than 2 or 4, say "We can't price this online". Keep the answers and show no price.
+- Every insurance and payment term is explained in everyday words where it appears.
+- "Today" is fixed as 7 December 2026.
+- Failures are triggered by a test card that always declines, and a small demo controls panel for quote and recalculation failures. There is a Reset button.
+- The product is called Cover.
+- Imagery is Mook's own bakery drawings, as a stretch goal. Every screen must work without images. AI-generated images are not used; see Future improvements.
 
-### Success Metrics
+### Question layout
 
-- Portfolio completion rate
-- Publish rate
-- User satisfaction
+Related questions share a screen, so the customer is not overwhelmed.
+
+1. **Your activity:** what kind of business it is, on its own
+2. **Your business:** name, address, premises, trading since
+3. **Contact:** name, email
+4. **Your cover:** public liability, equipment, equipment amount, start date
+5. **A few more details:** employees, turnover, previous claims
+6. **Check your answers,** then the quote
+
+### Choosing cover: protect first, explain second
+
+The owner first recognises what matters to their bakery, then learns the insurance term for it.
+
+- Lead with the thing being protected ("Your customers"), then the term ("Public liability"), then an everyday situation, a plain explanation and the limit.
+- Show the £250 excess on the equipment card, and the stock spoilage exclusion below both cards. Explain both in everyday words.
+- Only describe what the assignment states. Do not promise that a specific event, such as a fire, is covered.
+- Each card is a labelled checkbox. Selection is shown by a tick and text, not colour alone.
+
+### Coming back
+
+A customer who left part-way sees a welcome-back card before the questions: "Welcome back, Alex", a note that the application is saved, their progress, **Continue application** and **Start a new application**.
+
+- Continue opens the next unfinished step.
+- Without a saved name, say "Welcome back". A first-time visitor goes straight to the first question.
+- Starting again asks for confirmation, because it clears the saved answers.
+- Drafts are saved with localStorage, as described in Mook's checklist. Never save test card details.
+
+## User flow
+
+### Quoting
+
+1. **First question.** Open directly on business activity, with no account or saved quote.
+2. **Business details.** Collect the remaining business and contact details. Keep the activity answer.
+3. **Cover.** Explain both covers in plain language. Select both, and show the £1 million limit, £15,000 equipment cover and stock spoilage exclusion.
+4. **Questionnaire.** Complete the remaining fields, with 2 employees. Show progress and keep answers when moving back.
+5. **Check and submit.** Show a readable summary with an edit route to each section.
+6. **Quote.** Show progress, then £65 a month. Save the answers and quote, and go straight to review.
+
+### Purchase
+
+7. **Review the quote.** Make the limits, excess and exclusion easy to understand.
+8. **Correct the answers.** Open the saved answers in context and change 2 to 4. Keep the other answers. Allow cancelling.
+9. **Recalculate.** Show progress, then £82 beside the previous £65. Explain that the £17 increase comes from the corrected employee count. Cover is unchanged.
+10. **Accept.** Show the cover, dates and payment schedule. Require explicit acceptance of the latest quote. Any later edit cancels an earlier acceptance.
+11. **Demo checkout.** Use clearly labelled test payment details. Show processing, then success. Prevent repeat submissions.
+12. **Confirmation.** Show the active demo policy, payment receipt, policy reference, cover dates, four employees and agreed price.
+
+## States
+
+| State | Expected behaviour |
+| --- | --- |
+| Missing or invalid answer | Identify it inline and keep the other entries. 2 employees is valid. |
+| Invalid employee count | Inline error for a blank, negative or fractional count. Keep what was typed. |
+| Leave and resume | Resume the draft in the same browser without sign-in. Return to the next unfinished step. |
+| Quote generation fails | Keep the answers and offer retry. Show a price only after success. Never create duplicate quotes. |
+| Edit cancelled | Return to the saved quote unchanged. For the first edit, that is 2 employees and £65. |
+| Recalculation fails | Keep the corrected count for retry. Mark the old price as out of date. Block checkout until a recalculation succeeds. |
+| Payment fails | Show a useful error and a way to retry. Keep the accepted £82 quote and the test details. A successful retry creates one purchase, with no duplicate charge or policy. |
+
+## Interface requirements
+
+- Create original branding. Do not use the Corgi theme.
+- Plain copy, clear hierarchy, deliberate spacing and consistent controls. The next action is easy to find.
+- Desktop and mobile layouts.
+- Readable text, sufficient contrast, visible focus and clear labels. Never rely on colour alone for status.
+- Enter information once and reuse it everywhere.
+- Loading, back navigation and errors keep the customer's context.
+
+## Submission
+
+- [ ] A direct link to the prototype that opens on the first screen, with no access request
+- [ ] Replay instructions: what was built, how to reset it, test payment details, how to trigger each failure
+- [ ] A brief reflection: what was noticed, thought process, main decisions, trade-offs and next steps
+
+## Success metrics
+
+The assignment will be reviewed on:
+
+| Area | What good looks like |
+| --- | --- |
+| Completion | The scope works from first screen to a clear outcome, including recovery states. |
+| Clarity and accuracy | Answers, prices, cover, excess, exclusions and dates stay correct throughout. |
+| Interaction quality | Edits, loading, back navigation and retries keep state and make progress clear. |
+| Interface craft | Typography, layout, responsiveness, accessibility and branding are consistent. |
+| Design judgement | The work puts the customer's task first, and the reflection explains the reasoning. |
+
+## Out of scope
+
+- Live rating, payment and policy services. All are simulated, but every interaction included must work.
+- Accounts and sign-in.
+- Prices for any employee count other than 2 and 4.
+
+## Future improvements
+
+- Photography for the cover cards. Check the company's policy on AI-generated images first, or use licensed photos.
