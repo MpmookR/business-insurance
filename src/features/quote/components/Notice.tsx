@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import { CircleAlertIcon, InfoIcon, TriangleAlertIcon } from 'lucide-react'
+import { CircleAlertIcon, InfoIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { cn } from '@/lib/utils'
@@ -8,7 +8,6 @@ const noticeVariants = cva('flex gap-3 rounded-lg border p-5', {
   variants: {
     tone: {
       info: 'bg-pink text-black',
-      warning: 'bg-pink text-black',
       error: 'border-red bg-red-tint text-black',
     },
   },
@@ -17,7 +16,6 @@ const noticeVariants = cva('flex gap-3 rounded-lg border p-5', {
 
 const icons = {
   info: InfoIcon,
-  warning: TriangleAlertIcon,
   error: CircleAlertIcon,
 }
 

@@ -9,6 +9,7 @@ import { formatDate, formatPounds, policyEndDate } from '@/lib/format'
 import { ActionRow } from '../components/ActionRow'
 import { Checkbox } from '../components/Checkbox'
 import { CoverSummary } from '../components/CoverSummary'
+import { ExclusionNote } from '../components/ExclusionNote'
 import { FieldError } from '../components/FieldError'
 import { Notice } from '../components/Notice'
 import { PaymentPlan } from '../components/PaymentPlan'
@@ -52,11 +53,8 @@ export function AcceptScreen() {
           to {formatDate(policyEndDate(answers.startDate))}.
         </p>
         <CoverSummary answers={answers} />
-        <Notice tone="warning" title="Stock spoilage isn’t covered">
-          If your ingredients or finished goods go off, you can’t claim for
-          them.
-        </Notice>
       </section>
+      <ExclusionNote />
       <AcceptanceForm
         answers={answers}
         monthlyPrice={quote.monthlyPrice}

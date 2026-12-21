@@ -73,7 +73,7 @@ The same before and after the correction.
 - "Today" is fixed as 7 December 2026.
 - A payment failure is shown with a test card that always declines. A quote failure is shown by refreshing the page while the price is being worked out. A small demo controls panel has the Reset button and explains the declined card.
 - The product is called Cover.
-- Only the two covers in the assignment can be chosen. Stock spoilage is an exclusion, not an option, so it has no checkbox. It appears under "What isn't covered": a short note when choosing cover and on the quote and policy pages, so it doesn't compete with the covers or the price.
+- Only the two covers in the assignment can be chosen. Stock spoilage is an exclusion, not an option, so it has no checkbox. It appears under "What isn't covered": a short note when choosing cover and on the quote, check and accept, and policy pages, so it doesn't compete with the covers or the price.
 - Trading since asks for the year only, with an "I haven't started trading yet" option. Never store a made-up date.
 - The three bakery photos in `src/features/quote/assets` were made by Mook with GPT. Mention this in the reflection, and check Corgi's policy on AI-generated images. They are decorative, so every screen must also work without them.
 
