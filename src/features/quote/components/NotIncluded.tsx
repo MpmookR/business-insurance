@@ -3,15 +3,11 @@ import { CircleSlashIcon } from 'lucide-react'
 import stockSpoilageImage from '../assets/stock-spoilage.jpg'
 
 /** Information only, so it has no checkbox and no selected style. */
-export function NotIncluded({
-  title = 'Not included in this quote',
-}: {
-  title?: string
-}) {
+export function NotIncluded() {
   return (
     <section aria-labelledby="not-included" className="grid gap-4">
       <h2 id="not-included" className="font-serif text-3xl font-semibold">
-        {title}
+        What isn’t covered
       </h2>
       <div className="grid overflow-hidden rounded-xl border bg-white sm:grid-cols-[2fr_3fr]">
         {/* Decorative: the text beside it says everything the picture does. */}

@@ -73,7 +73,7 @@ The same before and after the correction.
 - "Today" is fixed as 7 December 2026.
 - Failures are triggered by a test card that always declines, and a small demo controls panel for quote and recalculation failures. There is a Reset button.
 - The product is called Cover.
-- Only the two covers in the assignment can be chosen. Stock spoilage appears under "Not included in this quote", without a checkbox.
+- Only the two covers in the assignment can be chosen. Stock spoilage is an exclusion, not an option, so it has no checkbox. It appears under "What isn't covered": a short note when choosing cover, so it doesn't compete with the two covers, and a card with a photo on the quote and policy pages.
 - Trading since asks for the year only, with an "I haven't started trading yet" option. Never store a made-up date.
 - The three bakery photos in `src/features/quote/assets` were made by Mook with GPT. Mention this in the reflection, and check Corgi's policy on AI-generated images. They are decorative, so every screen must also work without them.
 
@@ -93,7 +93,7 @@ Related questions share a screen, so the customer is not overwhelmed.
 The owner first recognises what matters to their bakery, then learns the insurance term for it.
 
 - Lead with the thing being protected ("Your customers"), then the term ("Public liability"), then an everyday situation, a plain explanation and the limit.
-- Show the £250 excess on the equipment card, and the stock spoilage exclusion in its own section below. Explain both in everyday words.
+- Show the £250 excess on the equipment card, and the stock spoilage exclusion in a short note below. Explain both in everyday words.
 - Only describe what the assignment states. Do not promise that a specific event, such as a fire, is covered.
 - An information button on each card opens more detail: an everyday story, the limit, what could be covered and what isn't. These are examples, always shown with a note that cover depends on the policy terms.
 - Each card is a labelled checkbox. Selection is shown by a tick and text, not colour alone.

@@ -1,4 +1,4 @@
-import { NotIncluded } from '../components/NotIncluded'
+import { ExclusionNote } from '../components/ExclusionNote'
 import { StepFields } from '../components/StepFields'
 import { StepForm } from '../components/StepForm'
 import { useQuote } from '../state/quote-context'
@@ -51,7 +51,7 @@ export function CoverScreen() {
       nextLabel={coverButtonLabels[Number(liability) + Number(equipment)]}
     >
       <StepFields step="cover" />
-      <NotIncluded />
+      <ExclusionNote />
     </StepForm>
   )
 }

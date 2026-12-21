@@ -101,7 +101,7 @@ export function ConfirmationScreen() {
         </h2>
         <CoverSummary answers={answers} />
       </section>
-      <NotIncluded title="What isn’t covered" />
+      <NotIncluded />
     </div>
   )
 }
