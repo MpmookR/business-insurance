@@ -18,6 +18,8 @@ interface StepFormProps {
   step: QuestionStep
   title: string
   intro?: string
+  /** Sits at the right of the intro, such as a running count. */
+  aside?: ReactNode
   nextLabel?: string
   children: ReactNode
 }
@@ -26,6 +28,7 @@ export function StepForm({
   step,
   title,
   intro,
+  aside,
   nextLabel = 'Next',
   children,
 }: StepFormProps) {
@@ -59,7 +62,14 @@ export function StepForm({
           <ScreenHeading autoFocus={position > 0 || state.completed.length > 0}>
             {title}
           </ScreenHeading>
-          {intro && <p className="text-lg text-muted-foreground">{intro}</p>}
+          {(intro || aside) && (
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+              {intro && (
+                <p className="text-lg text-muted-foreground">{intro}</p>
+              )}
+              {aside}
+            </div>
+          )}
         </div>
         {children}
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">

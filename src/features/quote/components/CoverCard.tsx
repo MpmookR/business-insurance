@@ -1,10 +1,10 @@
 import { CheckIcon } from 'lucide-react'
-import type { ReactNode } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import type { Answers } from '../model/answers'
 import { coverDetails } from '../model/cover-details'
 import { CoverDetailsDialog } from './CoverDetailsDialog'
+import { CoverFigure } from './CoverFigure'
 
 interface CoverCardProps {
   name: 'liability' | 'equipment'
@@ -14,7 +14,6 @@ interface CoverCardProps {
   situation: string
   explanation: string
   limit: string
-  children: ReactNode
 }
 
 /** Leads with what matters to the owner, then gives the insurance term. */
@@ -26,9 +25,9 @@ export function CoverCard({
   situation,
   explanation,
   limit,
-  children,
 }: CoverCardProps) {
   const { register } = useFormContext<Answers>()
+  const { limitNote, excess } = coverDetails[name]
 
   return (
     <div className="relative grid">
@@ -71,11 +70,18 @@ export function CoverCard({
               {situation}
             </span>
             <span className="text-muted-foreground">{explanation}</span>
-            <span className="grid gap-1 border-t pt-4">
-              <span className="text-muted-foreground">Cover limit</span>
-              <span className="text-2xl font-semibold">{limit}</span>
-              <span className="text-muted-foreground">{children}</span>
+            <span className="border-t pt-4">
+              <CoverFigure
+                label="Cover limit"
+                amount={limit}
+                note={limitNote}
+              />
             </span>
+            {excess && (
+              <span className="border-t pt-4">
+                <CoverFigure {...excess} />
+              </span>
+            )}
           </span>
         </span>
       </label>

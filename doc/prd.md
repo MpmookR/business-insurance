@@ -93,7 +93,7 @@ Related questions share a screen, so the customer is not overwhelmed.
 The owner first recognises what matters to their bakery, then learns the insurance term for it.
 
 - Lead with the thing being protected ("Your customers"), then the term ("Public liability"), then an everyday situation, a plain explanation and the limit.
-- Show the £250 excess on the equipment card, and the stock spoilage exclusion in a short note below. Explain both in everyday words.
+- Show the £250 excess on the equipment card with its own label and the same size as the limit, so it never reads as small print, and the stock spoilage exclusion in a short note below. Explain both in everyday words.
 - Only describe what the assignment states. Do not promise that a specific event, such as a fire, is covered.
 - An information button on each card opens more detail: an everyday story, the limit, what could be covered and what isn't. These are examples, always shown with a note that cover depends on the policy terms.
 - Each card is a labelled checkbox. Selection is shown by a tick and text, not colour alone.

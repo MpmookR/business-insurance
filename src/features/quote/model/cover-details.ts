@@ -7,6 +7,7 @@ export interface CoverDetails {
   summary: string
   story: { title: string; text: string }
   limitNote: string
+  excess?: { label: string; amount: string; note: string }
   covered: { title: string; example: string }[]
   notCovered: string[]
 }
@@ -50,7 +51,12 @@ export const coverDetails: Record<'liability' | 'equipment', CoverDetails> = {
       title: 'When something you rely on is damaged',
       text: 'Your mixer is damaged and you can’t make dough until it’s fixed. Business equipment insurance can help pay to repair or replace it.',
     },
-    limitNote: `The most we’d pay, subject to policy terms. You pay the first ${formatPounds(EQUIPMENT_EXCESS)} of each equipment claim. This is called the excess.`,
+    limitNote: 'The most we’d pay, subject to policy terms.',
+    excess: {
+      label: 'Excess',
+      amount: formatPounds(EQUIPMENT_EXCESS),
+      note: 'The part you pay first on each equipment claim.',
+    },
     covered: [
       {
         title: 'Repairs',

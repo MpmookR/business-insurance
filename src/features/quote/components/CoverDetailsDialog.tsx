@@ -19,6 +19,7 @@ import {
 import { cn } from '@/lib/utils'
 
 import type { CoverDetails } from '../model/cover-details'
+import { CoverFigure } from './CoverFigure'
 
 interface CoverDetailsDialogProps {
   details: CoverDetails
@@ -34,7 +35,8 @@ export function CoverDetailsDialog({
   limit,
   className,
 }: CoverDetailsDialogProps) {
-  const { title, summary, story, limitNote, covered, notCovered } = details
+  const { title, summary, story, limitNote, excess, covered, notCovered } =
+    details
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -84,10 +86,13 @@ export function CoverDetailsDialog({
                 <p>{story.text}</p>
               </div>
             </div>
-            <div className="grid gap-1 rounded-xl bg-green-light p-6">
-              <h3 className="font-medium">Your cover limit</h3>
-              <p className="text-3xl font-semibold">{limit}</p>
-              <p>{limitNote}</p>
+            <div className="grid gap-6 rounded-xl bg-green-light p-6 sm:auto-cols-fr sm:grid-flow-col">
+              <CoverFigure
+                label="Your cover limit"
+                amount={limit}
+                note={limitNote}
+              />
+              {excess && <CoverFigure {...excess} />}
             </div>
             <DetailSection title="What could be covered?">
               {covered.map((item) => (

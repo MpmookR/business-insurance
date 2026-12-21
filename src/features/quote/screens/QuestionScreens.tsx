@@ -1,3 +1,4 @@
+import { CoverCount } from '../components/CoverCount'
 import { ExclusionNote } from '../components/ExclusionNote'
 import { StepFields } from '../components/StepFields'
 import { StepForm } from '../components/StepForm'
@@ -48,6 +49,7 @@ export function CoverScreen() {
       step="cover"
       title="What would you like to protect?"
       intro={`Choose the cover ${businessName.trim() || 'your business'} needs.`}
+      aside={<CoverCount />}
       nextLabel={coverButtonLabels[Number(liability) + Number(equipment)]}
     >
       <StepFields step="cover" />

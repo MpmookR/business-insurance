@@ -109,7 +109,7 @@ test('a declined card keeps the quote and details, and a retry buys once', async
   await user.click(button('Use this card: card is declined'))
   await user.click(button('Pay £82'))
   const alert = await screen.findByRole('alert')
-  expect(alert).toHaveFocus()
+  await waitFor(() => expect(alert).toHaveFocus())
   expect(alert).toHaveTextContent(/You haven’t been charged/)
   expect(screen.getByLabelText('Expiry date')).toHaveValue('12/30')
   expect(storage.load()?.acceptance?.isCurrent).toBe(true)
@@ -120,7 +120,9 @@ test('a declined card keeps the quote and details, and a retry buys once', async
   await user.click(button('Paying £82'))
   await heading('Willow Bakery is covered')
   expect(purchase).toHaveBeenCalledTimes(2)
-  expect(storage.load()?.policy?.reference).toBe('DEMO-WB-001')
+  await waitFor(() =>
+    expect(storage.load()?.policy?.reference).toBe('DEMO-WB-001'),
+  )
 })
 
 test('card details are never saved', async () => {

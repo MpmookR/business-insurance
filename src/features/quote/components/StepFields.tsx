@@ -8,11 +8,7 @@ import publicLiabilityImage from '../assets/public-liability.jpg'
 import { BAKERY_ID } from '../model/activities'
 import type { Answers } from '../model/answers'
 import { claimsOptions, premisesOptions } from '../model/options'
-import {
-  EQUIPMENT_EXCESS,
-  EQUIPMENT_LIMIT,
-  LIABILITY_LIMIT,
-} from '../model/quote'
+import { EQUIPMENT_LIMIT, LIABILITY_LIMIT } from '../model/quote'
 import type { QuestionStep } from '../model/steps'
 import { ActivitySearch } from './ActivitySearch'
 import { CheckboxField } from './CheckboxField'
@@ -111,11 +107,10 @@ function ContactFields() {
 
 function CoverFields() {
   const { formState } = useFormContext<Answers>()
-  const [activity, liability, equipment, amount] = useWatch<
+  const [activity, equipment, amount] = useWatch<
     Answers,
-    ['activity', 'liability', 'equipment', 'equipmentAmount']
-  >({ name: ['activity', 'liability', 'equipment', 'equipmentAmount'] })
-  const count = Number(liability) + Number(equipment)
+    ['activity', 'equipment', 'equipmentAmount']
+  >({ name: ['activity', 'equipment', 'equipmentAmount'] })
   const equipmentLimit = parsePounds(amount) || EQUIPMENT_LIMIT
 
   return (
@@ -134,9 +129,7 @@ function CoverFields() {
             situation="What if a customer slips in your shop?"
             explanation="Helps if someone says your business hurt them or damaged their property."
             limit={formatPounds(LIABILITY_LIMIT)}
-          >
-            The most we’d pay, subject to policy terms.
-          </CoverCard>
+          />
           <CoverCard
             name="equipment"
             image={businessEquipmentImage}
@@ -149,19 +142,12 @@ function CoverFields() {
             }
             explanation="Helps repair or replace the equipment you keep at your premises."
             limit={formatPounds(equipmentLimit)}
-          >
-            The most we’d pay, subject to policy terms. You pay the first{' '}
-            {formatPounds(EQUIPMENT_EXCESS)} of each equipment claim. This is
-            called the excess.
-          </CoverCard>
+          />
         </div>
         <FieldError
           id="liability-error"
           message={formState.errors.liability?.message}
         />
-        <p aria-live="polite" className="font-semibold">
-          {count === 1 ? '1 cover selected' : `${count} covers selected`}
-        </p>
       </fieldset>
       <div className="grid gap-6 sm:grid-cols-2">
         {equipment && (

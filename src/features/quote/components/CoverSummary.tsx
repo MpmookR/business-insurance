@@ -25,9 +25,16 @@ export function CoverSummary({ answers }: { answers: Answers }) {
           term="Business equipment"
           value={`Up to ${formatPounds(parsePounds(answers.equipmentAmount))}`}
         >
-          Helps repair or replace your equipment. You pay the first{' '}
-          {formatPounds(EQUIPMENT_EXCESS)} of each equipment claim. This is
-          called the excess.
+          Helps repair or replace your equipment.
+        </CoverRow>
+      )}
+      {answers.equipment && (
+        <CoverRow
+          protects="What you pay first"
+          term="Equipment excess"
+          value={formatPounds(EQUIPMENT_EXCESS)}
+        >
+          The part you pay on each equipment claim.
         </CoverRow>
       )}
       <CoverRow
