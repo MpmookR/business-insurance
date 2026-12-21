@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { formatPounds } from '@/lib/format'
 
 import type { Quote } from '../model/quote'
+import { ActionRow } from './ActionRow'
 
 interface QuoteActionProps {
   quote: Quote
@@ -23,21 +24,21 @@ export function QuoteAction({
   if (quote.status !== 'idle' && quote.status !== 'ready') return null
   if (isEditing) {
     return (
-      <p className="font-semibold">
-        Save or cancel your changes below to continue.
-      </p>
+      <p className="font-semibold">Save or cancel your changes to continue.</p>
     )
   }
   return (
-    <Button
-      size="lg"
-      className="text-base sm:justify-self-start"
-      onClick={quote.status === 'ready' ? onContinue : onRequest}
-    >
-      {quote.status === 'ready'
-        ? `Continue at ${formatPounds(quote.monthlyPrice)} a month`
-        : 'Get my price'}
-      <ArrowRightIcon aria-hidden />
-    </Button>
+    <ActionRow>
+      <Button
+        size="lg"
+        className="text-base"
+        onClick={quote.status === 'ready' ? onContinue : onRequest}
+      >
+        {quote.status === 'ready'
+          ? `Continue at ${formatPounds(quote.monthlyPrice)} a month`
+          : 'Get my price'}
+        <ArrowRightIcon aria-hidden />
+      </Button>
+    </ActionRow>
   )
 }

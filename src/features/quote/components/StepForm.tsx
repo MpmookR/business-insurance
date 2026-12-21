@@ -12,6 +12,7 @@ import {
   type QuestionStep,
 } from '../model/steps'
 import { useQuote } from '../state/quote-context'
+import { ActionRow } from './ActionRow'
 import { ScreenHeading } from './ScreenHeading'
 
 interface StepFormProps {
@@ -72,26 +73,28 @@ export function StepForm({
           )}
         </div>
         {children}
-        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-          {position > 0 && !isEditing ? (
-            <Button
-              variant="ghost"
-              size="lg"
-              className="text-base"
-              onClick={() => openView(questionSteps[position - 1])}
-              type="button"
-            >
-              <ArrowLeftIcon aria-hidden />
-              Back
-            </Button>
-          ) : (
-            <span />
-          )}
+        <ActionRow
+          secondary={
+            position > 0 &&
+            !isEditing && (
+              <Button
+                variant="ghost"
+                size="lg"
+                className="text-base"
+                onClick={() => openView(questionSteps[position - 1])}
+                type="button"
+              >
+                <ArrowLeftIcon aria-hidden />
+                Back
+              </Button>
+            )
+          }
+        >
           <Button type="submit" size="lg" className="text-base">
             {isEditing ? 'Save and return to your quote' : nextLabel}
             <ArrowRightIcon aria-hidden />
           </Button>
-        </div>
+        </ActionRow>
       </form>
     </FormProvider>
   )

@@ -89,6 +89,7 @@ Build each component when a screen first needs it, and add it here.
 | TextField, ChoiceField, CheckboxField | Label, hint, control and error together |
 | ActivitySearch | The first question, with its list of activities |
 | CoverCard | Choosing a cover: what it protects, the term, limit and excess |
+| ActionRow | The main button from the middle to the right edge, with Back or Cancel on the left. Both fill the width on a phone |
 | CoverFigure | One key amount with its label and explanation. The limit and the excess always get the same weight |
 | CoverCount | How many covers are selected, beside the intro on the cover step |
 | CoverDetailsDialog | The information button on a cover card and the overlay it opens. Fills the screen on a phone |
@@ -108,6 +109,8 @@ Build each component when a screen first needs it, and add it here.
 - Other states: TODO
 
 ## Responsive rules
+
+The main button is always in the same place: from the middle to the right edge on desktop and iPad, full width on a phone. In a narrow box (the welcome back card, the payment form and overlays) it fills the box. Edit and other small buttons sit on the right, beside what they change.
 
 The step list and the questions start in the same place on every screen on desktop and iPad: headings fit on one line, and every question screen has an intro line, so the questions start at the same height. On desktop the step list stays in view while the page scrolls. Only the current stage shows its steps, and it glides open and closed (instantly with reduced motion).
 

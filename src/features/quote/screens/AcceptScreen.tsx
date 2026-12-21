@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { Button } from '@/components/ui/button'
 import { formatDate, formatPounds, policyEndDate } from '@/lib/format'
 
+import { ActionRow } from '../components/ActionRow'
 import { Checkbox } from '../components/Checkbox'
 import { CoverSummary } from '../components/CoverSummary'
 import { FieldError } from '../components/FieldError'
@@ -141,22 +142,25 @@ function AcceptanceForm({
           />
         </div>
       </div>
-      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-        <Button
-          type="button"
-          variant="ghost"
-          size="lg"
-          className="text-base"
-          onClick={onEdit}
-        >
-          <ArrowLeftIcon aria-hidden />
-          Back to edit your answers
-        </Button>
+      <ActionRow
+        secondary={
+          <Button
+            type="button"
+            variant="ghost"
+            size="lg"
+            className="text-base"
+            onClick={onEdit}
+          >
+            <ArrowLeftIcon aria-hidden />
+            Back to edit your answers
+          </Button>
+        }
+      >
         <Button type="submit" size="lg" className="text-base">
           Accept and go to payment
           <ArrowRightIcon aria-hidden />
         </Button>
-      </div>
+      </ActionRow>
     </form>
   )
 }

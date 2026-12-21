@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 
 import { type Answers, stepSchemas } from '../model/answers'
 import type { QuestionStep } from '../model/steps'
+import { ActionRow } from './ActionRow'
 import { StepFields } from './StepFields'
 
 interface EditableSectionProps {
@@ -119,19 +120,22 @@ function SectionEditor({
         className="grid gap-6"
       >
         <StepFields step={step} />
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <ActionRow
+          secondary={
+            <Button
+              type="button"
+              variant="ghost"
+              className="text-base"
+              onClick={onCancel}
+            >
+              Cancel
+            </Button>
+          }
+        >
           <Button type="submit" className="text-base">
             Save changes
           </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            className="text-base"
-            onClick={onCancel}
-          >
-            Cancel
-          </Button>
-        </div>
+        </ActionRow>
       </form>
     </FormProvider>
   )
