@@ -1,7 +1,7 @@
-import { useReducedMotion } from 'motion/react'
 import { useRef } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 
+import { followIntoView } from '@/lib/follow-into-view'
 import { formatPounds, parsePounds } from '@/lib/format'
 import { TODAY } from '@/lib/today'
 
@@ -18,7 +18,7 @@ import { EQUIPMENT_LIMIT, LIABILITY_LIMIT } from '../model/quote'
 import type { QuestionStep } from '../model/steps'
 import { ActivitySearch } from './ActivitySearch'
 import { CheckboxField } from './CheckboxField'
-import { Collapse } from './Collapse'
+import { Collapse, OPEN_SECONDS } from './Collapse'
 import { ChoiceField } from './ChoiceField'
 import { CoverCard } from './CoverCard'
 import { FieldError } from './FieldError'
@@ -50,12 +50,14 @@ function BusinessFields() {
     ['notTradingYet', 'premises']
   >({ name: ['notTradingYet', 'premises'] })
   const shopTenure = useRef<HTMLDivElement>(null)
-  const isInstant = useReducedMotion()
-  const showShopTenure = () =>
-    shopTenure.current?.scrollIntoView?.({
-      block: 'nearest',
-      behavior: isInstant ? 'instant' : 'smooth',
-    })
+  const showShopTenure = () => {
+    if (shopTenure.current) {
+      followIntoView(shopTenure.current, {
+        duration: OPEN_SECONDS * 1000,
+        margin: 24,
+      })
+    }
+  }
   return (
     <>
       <TextField
@@ -90,8 +92,8 @@ function BusinessFields() {
         options={premisesOptions}
       />
       {/* On a small screen the new question could open out of sight. */}
-      <Collapse isOpen={premises === 'shop'} onOpened={showShopTenure}>
-        <div ref={shopTenure} className="scroll-mb-6">
+      <Collapse isOpen={premises === 'shop'} onOpening={showShopTenure}>
+        <div ref={shopTenure}>
           <ChoiceField
             name="shopTenure"
             legend="Do you own or lease your shop?"

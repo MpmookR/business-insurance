@@ -3,14 +3,9 @@ import { afterEach, expect, test, vi } from 'vitest'
 
 import { allDone, button, heading, renderFlow } from '@/test/render-flow'
 
-afterEach(() => {
-  // jsdom has no scrolling, so the stub is removed again.
-  delete (Element.prototype as Partial<Element>).scrollIntoView
-})
+afterEach(() => vi.restoreAllMocks())
 
 test('choosing a shop brings the own-or-lease question into view', async () => {
-  const scroll = vi.fn()
-  Element.prototype.scrollIntoView = scroll
   const { user } = renderFlow({
     ...allDone,
     answers: { ...allDone.answers, premises: 'home', shopTenure: '' },
@@ -22,11 +17,15 @@ test('choosing a shop brings the own-or-lease question into view', async () => {
     screen.queryByText('Do you own or lease your shop?'),
   ).not.toBeInTheDocument()
 
+  // jsdom has no layout, so the new question is placed below the screen.
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
+    DOMRect.fromRect({ y: innerHeight, height: 100 }),
+  )
+  const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {})
   await user.click(screen.getByLabelText('A shop'))
 
   expect(
     await screen.findByText('Do you own or lease your shop?'),
   ).toBeVisible()
-  await waitFor(() => expect(scroll).toHaveBeenCalled())
-  expect(scroll.mock.contexts[0]).toContainElement(screen.getByLabelText('Own'))
+  await waitFor(() => expect(scrollBy).toHaveBeenCalled())
 })

@@ -4,9 +4,11 @@ import type { ReactNode } from 'react'
 interface CollapseProps {
   isOpen: boolean
   children: ReactNode
-  /** Runs once it has finished opening, not when it starts open. */
-  onOpened?: () => void
+  /** Runs as it starts opening, not when it starts open. */
+  onOpening?: () => void
 }
+
+export const OPEN_SECONDS = 0.4
 
 const closed = { height: 0, opacity: 0, overflow: 'hidden' }
 // Focus rings need the overflow back once it's open.
@@ -17,7 +19,7 @@ const open = {
 }
 
 /** Glides open and closed. Closed content leaves the page completely. */
-export function Collapse({ isOpen, children, onOpened }: CollapseProps) {
+export function Collapse({ isOpen, children, onOpening }: CollapseProps) {
   const isInstant = useReducedMotion()
   return (
     <AnimatePresence initial={false}>
@@ -26,13 +28,13 @@ export function Collapse({ isOpen, children, onOpened }: CollapseProps) {
           initial={closed}
           animate={open}
           exit={closed}
-          onAnimationComplete={(finished) => {
-            if (finished === open) onOpened?.()
+          onAnimationStart={(target) => {
+            if (target === open) onOpening?.()
           }}
           transition={
             isInstant
               ? { duration: 0 }
-              : { duration: 0.4, ease: [0.4, 0, 0.2, 1] }
+              : { duration: OPEN_SECONDS, ease: [0.4, 0, 0.2, 1] }
           }
         >
           {children}
