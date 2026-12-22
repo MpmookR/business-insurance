@@ -50,9 +50,9 @@ export function DemoGuide() {
         <Button
           variant="ghost"
           // Wraps rather than overflowing when text is enlarged.
-          className="-mx-2 h-auto min-h-11 gap-2 px-2 text-base whitespace-normal"
+          className="-mx-2 h-auto min-h-11 gap-2 px-2 text-sm font-normal whitespace-normal text-muted-foreground hover:text-foreground"
         >
-          <CircleHelpIcon aria-hidden className="size-5" />
+          <CircleHelpIcon aria-hidden className="size-4" />
           <span className="underline underline-offset-4">Demo guide</span>
         </Button>
       </DialogTrigger>
