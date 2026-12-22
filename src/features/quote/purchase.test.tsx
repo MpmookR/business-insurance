@@ -117,7 +117,7 @@ test('payment problems are explained beside each field', async () => {
   await user.clear(screen.getByLabelText('Name on card'))
   await user.click(button('Pay £82'))
   expect(screen.getByLabelText('Name on card')).toHaveFocus()
-  expect(screen.getByLabelText('Test card number')).toBeInvalid()
+  expect(screen.getByLabelText('Card number')).toBeInvalid()
   expect(storage.load()?.payment.status).toBe('idle')
   await expectAccessible(container)
 })
@@ -183,4 +183,21 @@ test('a bought policy reopens on its confirmation and cannot be changed', async 
   })
   await waitFor(() => expect(window.location.hash).toBe('#confirmation'))
   await heading('Willow Bakery is covered')
+})
+
+test('card details take shape as they are typed', async () => {
+  const { user, container } = await renderPayment()
+  await user.type(screen.getByLabelText('Card number'), '4242424242424242')
+  await user.type(screen.getByLabelText('Expiry date'), '1230')
+  await user.type(screen.getByLabelText('Security code'), '1234')
+  expect(screen.getByLabelText('Card number')).toHaveValue(
+    '4242 4242 4242 4242',
+  )
+  expect(screen.getByLabelText('Expiry date')).toHaveValue('12/30')
+  expect(screen.getByLabelText('Expiry date')).toHaveAccessibleDescription(
+    'MM/YY, such as 12/30',
+  )
+  expect(screen.getByLabelText('Security code')).toHaveValue('123')
+  expect(screen.getByRole('group', { name: 'Card details' })).toBeVisible()
+  await expectAccessible(container)
 })

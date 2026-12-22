@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 
 import { Input } from '@/components/ui/input'
 import {
@@ -16,7 +16,11 @@ export interface LabelledInputProps extends ComponentProps<'input'> {
   label: string
   hint?: string
   prefix?: string
+  /** An icon at the end of the field, such as a card. */
+  suffix?: ReactNode
   error?: string
+  isLabelHidden?: boolean
+  isHintHidden?: boolean
 }
 
 /** Keeps a label, hint, input and error tied together for screen readers. */
@@ -25,7 +29,10 @@ export function LabelledInput({
   label,
   hint,
   prefix,
+  suffix,
   error,
+  isLabelHidden,
+  isHintHidden,
   className,
   ...inputProps
 }: LabelledInputProps) {
@@ -41,11 +48,23 @@ export function LabelledInput({
 
   return (
     <div className={cn('grid content-start gap-2', className)}>
-      <FieldHeading htmlFor={id} label={label} hint={hint} hintId={hintId} />
-      {prefix ? (
+      <FieldHeading
+        htmlFor={id}
+        label={label}
+        hint={hint}
+        hintId={hintId}
+        isLabelHidden={isLabelHidden}
+        isHintHidden={isHintHidden}
+      />
+      {prefix || suffix ? (
         <InputGroup className="bg-white">
-          <InputGroupAddon className="text-base">{prefix}</InputGroupAddon>
+          {prefix && (
+            <InputGroupAddon className="text-base">{prefix}</InputGroupAddon>
+          )}
           <InputGroupInput className="md:text-base" {...controlProps} />
+          {suffix && (
+            <InputGroupAddon align="inline-end">{suffix}</InputGroupAddon>
+          )}
         </InputGroup>
       ) : (
         <Input className="bg-white md:text-base" {...controlProps} />

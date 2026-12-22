@@ -1,12 +1,19 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { LoaderCircleIcon, LockIcon } from 'lucide-react'
+import { CreditCardIcon, LoaderCircleIcon, LockIcon } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { Button } from '@/components/ui/button'
-import { formatPounds } from '@/lib/format'
+import {
+  formatExpiry,
+  formatPounds,
+  groupCardNumber,
+  type Typed,
+} from '@/lib/format'
 
 import { fullName } from '../model/answers'
+import { FieldLegend } from '../components/FieldText'
+import { formatAsTyped } from '../components/format-as-typed'
 import { LabelledInput } from '../components/LabelledInput'
 import { Notice } from '../components/Notice'
 import { ExclusionNote } from '../components/ExclusionNote'
@@ -52,6 +59,14 @@ export function PaymentScreen() {
     ...register(name),
   })
 
+  const formatted = (
+    name: 'cardNumber' | 'expiry',
+    format: (text: string, caret: number) => Typed,
+  ) => {
+    const props = field(name)
+    return { ...props, onChange: formatAsTyped(format, props.onChange) }
+  }
+
   const fillIn = (card: TestCard) => {
     if (isPaying) return
     const options = { shouldValidate: formState.isSubmitted }
@@ -96,27 +111,39 @@ export function PaymentScreen() {
           {...field('receiptEmail')}
         />
         {/* Autofill is off so a browser can't offer someone's real card. */}
-        <LabelledInput
-          label="Test card number"
-          inputMode="numeric"
-          autoComplete="off"
-          {...field('cardNumber')}
-        />
-        <div className="grid gap-6 sm:grid-cols-2">
+        <fieldset className="grid gap-3">
+          <FieldLegend>Card details</FieldLegend>
           <LabelledInput
-            label="Expiry date"
-            hint="MM/YY, such as 12/30"
-            autoComplete="off"
-            {...field('expiry')}
-          />
-          <LabelledInput
-            label="Security code"
-            hint="3 digits, such as 123"
+            label="Card number"
+            isLabelHidden
+            placeholder="1234 1234 1234 1234"
             inputMode="numeric"
             autoComplete="off"
-            {...field('securityCode')}
+            suffix={<CreditCardIcon aria-hidden className="size-5" />}
+            {...formatted('cardNumber', groupCardNumber)}
           />
-        </div>
+          <div className="grid grid-cols-2 gap-3 sm:max-w-96">
+            <LabelledInput
+              label="Expiry date"
+              hint="MM/YY, such as 12/30"
+              isHintHidden
+              placeholder="MM/YY"
+              inputMode="numeric"
+              autoComplete="off"
+              {...formatted('expiry', formatExpiry)}
+            />
+            <LabelledInput
+              label="Security code"
+              hint="3 digits, such as 123"
+              isHintHidden
+              placeholder="CVC"
+              inputMode="numeric"
+              maxLength={3}
+              autoComplete="off"
+              {...field('securityCode')}
+            />
+          </div>
+        </fieldset>
         <div className="grid gap-3">
           {/* Not `disabled`, which would drop keyboard focus mid-payment. */}
           <Button

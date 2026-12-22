@@ -1,9 +1,9 @@
-import type { ChangeEvent } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import { groupThousands } from '@/lib/format'
 
 import type { Answers } from '../model/answers'
+import { formatAsTyped } from './format-as-typed'
 import { LabelledInput, type LabelledInputProps } from './LabelledInput'
 
 type MoneyAnswer = 'turnover'
@@ -20,17 +20,6 @@ export function MoneyField({ name, ...props }: MoneyFieldProps) {
   const { register, formState } = useFormContext<Answers>()
   const field = register(name)
 
-  const addCommas = (event: ChangeEvent<HTMLInputElement>) => {
-    const input = event.target
-    const { text, caret } = groupThousands(
-      input.value,
-      input.selectionStart ?? input.value.length,
-    )
-    input.value = text
-    if (document.activeElement === input) input.setSelectionRange(caret, caret)
-    return field.onChange(event)
-  }
-
   return (
     <LabelledInput
       id={name}
@@ -39,7 +28,7 @@ export function MoneyField({ name, ...props }: MoneyFieldProps) {
       inputMode="numeric"
       {...props}
       {...field}
-      onChange={addCommas}
+      onChange={formatAsTyped(groupThousands, field.onChange)}
     />
   )
 }

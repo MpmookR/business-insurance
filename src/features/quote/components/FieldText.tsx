@@ -15,19 +15,35 @@ export function FieldHeading({
   label,
   hint,
   hintId,
+  isLabelHidden = false,
+  isHintHidden = false,
 }: {
   htmlFor: string
   label: string
   hint?: string
   hintId?: string
+  /** Read out but not shown, where a group's heading already says it. */
+  isLabelHidden?: boolean
+  /** Read out but not shown, where the field shows its format inside. */
+  isHintHidden?: boolean
 }) {
+  const isAllHidden = isLabelHidden && (isHintHidden || !hint)
   return (
-    <div className={cn('grid gap-1', fieldInset)}>
-      <Label htmlFor={htmlFor} className="text-base">
+    <div className={cn('grid gap-1', fieldInset, isAllHidden && 'sr-only')}>
+      <Label
+        htmlFor={htmlFor}
+        className={cn('text-base', isLabelHidden && 'sr-only')}
+      >
         {label}
       </Label>
       {hint && (
-        <p id={hintId} className="text-sm text-muted-foreground">
+        <p
+          id={hintId}
+          className={cn(
+            'text-sm text-muted-foreground',
+            isHintHidden && 'sr-only',
+          )}
+        >
           {hint}
         </p>
       )}
