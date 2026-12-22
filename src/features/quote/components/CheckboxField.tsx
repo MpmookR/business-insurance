@@ -2,6 +2,7 @@ import { useFormContext } from 'react-hook-form'
 
 import type { Answers } from '../model/answers'
 import { Checkbox } from './Checkbox'
+import { fieldInset } from './FieldText'
 
 interface CheckboxFieldProps {
   name: 'notTradingYet'
@@ -12,5 +13,11 @@ interface CheckboxFieldProps {
 
 export function CheckboxField({ name, label, affects }: CheckboxFieldProps) {
   const { register } = useFormContext<Answers>()
-  return <Checkbox label={label} {...register(name, { deps: affects })} />
+  return (
+    <Checkbox
+      label={label}
+      className={fieldInset}
+      {...register(name, { deps: affects })}
+    />
+  )
 }

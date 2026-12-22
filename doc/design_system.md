@@ -85,6 +85,7 @@ Sizes in use. They come from Tailwind's default scale and are set in `rem`, so t
 
 - **Text lines up with the field, not its edge.** A label, hint, group question or error above or below a pill-shaped field starts 16px in, where the field's own text starts and its rounded corner ends. Use `fieldInset` from `FieldText`, so the rule lives in one place.
 - **A label and its hint stay together:** 4px apart, so the gap between their text is about 8px. The field comes 8px below them.
+- A checkbox that belongs to a field, such as "I haven't started trading yet" under the trading year, moves in with it.
 - Page headings, cards and buttons stay at the page edge.
 
 ## Radius and shadows
