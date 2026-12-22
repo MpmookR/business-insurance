@@ -111,13 +111,14 @@ export function ActivitySearch({ label }: { label: string }) {
         </InputGroup>
         <div
           hidden={!open}
-          className="absolute inset-x-0 top-full z-10 mt-2 overflow-hidden rounded-lg border bg-white py-3 shadow-hard"
+          className="absolute inset-x-0 top-full z-10 mt-2 overflow-hidden rounded-lg border bg-white shadow-hard"
         >
+          {/* Heights end partway through an option, so it shows there is more. */}
           <ul
             id={listId}
             role="listbox"
             aria-label={label}
-            className="max-h-72 overflow-y-auto px-2"
+            className="max-h-80 overflow-y-auto overscroll-contain px-2 py-3 sm:max-h-76"
           >
             {results.map((activity, index) => (
               <li
