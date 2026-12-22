@@ -19,12 +19,13 @@ async function renderContact() {
   return view
 }
 
-test('stays on saved while typing, and saves every letter', async () => {
+test('says nothing after the first question, and saves every letter', async () => {
   const { user, container } = await renderContact()
-  expect(screen.getByRole('status')).toHaveTextContent('Saved')
+  // Only the first question says answers save, so later screens stay calm.
+  expect(screen.queryByRole('status')).not.toBeInTheDocument()
 
   await user.type(screen.getByLabelText('Last name'), 'a')
-  expect(screen.getByRole('status')).toHaveTextContent('Saved')
+  expect(screen.queryByRole('status')).not.toBeInTheDocument()
   expect(screen.queryByText('Saving…')).not.toBeInTheDocument()
   expect(storage.load()?.answers.lastName).toBe('Morgana')
   await expectAccessible(container)

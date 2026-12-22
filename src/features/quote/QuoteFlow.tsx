@@ -42,7 +42,10 @@ export function QuoteFlow() {
   // The step bar is used below this width, and the save status sits under it.
   const isWide = useMediaQuery('(min-width: 64rem)')
   const isStatusInHeader = isWide || view === 'resume'
-  const saveIndicator = <SaveIndicator status={saveStatus} />
+  // Said once, on the first question, so later screens stay calm. A failed
+  // save always shows.
+  const isStatusShown = view === 'activity' || saveStatus === 'failed'
+  const saveIndicator = isStatusShown && <SaveIndicator status={saveStatus} />
 
   useEffect(preloadCoverPhotos, [])
 
