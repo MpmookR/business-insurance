@@ -1,3 +1,5 @@
+import { useReducedMotion } from 'motion/react'
+import { useRef } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 
 import { formatPounds, parsePounds } from '@/lib/format'
@@ -47,6 +49,13 @@ function BusinessFields() {
     Answers,
     ['notTradingYet', 'premises']
   >({ name: ['notTradingYet', 'premises'] })
+  const shopTenure = useRef<HTMLDivElement>(null)
+  const isInstant = useReducedMotion()
+  const showShopTenure = () =>
+    shopTenure.current?.scrollIntoView?.({
+      block: 'nearest',
+      behavior: isInstant ? 'instant' : 'smooth',
+    })
   return (
     <>
       <TextField
@@ -80,12 +89,15 @@ function BusinessFields() {
         legend="Where do you operate your business?"
         options={premisesOptions}
       />
-      <Collapse isOpen={premises === 'shop'}>
-        <ChoiceField
-          name="shopTenure"
-          legend="Do you own or lease your shop?"
-          options={shopTenureOptions}
-        />
+      {/* On a small screen the new question could open out of sight. */}
+      <Collapse isOpen={premises === 'shop'} onOpened={showShopTenure}>
+        <div ref={shopTenure} className="scroll-mb-6">
+          <ChoiceField
+            name="shopTenure"
+            legend="Do you own or lease your shop?"
+            options={shopTenureOptions}
+          />
+        </div>
       </Collapse>
       <div className="grid gap-2">
         <TextField
