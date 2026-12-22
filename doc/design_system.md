@@ -117,6 +117,7 @@ Build each component when a screen first needs it, and add it here.
 | ScreenHeading | The page heading, which takes focus when a screen opens |
 | TextField, ChoiceField, CheckboxField | Label, hint, control and error together |
 | FieldHeading, FieldLegend | A field's label and hint, or a group's question, set in line with the field's text |
+| RevealQuestion | A follow-up question that opens below the answer it depends on, such as own or lease after choosing a shop. On a small screen the page moves with it as it opens |
 | ActivitySearch | The first question, with its list of activities |
 | CoverCard | Choosing a cover: what it protects, the term, limit and excess |
 | ActionRow | The main button from the middle to the right edge, with Back or Cancel on the left. Both fill the width on a phone |

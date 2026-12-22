@@ -1,7 +1,5 @@
-import { useRef } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 
-import { followIntoView } from '@/lib/follow-into-view'
 import { formatPounds, parsePounds } from '@/lib/format'
 import { TODAY } from '@/lib/today'
 
@@ -18,11 +16,11 @@ import { EQUIPMENT_LIMIT, LIABILITY_LIMIT } from '../model/quote'
 import type { QuestionStep } from '../model/steps'
 import { ActivitySearch } from './ActivitySearch'
 import { CheckboxField } from './CheckboxField'
-import { Collapse, OPEN_SECONDS } from './Collapse'
 import { ChoiceField } from './ChoiceField'
 import { CoverCard } from './CoverCard'
 import { FieldError } from './FieldError'
 import { MoneyField } from './MoneyField'
+import { RevealQuestion } from './RevealQuestion'
 import { SelectField } from './SelectField'
 import { TextField } from './TextField'
 
@@ -49,15 +47,6 @@ function BusinessFields() {
     Answers,
     ['notTradingYet', 'premises']
   >({ name: ['notTradingYet', 'premises'] })
-  const shopTenure = useRef<HTMLDivElement>(null)
-  const showShopTenure = () => {
-    if (shopTenure.current) {
-      followIntoView(shopTenure.current, {
-        duration: OPEN_SECONDS * 1000,
-        margin: 24,
-      })
-    }
-  }
   return (
     <>
       <TextField
@@ -91,16 +80,13 @@ function BusinessFields() {
         legend="Where do you operate your business?"
         options={premisesOptions}
       />
-      {/* On a small screen the new question could open out of sight. */}
-      <Collapse isOpen={premises === 'shop'} onOpening={showShopTenure}>
-        <div ref={shopTenure}>
-          <ChoiceField
-            name="shopTenure"
-            legend="Do you own or lease your shop?"
-            options={shopTenureOptions}
-          />
-        </div>
-      </Collapse>
+      <RevealQuestion isOpen={premises === 'shop'}>
+        <ChoiceField
+          name="shopTenure"
+          legend="Do you own or lease your shop?"
+          options={shopTenureOptions}
+        />
+      </RevealQuestion>
       <div className="grid gap-2">
         <TextField
           name="tradingSince"
@@ -189,15 +175,13 @@ function CoverFields() {
           message={formState.errors.liability?.message}
         />
       </fieldset>
-      {equipment && (
-        <div className="grid sm:grid-cols-2">
-          <SelectField
-            name="equipmentAmount"
-            label="How much equipment cover do you need?"
-            options={equipmentAmountOptions}
-          />
-        </div>
-      )}
+      <RevealQuestion isOpen={equipment} className="grid sm:grid-cols-2">
+        <SelectField
+          name="equipmentAmount"
+          label="How much equipment cover do you need?"
+          options={equipmentAmountOptions}
+        />
+      </RevealQuestion>
     </>
   )
 }
