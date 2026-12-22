@@ -75,23 +75,18 @@ function BusinessFields() {
           autoComplete="postal-code"
         />
       </fieldset>
-      <div className="grid gap-3">
+      <ChoiceField
+        name="premises"
+        legend="Where do you operate your business?"
+        options={premisesOptions}
+      />
+      <Collapse isOpen={premises === 'shop'}>
         <ChoiceField
-          name="premises"
-          legend="Where do you operate your business?"
-          options={premisesOptions}
+          name="shopTenure"
+          legend="Do you own or lease your shop?"
+          options={shopTenureOptions}
         />
-        <Collapse isOpen={premises === 'shop'}>
-          <div className="rounded bg-white p-4">
-            <ChoiceField
-              name="shopTenure"
-              legend="Do you own or lease your shop?"
-              options={shopTenureOptions}
-              isInline
-            />
-          </div>
-        </Collapse>
-      </div>
+      </Collapse>
       <div className="grid gap-2">
         <TextField
           name="tradingSince"
