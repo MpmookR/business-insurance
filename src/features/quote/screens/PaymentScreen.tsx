@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { CreditCardIcon, LoaderCircleIcon, LockIcon } from 'lucide-react'
+import { LoaderCircleIcon, LockIcon } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -12,7 +12,6 @@ import {
 } from '@/lib/format'
 
 import { fullName } from '../model/answers'
-import { FieldLegend } from '../components/FieldText'
 import { formatAsTyped } from '../components/format-as-typed'
 import { LabelledInput } from '../components/LabelledInput'
 import { Notice } from '../components/Notice'
@@ -20,39 +19,40 @@ import { ExclusionNote } from '../components/ExclusionNote'
 import { PaymentSummary } from '../components/PaymentSummary'
 import { ScreenHeading } from '../components/ScreenHeading'
 import { useIsComplete } from '../components/use-is-complete'
-import { TestCards } from '../components/TestCards'
+import { PaymentMethods } from '../components/PaymentMethods'
 import {
-  type PaymentDetails,
-  paymentDetailsSchema,
+  cardToCharge,
   type PaymentFailure,
-  type TestCard,
+  type PaymentForm,
+  paymentFormSchema,
 } from '../model/purchase'
 import { useQuote } from '../state/quote-context'
 
 export function PaymentScreen() {
   const { state, pay } = useQuote()
   const { answers, quote, payment } = state
-  const { register, handleSubmit, setValue, formState, control } =
-    useForm<PaymentDetails>({
-      // Card details stay in this form. They are never saved.
-      defaultValues: {
-        cardName: fullName(answers),
-        receiptEmail: answers.email,
-        cardNumber: '',
-        expiry: '',
-        securityCode: '',
-      },
-      resolver: zodResolver(paymentDetailsSchema),
-    })
+  const { register, handleSubmit, formState, control } = useForm<PaymentForm>({
+    // Card details stay in this form. They are never saved.
+    defaultValues: {
+      method: 'card',
+      cardName: fullName(answers),
+      receiptEmail: answers.email,
+      cardNumber: '',
+      expiry: '',
+      securityCode: '',
+    },
+    resolver: zodResolver(paymentFormSchema),
+  })
 
-  const isComplete = useIsComplete(control, paymentDetailsSchema)
+  const isComplete = useIsComplete(control, paymentFormSchema)
+  const method = useWatch({ control, name: 'method' })
 
   if (quote.status !== 'ready') return null
 
   const price = formatPounds(quote.monthlyPrice)
   const isPaying = payment.status === 'processing'
 
-  const field = (name: keyof PaymentDetails) => ({
+  const field = (name: Exclude<keyof PaymentForm, 'method'>) => ({
     id: name,
     error: formState.errors[name]?.message,
     readOnly: isPaying,
@@ -65,14 +65,6 @@ export function PaymentScreen() {
   ) => {
     const props = field(name)
     return { ...props, onChange: formatAsTyped(format, props.onChange) }
-  }
-
-  const fillIn = (card: TestCard) => {
-    if (isPaying) return
-    const options = { shouldValidate: formState.isSubmitted }
-    setValue('cardNumber', card.number, options)
-    setValue('expiry', '12/30', options)
-    setValue('securityCode', '123', options)
   }
 
   return (
@@ -91,19 +83,13 @@ export function PaymentScreen() {
         <PaymentSummary answers={answers} monthlyPrice={quote.monthlyPrice} />
         <ExclusionNote stage="quote" />
       </div>
-      <TestCards onUse={fillIn} />
       <form
         noValidate
         aria-label="Payment details"
         aria-busy={isPaying}
-        onSubmit={handleSubmit(({ cardNumber }) => pay(cardNumber))}
+        onSubmit={handleSubmit((form) => pay(cardToCharge(form)))}
         className="grid gap-6"
       >
-        <LabelledInput
-          label="Name on card"
-          autoComplete="name"
-          {...field('cardName')}
-        />
         <LabelledInput
           label="Email for your receipt"
           type="email"
@@ -111,39 +97,48 @@ export function PaymentScreen() {
           {...field('receiptEmail')}
         />
         {/* Autofill is off so a browser can't offer someone's real card. */}
-        <fieldset className="grid gap-3">
-          <FieldLegend>Card details</FieldLegend>
-          <LabelledInput
-            label="Card number"
-            isLabelHidden
-            placeholder="1234 1234 1234 1234"
-            inputMode="numeric"
-            autoComplete="off"
-            suffix={<CreditCardIcon aria-hidden className="size-5" />}
-            {...formatted('cardNumber', groupCardNumber)}
-          />
-          <div className="grid grid-cols-2 gap-3 sm:max-w-96">
-            <LabelledInput
-              label="Expiry date"
-              hint="MM/YY, such as 12/30"
-              isHintHidden
-              placeholder="MM/YY"
-              inputMode="numeric"
-              autoComplete="off"
-              {...formatted('expiry', formatExpiry)}
-            />
-            <LabelledInput
-              label="Security code"
-              hint="3 digits, such as 123"
-              isHintHidden
-              placeholder="CVC"
-              inputMode="numeric"
-              maxLength={3}
-              autoComplete="off"
-              {...field('securityCode')}
-            />
-          </div>
-        </fieldset>
+        <PaymentMethods
+          method={method}
+          radio={{ ...register('method'), disabled: isPaying }}
+          cardFields={
+            <>
+              <LabelledInput
+                label="Card number"
+                isLabelHidden
+                placeholder="1234 1234 1234 1234"
+                inputMode="numeric"
+                autoComplete="off"
+                {...formatted('cardNumber', groupCardNumber)}
+              />
+              <div className="grid grid-cols-2 gap-3">
+                <LabelledInput
+                  label="Expiry date"
+                  hint="MM/YY, such as 12/30"
+                  isHintHidden
+                  placeholder="MM/YY"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  {...formatted('expiry', formatExpiry)}
+                />
+                <LabelledInput
+                  label="Security code"
+                  hint="3 digits, such as 123"
+                  isHintHidden
+                  placeholder="CVC"
+                  inputMode="numeric"
+                  maxLength={3}
+                  autoComplete="off"
+                  {...field('securityCode')}
+                />
+              </div>
+              <LabelledInput
+                label="Name on card"
+                autoComplete="off"
+                {...field('cardName')}
+              />
+            </>
+          }
+        />
         <div className="grid gap-3">
           {/* Not `disabled`, which would drop keyboard focus mid-payment. */}
           <Button

@@ -124,7 +124,7 @@ Build each component when a screen first needs it, and add it here.
 | ActionRow | The main button from the middle to the right edge, with Back or Cancel on the left. Both fill the width on a phone |
 | SelectField | A native dropdown with the field's label, hint and error. Used for the equipment cover level |
 | MoneyField | An amount in pounds with a £ in front. Commas appear as the customer types, and the cursor stays where it was |
-| Card details | On the payment page: one "Card details" heading, the card number with a card icon, then a short expiry date and security code side by side. The number spaces itself in fours and the expiry adds its slash as they're typed. The formats live inside the fields, and are read out too |
+| PaymentMethods | The "Pay with" list on the payment page, like a checkout's. "Card" opens the card number, a short expiry date and security code side by side, and the name on the card. The test cards sit where a saved wallet such as Apple Pay would, so paying with one needs no typing. The number spaces itself in fours and the expiry adds its slash as they're typed. The formats live inside the fields, and are read out too |
 | CoverFigure | One key amount with its label and explanation. The limit and the excess always get the same weight |
 | CoverCount | How many covers are selected, beside the intro on the cover step. Green with a tick once there's at least one, a plain outline at none |
 | CoverDetailsDialog | "What's covered and what's not" on a cover card, and the overlay it opens. Fills the screen on a phone |

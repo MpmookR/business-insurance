@@ -132,7 +132,7 @@ test('goes from the first question to an £82 policy', async () => {
 
   await heading('Pay your first £82')
   expect(screen.getByLabelText('Name on card')).toHaveValue('Alex Morgan')
-  await user.click(button('Use this card: payment works'))
+  await user.click(screen.getByLabelText(/Test card: payment works/))
   await user.click(button('Pay £82'))
 
   expect(await heading('Willow Bakery is covered')).toHaveFocus()

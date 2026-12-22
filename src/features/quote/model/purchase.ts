@@ -44,6 +44,7 @@ export const policySchema = z.object({
 export type Policy = z.infer<typeof policySchema>
 
 export interface TestCard {
+  id: 'works' | 'declined'
   label: string
   number: string
   isDeclined: boolean
@@ -51,11 +52,13 @@ export interface TestCard {
 
 export const testCards: TestCard[] = [
   {
+    id: 'works',
     label: 'Payment works',
     number: '4242 4242 4242 4242',
     isDeclined: false,
   },
   {
+    id: 'declined',
     label: 'Card is declined',
     number: '4000 0000 0000 0002',
     isDeclined: true,
@@ -83,7 +86,7 @@ export const paymentDetailsSchema = z.object({
     .min(1, 'Enter a test card number')
     .refine(
       (number) => number === '' || findTestCard(number) !== undefined,
-      'Use one of the test cards above. Please don’t enter a real card.',
+      'Use a test card, such as 4242 4242 4242 4242. Please don’t enter a real card.',
     ),
   expiry: z
     .string()
@@ -105,3 +108,40 @@ export const paymentDetailsSchema = z.object({
 })
 
 export type PaymentDetails = z.infer<typeof paymentDetailsSchema>
+
+export const paymentMethods = ['card', 'works', 'declined'] as const
+export type PaymentMethod = (typeof paymentMethods)[number]
+
+const receiptSchema = paymentDetailsSchema.pick({ receiptEmail: true })
+
+/**
+ * The Pay form: a card needs all its details, while a test card is ready to
+ * pay with, like a saved wallet. Every method needs a receipt email.
+ */
+export const paymentFormSchema = z
+  .object({
+    method: z.enum(paymentMethods),
+    receiptEmail: z.string(),
+    cardName: z.string(),
+    cardNumber: z.string(),
+    expiry: z.string(),
+    securityCode: z.string(),
+  })
+  .superRefine((form, context) => {
+    const schema = form.method === 'card' ? paymentDetailsSchema : receiptSchema
+    for (const issue of schema.safeParse(form).error?.issues ?? []) {
+      context.addIssue({
+        code: 'custom',
+        message: issue.message,
+        path: issue.path,
+      })
+    }
+  })
+
+export type PaymentForm = z.infer<typeof paymentFormSchema>
+
+/** The number to charge: the one typed in, or the chosen test card's. */
+export const cardToCharge = (form: PaymentForm) =>
+  form.method === 'card'
+    ? form.cardNumber
+    : testCards.find((card) => card.id === form.method)!.number

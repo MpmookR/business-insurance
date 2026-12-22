@@ -125,8 +125,9 @@ export function DemoGuide() {
                 ))}
               </ul>
               <p>
-                On the Pay page, “Use this card” fills in the number, expiry
-                date and security code.
+                On the Pay page, choose a test card under “Pay with”, then pay.
+                You can also choose Card and type a test number, with any future
+                expiry date and any 3 digits.
               </p>
             </GuideSection>
 

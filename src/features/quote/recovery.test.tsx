@@ -93,7 +93,9 @@ test('demo controls explain each failure and can clear everything', async () => 
     await user.click(button(topic))
     expect(button(topic)).toHaveAttribute('aria-expanded', 'true')
   }
-  expect(screen.getByText(/Next to “Card is declined”/)).toBeInTheDocument()
+  expect(
+    screen.getByText(/choose “Test card: card is declined”/),
+  ).toBeInTheDocument()
   await expectAccessible(container)
 
   await user.click(button('Clear everything'))

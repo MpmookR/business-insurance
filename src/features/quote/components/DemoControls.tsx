@@ -58,10 +58,11 @@ export function DemoControls() {
             <Steps>
               <li>Accept your quote to reach the Pay page.</li>
               <li>
-                Next to “Card is declined”, press “Use this card”. Then pay.
+                Under “Pay with”, choose “Test card: card is declined”. Then
+                pay.
               </li>
               <li>
-                When the error shows, use the “Payment works” card and pay
+                When the error shows, choose “Test card: payment works” and pay
                 again.
               </li>
             </Steps>

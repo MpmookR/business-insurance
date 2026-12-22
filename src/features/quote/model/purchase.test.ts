@@ -1,6 +1,11 @@
 import { expect, test } from 'vitest'
 
-import { paymentDetailsSchema, paymentPlan } from './purchase'
+import {
+  cardToCharge,
+  paymentDetailsSchema,
+  paymentFormSchema,
+  paymentPlan,
+} from './purchase'
 
 const details = {
   cardName: 'Alex Morgan',
@@ -31,7 +36,7 @@ test.each([
   [{ cardNumber: '' }, 'Enter a test card number'],
   [
     { cardNumber: '5555 5555 5555 4444' },
-    'Use one of the test cards above. Please don’t enter a real card.',
+    'Use a test card, such as 4242 4242 4242 4242. Please don’t enter a real card.',
   ],
   [{ expiry: '1330' }, 'Enter the expiry date as MM/YY, such as 12/30'],
   [
@@ -42,4 +47,36 @@ test.each([
 ])('explains what is wrong with %o', (change, message) => {
   const result = paymentDetailsSchema.safeParse({ ...details, ...change })
   expect(result.error?.issues.map((issue) => issue.message)).toEqual([message])
+})
+
+const blankCard = {
+  receiptEmail: 'alex@willowbakery.example',
+  cardName: '',
+  cardNumber: '',
+  expiry: '',
+  securityCode: '',
+}
+
+test('a test card pays without card details', () => {
+  const form = paymentFormSchema.parse({ ...blankCard, method: 'declined' })
+  expect(cardToCharge(form)).toBe('4000 0000 0000 0002')
+})
+
+test('a card needs its details, and every method needs an email', () => {
+  const card = paymentFormSchema.safeParse({ ...blankCard, method: 'card' })
+  expect(card.error?.issues.map((issue) => issue.path[0])).toEqual([
+    'cardName',
+    'cardNumber',
+    'expiry',
+    'securityCode',
+  ])
+  const noEmail = { ...blankCard, method: 'works', receiptEmail: '' }
+  expect(paymentFormSchema.safeParse(noEmail).error?.issues[0].path).toEqual([
+    'receiptEmail',
+  ])
+  expect(
+    cardToCharge(
+      paymentFormSchema.parse({ ...blankCard, ...details, method: 'card' }),
+    ),
+  ).toBe('4242424242424242')
 })

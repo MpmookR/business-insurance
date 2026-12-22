@@ -116,8 +116,9 @@ test('payment problems are explained beside each field', async () => {
   const { user, container } = await renderPayment()
   await user.clear(screen.getByLabelText('Name on card'))
   await user.click(button('Pay £82'))
-  expect(screen.getByLabelText('Name on card')).toHaveFocus()
-  expect(screen.getByLabelText('Card number')).toBeInvalid()
+  // The first problem on the page gets focus.
+  expect(screen.getByLabelText('Card number')).toHaveFocus()
+  expect(screen.getByLabelText('Name on card')).toBeInvalid()
   expect(storage.load()?.payment.status).toBe('idle')
   await expectAccessible(container)
 })
@@ -128,16 +129,16 @@ test('a declined card keeps the quote and details, and a retry buys once', async
   const purchase = vi.spyOn(service, 'purchase')
   const { user, container } = await renderPayment(service)
 
-  await user.click(button('Use this card: card is declined'))
+  await user.click(screen.getByLabelText(/Test card: card is declined/))
   await user.click(button('Pay £82'))
   const alert = await screen.findByRole('alert')
   await waitFor(() => expect(alert).toHaveFocus())
   expect(alert).toHaveTextContent(/You haven’t been charged/)
-  expect(screen.getByLabelText('Expiry date')).toHaveValue('12/30')
+  expect(screen.getByLabelText(/Test card: card is declined/)).toBeChecked()
   expect(storage.load()?.acceptance?.isCurrent).toBe(true)
   await expectAccessible(container)
 
-  await user.click(button('Use this card: payment works'))
+  await user.click(screen.getByLabelText(/Test card: payment works/))
   await user.dblClick(button('Pay £82'))
   await user.click(button('Paying £82'))
   await heading('Willow Bakery is covered')
@@ -149,7 +150,7 @@ test('a declined card keeps the quote and details, and a retry buys once', async
 
 test('card details are never saved', async () => {
   const { user } = await renderPayment()
-  await user.click(button('Use this card: payment works'))
+  await user.click(screen.getByLabelText(/Test card: payment works/))
   await user.click(button('Pay £82'))
   await heading('Willow Bakery is covered')
   const saved = JSON.stringify({ ...localStorage })
@@ -198,6 +199,20 @@ test('card details take shape as they are typed', async () => {
     'MM/YY, such as 12/30',
   )
   expect(screen.getByLabelText('Security code')).toHaveValue('123')
-  expect(screen.getByRole('group', { name: 'Card details' })).toBeVisible()
+  expect(screen.getByRole('group', { name: 'Pay with' })).toBeVisible()
   await expectAccessible(container)
+})
+
+test('choosing a test card hides the card fields and pays without them', async () => {
+  const { user, container } = await renderPayment()
+  expect(screen.getByLabelText('Card')).toBeChecked()
+  expect(button('Pay £82')).toHaveAttribute('aria-disabled', 'true')
+  await user.click(screen.getByLabelText(/Test card: payment works/))
+  await waitFor(() =>
+    expect(screen.queryByLabelText('Card number')).not.toBeInTheDocument(),
+  )
+  expect(button('Pay £82')).toHaveAttribute('aria-disabled', 'false')
+  await expectAccessible(container)
+  await user.click(button('Pay £82'))
+  await heading('Willow Bakery is covered')
 })

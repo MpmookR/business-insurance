@@ -20,7 +20,7 @@ The link opens on the first question. "How to try this demo", in the header, has
    | Payment works    | 4242 4242 4242 4242 | The policy is bought              |
    | Card is declined | 4000 0000 0000 0002 | Payment fails, nothing is charged |
 
-   On the Pay page, "Use this card" fills in the number, expiry date and security code.
+   On the Pay page, choose a test card under "Pay with", then pay. You can also choose Card and type a test number, with any future expiry date and any 3 digits.
 
 **See what happens when things go wrong:** open **Demo controls** at the bottom of any page for step-by-step guides to a failed price update and a failed payment. Refreshing while paying shows that the payment didn't go through and the quote is kept.
 
