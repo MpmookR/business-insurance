@@ -27,7 +27,7 @@ export function FieldHeading({
         {label}
       </Label>
       {hint && (
-        <p id={hintId} className="text-muted-foreground">
+        <p id={hintId} className="text-sm text-muted-foreground">
           {hint}
         </p>
       )}

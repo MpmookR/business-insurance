@@ -72,8 +72,9 @@ Sizes in use. They come from Tailwind's default scale and are set in `rem`, so t
 | Intro, or a row that matters more | 18/28px | Hanken Grotesk, 400 to 600 | `text-lg` |
 | Body, labels, inputs and buttons | 16/24px | Hanken Grotesk, 400 to 600 | `text-base` |
 | Status labels and step numbers | 14/20px | Hanken Grotesk, 500 | `text-sm` |
+| Field hints, under a label | 14/20px | Hanken Grotesk, 400, muted | `text-sm` |
 
-- 14px is the smallest size. Use it for short labels only, never for sentences.
+- 14px is the smallest size. Use it for short labels and field hints only. A field hint is the one place a short sentence can be 14px, as is common practice; keep it to one short line where possible.
 - Show importance with size first, then weight, then colour.
 - The Cover wordmark is 30px Fraunces at 700. The only other use of 700 is key words inside a sentence, such as "**4 employees**".
 
