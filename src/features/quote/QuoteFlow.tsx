@@ -1,5 +1,7 @@
 import { MotionConfig, motion } from 'motion/react'
-import { type ComponentType, useEffect } from 'react'
+import { type ComponentType, type ReactNode, useEffect } from 'react'
+
+import { useMediaQuery } from '@/lib/use-media-query'
 
 import { preloadCoverPhotos } from './assets/cover-photos'
 import { DemoControls } from './components/DemoControls'
@@ -37,6 +39,11 @@ export function QuoteFlow() {
   const { state, saveStatus, openView } = useQuote()
   const { view } = state
 
+  // The step bar is used below this width, and the save status sits under it.
+  const isWide = useMediaQuery('(min-width: 64rem)')
+  const isStatusInHeader = isWide || view === 'resume'
+  const saveIndicator = <SaveIndicator status={saveStatus} />
+
   useEffect(preloadCoverPhotos, [])
 
   useEffect(() => {
@@ -48,22 +55,22 @@ export function QuoteFlow() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col gap-8 px-4 py-6 sm:px-8 lg:gap-12 lg:py-10">
-        {/* Phone: name and save status on one line, the guide below. */}
-        <header className="grid min-h-8 grid-cols-[1fr_auto] items-center gap-x-4 sm:flex sm:justify-between">
+        <header className="flex min-h-8 items-center justify-between gap-x-6">
           <p className="font-serif text-3xl font-bold">Cover</p>
-          <div className="contents sm:flex sm:min-w-0 sm:items-center sm:gap-6">
+          <div className="flex min-w-0 items-center gap-6">
             <DemoGuide />
-            {/* Under the guide on a phone, as a quieter note. */}
-            <div className="col-span-2 justify-self-end">
-              <SaveIndicator status={saveStatus} />
-            </div>
+            {isStatusInHeader && saveIndicator}
           </div>
         </header>
         <main className="grow">
           {view === 'resume' ? (
             <ResumeScreen />
           ) : (
-            <JourneyScreen view={view} onOpen={openView} />
+            <JourneyScreen
+              view={view}
+              onOpen={openView}
+              belowProgress={!isStatusInHeader && saveIndicator}
+            />
           )}
         </main>
         <footer>
@@ -77,9 +84,11 @@ export function QuoteFlow() {
 function JourneyScreen({
   view,
   onOpen,
+  belowProgress,
 }: {
   view: View
   onOpen: (view: View) => void
+  belowProgress?: ReactNode
 }) {
   const { state } = useQuote()
   const Screen = screens[view]
@@ -93,8 +102,9 @@ function JourneyScreen({
         <div className="-ml-2 hidden lg:block">
           <StepList draft={state} view={view} onOpen={onOpen} />
         </div>
-        <div className="lg:hidden">
+        <div className="grid gap-3 lg:hidden">
           <StepBar draft={state} view={view} onOpen={onOpen} />
+          {belowProgress}
         </div>
       </nav>
       <motion.div

@@ -138,7 +138,7 @@ Build each component when a screen first needs it, and add it here.
 | Notice | Messages and errors, always with an icon and text. Not for exclusions, which aren't something to fix |
 | SaveIndicator | "Answers save as you go" before the first answer, then "Saved", or "Couldn’t save". It stays still while the customer types |
 | Disclosure | A heading that opens and closes what's under it, with the same motion as the step list |
-| DemoGuide | "Demo guide" in the header, beside the name on a phone, with the save status under it. Both use the hint style, so they don't pull attention from the name. Opens the replay guide over the page, so the link still starts on the first question. Its button says "Start the quote", or "Back to your quote" once there's progress |
+| DemoGuide | "Demo guide" in the header, beside the name. On a phone and tablet the save status sits under the step bar instead. Both use the hint style, so they don't pull attention from the name. Opens the replay guide over the page, so the link still starts on the first question. Its button says "Start the quote", or "Back to your quote" once there's progress |
 | DemoControls | For reviewers only, closed at first: starting over, and short steps to see a price update or a payment fail |
 
 **Purchase part:** cover summary; payment plan; test cards and payment form; policy card; receipt with a red "Paid" stamp
