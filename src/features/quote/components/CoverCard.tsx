@@ -36,7 +36,6 @@ export function CoverCard({
       {/* Decorative: the text below says everything the picture does. */}
       <img
         {...photo}
-        sizes="(min-width: 768px) 360px, 100vw"
         decoding="async"
         alt=""
         className="aspect-video w-full border-b object-cover"

@@ -6,6 +6,7 @@ import liabilitySmall from './public-liability-800.jpg'
 export interface Photo {
   src: string
   srcSet: string
+  sizes: string
   width: number
   height: number
 }
@@ -13,6 +14,8 @@ export interface Photo {
 const photo = (small: string, large: string): Photo => ({
   src: small,
   srcSet: `${small} 800w, ${large} 1400w`,
+  // Full width on phones, a fixed card width from tablets up.
+  sizes: '(min-width: 768px) 360px, 100vw',
   width: 1400,
   height: 788,
 })
@@ -22,7 +25,16 @@ export const coverPhotos = {
   equipment: photo(equipmentSmall, equipmentLarge),
 }
 
-/** Fetches the card-sized photos early, so the cover step opens with them ready. */
+/**
+ * Fetches the photos early, so the cover step opens with them ready. It uses
+ * the same sizes as the cards, so the browser picks the same file: a phone
+ * with a sharp screen needs the large one.
+ */
 export function preloadCoverPhotos() {
-  for (const { src } of Object.values(coverPhotos)) new Image().src = src
+  for (const { src, srcSet, sizes } of Object.values(coverPhotos)) {
+    const image = new Image()
+    image.sizes = sizes
+    image.srcset = srcSet
+    image.src = src
+  }
 }
