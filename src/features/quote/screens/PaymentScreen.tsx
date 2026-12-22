@@ -15,7 +15,6 @@ import { fullName } from '../model/answers'
 import { formatAsTyped } from '../components/format-as-typed'
 import { LabelledInput } from '../components/LabelledInput'
 import { Notice } from '../components/Notice'
-import { ExclusionNote } from '../components/ExclusionNote'
 import { PaymentSummary } from '../components/PaymentSummary'
 import { ScreenHeading } from '../components/ScreenHeading'
 import { useIsComplete } from '../components/use-is-complete'
@@ -79,10 +78,7 @@ export function PaymentScreen() {
       {payment.status === 'failed' && (
         <PaymentProblem reason={payment.reason} price={price} />
       )}
-      <div className="grid gap-4">
-        <PaymentSummary answers={answers} monthlyPrice={quote.monthlyPrice} />
-        <ExclusionNote stage="quote" />
-      </div>
+      <PaymentSummary answers={answers} monthlyPrice={quote.monthlyPrice} />
       <form
         noValidate
         aria-label="Payment details"

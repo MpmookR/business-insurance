@@ -18,6 +18,7 @@ test('sums up Willow Bakery’s cover from its answers', () => {
     { label: 'Public liability', value: 'Up to £1,000,000' },
     { label: 'Business equipment', value: 'Up to £15,000' },
     { label: 'Equipment excess', value: '£250' },
+    { label: 'Exclusion', value: 'Stock spoilage' },
   ])
   expect(summary.dueToday).toBe('£65')
   expect(summary.payments).toEqual([

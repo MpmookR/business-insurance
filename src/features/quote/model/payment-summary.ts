@@ -36,6 +36,9 @@ export function paymentSummary(answers: Answers, monthlyPrice: number) {
     )
   }
 
+  // Listed with the covers, so it reads as part of the policy, not a warning.
+  covers.push({ label: 'Exclusion', value: 'Stock spoilage' })
+
   return {
     title: `${answers.businessName}’s cover`,
     subtitle: `${coverCount === 1 ? '1 cover' : `${coverCount} covers`} · ${PAYMENTS_A_YEAR} months`,
