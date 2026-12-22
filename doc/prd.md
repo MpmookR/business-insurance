@@ -82,7 +82,7 @@ The same before and after the correction.
 Related questions share a screen, so the customer is not overwhelmed.
 
 1. **Your activity:** what kind of business it is, on its own
-2. **Your business:** name, address, premises, trading since
+2. **Your business:** name, address, premises, trading since. Premises offers the usual choices insurers give: one shop I lease, one shop I own, I work from home, a shared or rented kitchen, a market stall or food van, more than one premises, or something else. Only one leased shop gets a price online.
 3. **Contact:** name, email
 4. **Your cover:** public liability, equipment, equipment cover level (a dropdown of £10,000, £15,000, £25,000 or £50,000, set to £15,000)
 5. **A few more details:** employees, turnover, previous claims, start date

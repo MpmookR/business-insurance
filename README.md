@@ -10,7 +10,7 @@ A prototype for the Corgi Design Engineer assignment. Nothing here is real: no m
 
 The link opens on the first question. "How to try this demo", in the header, has the full guide. In short:
 
-1. **Answer as Willow Bakery:** a retail bakery, one leased shop, trading since 2023, both covers, £15,000 of equipment cover, 2 employees, £180,000 turnover, no previous claims.
+1. **Answer as Willow Bakery:** a retail bakery, one shop you lease, trading since 2023, both covers, £15,000 of equipment cover, 2 employees, £180,000 turnover, no previous claims.
 2. **Get a price:** £65 a month.
 3. **Correct the employees:** change 2 to 4 on the quote page and save. The price updates to £82 a month, and the cover stays the same.
 4. **Accept and pay** with a test card:

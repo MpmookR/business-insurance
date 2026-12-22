@@ -39,7 +39,7 @@ test('goes from the first question to an £82 policy', async () => {
   await type('Building and street', '24 Willow Lane')
   await type('Town or city', 'Bristol')
   await type('Postcode', 'BS1 4QA')
-  await user.click(screen.getByLabelText(/One leased shop/))
+  await user.click(screen.getByLabelText('One shop I lease'))
   await type('What year did you start trading?', '2023')
   await next()
 

@@ -23,6 +23,10 @@ test.each([
   { claims: 'some' as const },
   { premises: 'other' as const },
   { premises: 'owned' as const },
+  { premises: 'home' as const },
+  { premises: 'sharedKitchen' as const },
+  { premises: 'mobile' as const },
+  { premises: 'multiple' as const },
   { notTradingYet: true },
   { activity: 'florist' },
 ])('gives a reason instead of a price for %o', (change) => {
