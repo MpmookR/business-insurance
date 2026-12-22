@@ -7,7 +7,6 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from '@/components/ui/input-group'
-import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 
 import {
@@ -17,6 +16,7 @@ import {
 } from '../model/activities'
 import type { Answers } from '../model/answers'
 import { FieldError } from './FieldError'
+import { FieldHeading, fieldInset } from './FieldText'
 
 /** An editable combobox, following the ARIA Authoring Practices pattern. */
 export function ActivitySearch({ label }: { label: string }) {
@@ -73,9 +73,7 @@ export function ActivitySearch({ label }: { label: string }) {
 
   return (
     <div className="grid gap-2">
-      <Label htmlFor="activity" className="text-base">
-        {label}
-      </Label>
+      <FieldHeading htmlFor="activity" label={label} />
       <div className="relative">
         <InputGroup className="bg-white">
           <InputGroupInput
@@ -144,7 +142,7 @@ export function ActivitySearch({ label }: { label: string }) {
           </ul>
         </div>
       </div>
-      <FieldError id="activity-error" message={error} />
+      <FieldError id="activity-error" message={error} className={fieldInset} />
     </div>
   )
 }

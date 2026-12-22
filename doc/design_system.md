@@ -81,6 +81,12 @@ Sizes in use. They come from Tailwind's default scale and are set in `rem`, so t
 
 4px base scale. This is Tailwind's default, so `p-1` is 4px, `p-4` is 16px and `p-6` is 24px. Avoid one-off values.
 
+### Fields
+
+- **Text lines up with the field, not its edge.** A label, hint, group question or error above or below a pill-shaped field starts 16px in, where the field's own text starts and its rounded corner ends. Use `fieldInset` from `FieldText`, so the rule lives in one place.
+- **A label and its hint stay together:** 4px apart, so the gap between their text is about 8px. The field comes 8px below them.
+- Page headings, cards and buttons stay at the page edge.
+
 ## Radius and shadows
 
 - Corners are 24px with 60% smoothing by default. Every size (`rounded`, `rounded-sm` to `rounded-4xl`) gives the same corner, so there is nothing to choose.
@@ -108,6 +114,7 @@ Build each component when a screen first needs it, and add it here.
 | PricePanel | The top of the quote page: every state of the price, and what changed |
 | ScreenHeading | The page heading, which takes focus when a screen opens |
 | TextField, ChoiceField, CheckboxField | Label, hint, control and error together |
+| FieldHeading, FieldLegend | A field's label and hint, or a group's question, set in line with the field's text |
 | ActivitySearch | The first question, with its list of activities |
 | CoverCard | Choosing a cover: what it protects, the term, limit and excess |
 | ActionRow | The main button from the middle to the right edge, with Back or Cancel on the left. Both fill the width on a phone |

@@ -1,10 +1,9 @@
 import { ChevronDownIcon } from 'lucide-react'
 import { useFormContext } from 'react-hook-form'
 
-import { Label } from '@/components/ui/label'
-
 import type { Answers } from '../model/answers'
 import { FieldError } from './FieldError'
+import { FieldHeading, fieldInset } from './FieldText'
 
 interface SelectFieldProps {
   name: 'equipmentAmount'
@@ -22,14 +21,7 @@ export function SelectField({ name, label, hint, options }: SelectFieldProps) {
 
   return (
     <div className="grid content-start gap-2">
-      <Label htmlFor={name} className="text-base">
-        {label}
-      </Label>
-      {hint && (
-        <p id={hintId} className="text-muted-foreground">
-          {hint}
-        </p>
-      )}
+      <FieldHeading htmlFor={name} label={label} hint={hint} hintId={hintId} />
       <div className="relative">
         <select
           id={name}
@@ -52,7 +44,7 @@ export function SelectField({ name, label, hint, options }: SelectFieldProps) {
           className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2"
         />
       </div>
-      <FieldError id={errorId} message={error} />
+      <FieldError id={errorId} message={error} className={fieldInset} />
     </div>
   )
 }

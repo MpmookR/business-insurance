@@ -2,6 +2,7 @@ import { useFormContext } from 'react-hook-form'
 
 import type { Answers } from '../model/answers'
 import { FieldError } from './FieldError'
+import { FieldLegend, fieldInset } from './FieldText'
 
 interface ChoiceFieldProps {
   name: 'premises' | 'claims'
@@ -16,7 +17,7 @@ export function ChoiceField({ name, legend, options }: ChoiceFieldProps) {
 
   return (
     <fieldset className="grid gap-2" aria-describedby={error && errorId}>
-      <legend className="mb-2 font-medium">{legend}</legend>
+      <FieldLegend>{legend}</FieldLegend>
       {options.map(({ value, label }) => (
         <label
           key={value}
@@ -31,7 +32,7 @@ export function ChoiceField({ name, legend, options }: ChoiceFieldProps) {
           {label}
         </label>
       ))}
-      <FieldError id={errorId} message={error} />
+      <FieldError id={errorId} message={error} className={fieldInset} />
     </fieldset>
   )
 }

@@ -6,10 +6,10 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from '@/components/ui/input-group'
-import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 
 import { FieldError } from './FieldError'
+import { FieldHeading, fieldInset } from './FieldText'
 
 export interface LabelledInputProps extends ComponentProps<'input'> {
   id: string
@@ -41,14 +41,7 @@ export function LabelledInput({
 
   return (
     <div className={cn('grid content-start gap-2', className)}>
-      <Label htmlFor={id} className="text-base">
-        {label}
-      </Label>
-      {hint && (
-        <p id={hintId} className="text-muted-foreground">
-          {hint}
-        </p>
-      )}
+      <FieldHeading htmlFor={id} label={label} hint={hint} hintId={hintId} />
       {prefix ? (
         <InputGroup className="bg-white">
           <InputGroupAddon className="text-base">{prefix}</InputGroupAddon>
@@ -57,7 +50,7 @@ export function LabelledInput({
       ) : (
         <Input className="bg-white md:text-base" {...controlProps} />
       )}
-      <FieldError id={errorId} message={error} />
+      <FieldError id={errorId} message={error} className={fieldInset} />
     </div>
   )
 }
