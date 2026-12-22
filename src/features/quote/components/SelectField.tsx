@@ -30,7 +30,7 @@ export function SelectField({ name, label, hint, options }: SelectFieldProps) {
             [hint && hintId, error && errorId].filter(Boolean).join(' ') ||
             undefined
           }
-          className="h-11 w-full cursor-pointer appearance-none rounded-lg border border-input bg-white pr-12 pl-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20"
+          className="h-11 w-full cursor-pointer appearance-none rounded-full border border-input bg-white pr-12 pl-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20"
           {...register(name)}
         >
           {options.map((option) => (

@@ -94,6 +94,7 @@ Sizes in use. They come from Tailwind's default scale and are set in `rem`, so t
 - Corners are 24px with 60% smoothing by default. Every size (`rounded`, `rounded-sm` to `rounded-4xl`) gives the same corner, so there is nothing to choose.
 - Buttons, inputs and badges are shorter than 48px, so a 24px corner makes them pills.
 - `rounded-full` is for true pills and circles, and is never smoothed.
+- Every field is a round pill: text inputs, the search box, the dropdown and the choice pills. A field that isn't a shadcn/ui input, such as the native dropdown, uses `rounded-full`, so it doesn't pick up the smoothed card corner.
 - Smoothing uses CSS `corner-shape`, which not every browser supports. The others show plain 24px corners.
 - Hard shadow: `shadow-hard` (6px right, 6px down, no blur, black)
 - Scrollbars inside a component use `scrollbar-muted`: a `muted-ink` handle with no track colour
