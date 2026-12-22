@@ -102,9 +102,9 @@ function JourneyScreen({
         <div className="-ml-2 hidden lg:block">
           <StepList draft={state} view={view} onOpen={onOpen} />
         </div>
-        <div className="grid gap-3 lg:hidden">
+        <div className="grid gap-1 lg:hidden">
           <StepBar draft={state} view={view} onOpen={onOpen} />
-          {belowProgress}
+          <div className="justify-self-end">{belowProgress}</div>
         </div>
       </nav>
       <motion.div
