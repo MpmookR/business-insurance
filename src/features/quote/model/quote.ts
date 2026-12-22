@@ -88,7 +88,7 @@ export function unmetRules(answers: Answers): UnmetRule[] {
       reason: 'Our online quotes are currently for retail bakeries.',
     })
   }
-  if (answers.premises !== 'leased') {
+  if (answers.premises !== 'shop' || answers.shopTenure !== 'lease') {
     unmet.push({
       step: 'business',
       reason:

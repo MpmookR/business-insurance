@@ -1,12 +1,17 @@
-/** The usual choices insurers offer. Only one leased shop has an online price for now. */
+/** The usual choices insurers offer. Only a leased shop has an online price for now. */
 export const premisesOptions = [
-  { value: 'leased', label: 'One shop I lease' },
-  { value: 'owned', label: 'One shop I own' },
-  { value: 'home', label: 'I work from home' },
+  { value: 'shop', label: 'A shop' },
+  { value: 'home', label: 'From home' },
   { value: 'sharedKitchen', label: 'A shared or rented kitchen' },
   { value: 'mobile', label: 'A market stall or food van' },
-  { value: 'multiple', label: 'More than one premises' },
+  { value: 'multiple', label: 'Multiple premises' },
   { value: 'other', label: 'Something else' },
+]
+
+/** Asked only about a shop. */
+export const shopTenureOptions = [
+  { value: 'own', label: 'Own' },
+  { value: 'lease', label: 'Lease' },
 ]
 
 /** Cover levels to choose from. Only £15,000 has an online price for now. */

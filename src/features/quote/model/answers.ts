@@ -5,8 +5,19 @@ import { TODAY } from '@/lib/today'
 
 import { equipmentAmountOptions } from './options'
 
+/** Drafts saved before the shop question was split in two still open. */
+const splitShopAnswer = (saved: unknown) => {
+  if (typeof saved !== 'object' || saved === null) return saved
+  const { premises } = saved as { premises?: unknown }
+  if (premises === 'leased')
+    return { ...saved, premises: 'shop', shopTenure: 'lease' }
+  if (premises === 'owned')
+    return { ...saved, premises: 'shop', shopTenure: 'own' }
+  return saved
+}
+
 /** Answers stay as typed, so an invalid entry is still there to correct. */
-export const answersSchema = z.object({
+const answersShape = z.object({
   activity: z.string(),
   businessName: z.string(),
   addressLine: z.string(),
@@ -14,14 +25,14 @@ export const answersSchema = z.object({
   postcode: z.string(),
   premises: z.enum([
     '',
-    'leased',
-    'owned',
+    'shop',
     'home',
     'sharedKitchen',
     'mobile',
     'multiple',
     'other',
   ]),
+  shopTenure: z.enum(['', 'own', 'lease']).default(''),
   tradingSince: z.string(),
   notTradingYet: z.boolean().default(false),
   firstName: z.string(),
@@ -36,7 +47,9 @@ export const answersSchema = z.object({
   claims: z.enum(['', 'none', 'some']),
 })
 
-export type Answers = z.infer<typeof answersSchema>
+export const answersSchema = z.preprocess(splitShopAnswer, answersShape)
+
+export type Answers = z.infer<typeof answersShape>
 
 export const emptyAnswers: Answers = {
   activity: '',
@@ -45,6 +58,7 @@ export const emptyAnswers: Answers = {
   town: '',
   postcode: '',
   premises: '',
+  shopTenure: '',
   tradingSince: '',
   notTradingYet: false,
   firstName: '',
@@ -97,21 +111,31 @@ export const stepSchemas = {
         /^[a-z]{1,2}\d[a-z\d]? ?\d[a-z]{2}$/i,
         'Enter a full UK postcode, such as BS1 4QA',
       ),
-      premises: z.string().min(1, 'Choose the option closest to your premises'),
+      premises: z.string().min(1, 'Choose where you operate your business'),
+      shopTenure: z.string(),
       tradingSince: z.string(),
       notTradingYet: z.boolean(),
     })
-    .superRefine(({ tradingSince, notTradingYet }, context) => {
-      if (notTradingYet) return
-      const year = tradingYear.safeParse(tradingSince)
-      if (!year.success) {
-        context.addIssue({
-          code: 'custom',
-          path: ['tradingSince'],
-          message: year.error.issues[0].message,
-        })
-      }
-    }),
+    .superRefine(
+      ({ premises, shopTenure, tradingSince, notTradingYet }, context) => {
+        if (premises === 'shop' && !shopTenure) {
+          context.addIssue({
+            code: 'custom',
+            path: ['shopTenure'],
+            message: 'Choose whether you own or lease your shop',
+          })
+        }
+        if (notTradingYet) return
+        const year = tradingYear.safeParse(tradingSince)
+        if (!year.success) {
+          context.addIssue({
+            code: 'custom',
+            path: ['tradingSince'],
+            message: year.error.issues[0].message,
+          })
+        }
+      },
+    ),
   contact: z.object({
     firstName: required('Enter your first name'),
     lastName: required('Enter your last name'),

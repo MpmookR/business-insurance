@@ -21,7 +21,7 @@ const answersToUse = [
   {
     label: 'Business',
     value:
-      'Willow Bakery, 24 Willow Lane, Bristol, BS1 4QA. One shop I lease, trading since 2023',
+      'Willow Bakery, 24 Willow Lane, Bristol, BS1 4QA. A shop you lease, trading since 2023',
   },
   { label: 'Contact', value: 'Alex Morgan, alex@willowbakery.example' },
   {

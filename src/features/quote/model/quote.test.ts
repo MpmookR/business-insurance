@@ -22,7 +22,7 @@ test.each([
   { equipmentAmount: '25,000' },
   { claims: 'some' as const },
   { premises: 'other' as const },
-  { premises: 'owned' as const },
+  { shopTenure: 'own' as const },
   { premises: 'home' as const },
   { premises: 'sharedKitchen' as const },
   { premises: 'mobile' as const },

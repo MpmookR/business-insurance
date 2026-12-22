@@ -3,6 +3,13 @@ import { formatDate, formatPounds, parsePounds } from '@/lib/format'
 import { activityLabel } from './activities'
 import { type Answers, fullName } from './answers'
 import { claimsOptions, optionLabel, premisesOptions } from './options'
+
+const premisesLabel = ({ premises, shopTenure }: Answers) => {
+  if (premises !== 'shop' || !shopTenure) {
+    return optionLabel(premisesOptions, premises)
+  }
+  return shopTenure === 'lease' ? 'A shop you lease' : 'A shop you own'
+}
 import type { QuestionStep } from './steps'
 
 export interface SummarySection {
@@ -30,7 +37,7 @@ export function summarise(answers: Answers): SummarySection[] {
         },
         {
           label: 'Premises',
-          value: optionLabel(premisesOptions, answers.premises),
+          value: premisesLabel(answers),
         },
         {
           label: 'Trading since',

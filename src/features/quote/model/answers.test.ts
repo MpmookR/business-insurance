@@ -2,7 +2,12 @@ import { expect, test } from 'vitest'
 
 import { willowBakery } from '@/test/willow-bakery'
 
-import { type Answers, emptyAnswers, stepSchemas } from './answers'
+import {
+  type Answers,
+  answersSchema,
+  emptyAnswers,
+  stepSchemas,
+} from './answers'
 import { type QuestionStep, questionSteps } from './steps'
 
 const errorsFor = (step: QuestionStep, change: Partial<Answers>) => {
@@ -44,4 +49,21 @@ test.each<[QuestionStep, Partial<Answers>]>([
   ['details', { turnover: '-5' }],
 ])('rejects an invalid answer in %s: %o', (step, change) => {
   expect(errorsFor(step, change)).toHaveLength(1)
+})
+
+test.each([
+  ['leased', 'lease'],
+  ['owned', 'own'],
+])('opens a draft saved as %s as a shop', (premises, shopTenure) => {
+  const saved = { ...willowBakery, premises, shopTenure: undefined }
+  expect(answersSchema.parse(saved)).toMatchObject({
+    premises: 'shop',
+    shopTenure,
+  })
+})
+
+test('asks whether a shop is owned or leased', () => {
+  expect(errorsFor('business', { shopTenure: '' })).toEqual([
+    'Choose whether you own or lease your shop',
+  ])
 })

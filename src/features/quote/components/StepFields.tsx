@@ -10,11 +10,13 @@ import {
   claimsOptions,
   equipmentAmountOptions,
   premisesOptions,
+  shopTenureOptions,
 } from '../model/options'
 import { EQUIPMENT_LIMIT, LIABILITY_LIMIT } from '../model/quote'
 import type { QuestionStep } from '../model/steps'
 import { ActivitySearch } from './ActivitySearch'
 import { CheckboxField } from './CheckboxField'
+import { Collapse } from './Collapse'
 import { ChoiceField } from './ChoiceField'
 import { CoverCard } from './CoverCard'
 import { FieldError } from './FieldError'
@@ -41,9 +43,10 @@ function ActivityFields() {
 }
 
 function BusinessFields() {
-  const notTradingYet = useWatch<Answers, 'notTradingYet'>({
-    name: 'notTradingYet',
-  })
+  const [notTradingYet, premises] = useWatch<
+    Answers,
+    ['notTradingYet', 'premises']
+  >({ name: ['notTradingYet', 'premises'] })
   return (
     <>
       <TextField
@@ -72,11 +75,23 @@ function BusinessFields() {
           autoComplete="postal-code"
         />
       </fieldset>
-      <ChoiceField
-        name="premises"
-        legend="Which best describes your premises?"
-        options={premisesOptions}
-      />
+      <div className="grid gap-3">
+        <ChoiceField
+          name="premises"
+          legend="Where do you operate your business?"
+          options={premisesOptions}
+        />
+        <Collapse isOpen={premises === 'shop'}>
+          <div className="rounded bg-white p-4">
+            <ChoiceField
+              name="shopTenure"
+              legend="Do you own or lease your shop?"
+              options={shopTenureOptions}
+              isInline
+            />
+          </div>
+        </Collapse>
+      </div>
       <div className="grid gap-2">
         <TextField
           name="tradingSince"

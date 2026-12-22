@@ -22,7 +22,7 @@ Treat 7 December 2026 as today's date. All of this is fictional.
 | --- | --- |
 | Business name | Willow Bakery |
 | Business activity | Retail bakery selling bread, cakes and pastries |
-| Premises | One leased shop with equipment kept on site |
+| Premises | One leased shop with equipment kept on site (answered as a shop you lease) |
 | Business address | 24 Willow Lane, Bristol, BS1 4QA |
 | Contact | Alex Morgan, alex@willowbakery.example |
 | Trading since | 2023 |
@@ -82,7 +82,7 @@ The same before and after the correction.
 Related questions share a screen, so the customer is not overwhelmed.
 
 1. **Your activity:** what kind of business it is, on its own
-2. **Your business:** name, address, premises, trading since. Premises offers the usual choices insurers give: one shop I lease, one shop I own, I work from home, a shared or rented kitchen, a market stall or food van, more than one premises, or something else. Only one leased shop gets a price online.
+2. **Your business:** name, address, premises, trading since. "Where do you operate your business?" offers the usual choices insurers give: a shop, from home, a shared or rented kitchen, a market stall or food van, multiple premises, or something else. Choosing a shop opens "Do you own or lease your shop?" (Own or Lease) right below it. Only a leased shop gets a price online.
 3. **Contact:** name, email
 4. **Your cover:** public liability, equipment, equipment cover level (a dropdown of £10,000, £15,000, £25,000 or £50,000, set to £15,000)
 5. **A few more details:** employees, turnover, previous claims, start date
