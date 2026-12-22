@@ -52,9 +52,10 @@ export function QuoteFlow() {
         <header className="grid min-h-8 grid-cols-[1fr_auto] items-center gap-x-4 sm:flex sm:justify-between">
           <p className="font-serif text-3xl font-bold">Cover</p>
           <div className="contents sm:flex sm:min-w-0 sm:items-center sm:gap-6">
-            <SaveIndicator status={saveStatus} />
-            <div className="col-span-2 justify-self-end sm:order-first">
-              <DemoGuide />
+            <DemoGuide />
+            {/* Under the guide on a phone, as a quieter note. */}
+            <div className="col-span-2 justify-self-end">
+              <SaveIndicator status={saveStatus} />
             </div>
           </div>
         </header>

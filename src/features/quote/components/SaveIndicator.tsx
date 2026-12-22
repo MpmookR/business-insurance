@@ -12,7 +12,10 @@ const looks: Record<SaveStatus, { label: string; Icon: LucideIcon }> = {
 export function SaveIndicator({ status }: { status: SaveStatus }) {
   const { label, Icon } = looks[status]
   return (
-    <p role="status" className="flex items-center gap-2 text-muted-foreground">
+    <p
+      role="status"
+      className="flex items-center gap-2 text-sm text-muted-foreground"
+    >
       <Icon aria-hidden className="size-4" />
       {label}
     </p>

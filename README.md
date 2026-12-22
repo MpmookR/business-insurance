@@ -8,7 +8,7 @@ A prototype for the Corgi Design Engineer assignment. Nothing here is real: no m
 
 ## Try the demo
 
-The link opens on the first question. "How to try this demo", in the header, has the full guide. In short:
+The link opens on the first question. "Demo guide", in the header, has the full guide. In short:
 
 1. **Answer as Willow Bakery:** a retail bakery, a shop you lease, trading since 2023, both covers, £15,000 of equipment cover, 2 employees, £180,000 turnover, no previous claims.
 2. **Get a price:** £65 a month.

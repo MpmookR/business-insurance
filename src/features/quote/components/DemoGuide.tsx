@@ -53,9 +53,7 @@ export function DemoGuide() {
           className="-mx-2 h-auto min-h-11 gap-2 px-2 text-base whitespace-normal"
         >
           <CircleHelpIcon aria-hidden className="size-5" />
-          <span className="underline underline-offset-4">
-            How to try this demo
-          </span>
+          <span className="underline underline-offset-4">Demo guide</span>
         </Button>
       </DialogTrigger>
       <DialogContent
