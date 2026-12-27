@@ -4,9 +4,45 @@ Business insurance for Rise & Crumb, a small bakery, from the first question to 
 
 **Try it:** <https://cover-sigma-snowy.vercel.app>
 
+![The cover step, headed "What would you like to protect?". Two cards, "Your customers" and "Your equipment", each show a photo, an everyday question, what the cover does and its limit.](doc/images/choose-cover.jpg)
+
 A take-home design engineering assignment: design and build a quote-to-purchase journey for a small bakery buying business insurance. I designed and built it in about 24 hours. The bakery's name and details have been changed.
 
 Nothing here is real: no money is taken and no policy is issued. Today is fixed at 7 December 2026.
+
+## Key ideas
+
+### Protect first, explain second
+
+A bakery owner knows what they'd hate to lose before they know the insurance word for it. Each cover starts with what it protects ("Your customers"), then gives the insurance term, an everyday question, the limit and the excess. What isn't covered is said in plain words on the same page.
+
+### Fix an answer without starting again
+
+Every answer can be edited on the quote page. When the employees change from 2 to 4, the price updates in place and says how much it changed, why, and what stayed the same.
+
+![The quote page after a change. The price is £82 a month, £17 more than the old £65, because there are 4 employees instead of 2. The cover limits are the same as before.](doc/images/price-change.png)
+
+### Never pay an old price
+
+If a price update fails, the old price is crossed out and marked "No longer valid", and checkout is blocked until there's a new one. The answers are kept, so the only thing to do is try again. A payment that fails works the same way: nothing is charged and the quote is kept.
+
+![The quote page after a failed update. It says sorry, explains that the new details are saved, crosses out the old £65 price and offers a "Try again" button.](doc/images/price-update-failed.png)
+
+### A clear finish
+
+The last page confirms the policy, what was paid and what's left to pay.
+
+![The confirmation page, headed "Rise & Crumb is covered", with the policy details above a payment receipt stamped "Paid".](doc/images/policy.png)
+
+### The same journey on a phone
+
+The step list becomes a progress bar, and the cards stack.
+
+![Three phone screens side by side: choosing cover, the updated £82 price, and the payment page.](doc/images/phone.png)
+
+### Accessible by default
+
+Built to WCAG 2.2 AA, with keyboard support, visible focus, screen reader labels, reduced motion and layouts that hold at 400% zoom. Status is never shown by colour alone.
 
 ## Try the demo
 
@@ -29,15 +65,6 @@ The link opens on the first question. "Demo guide", in the header, has the full 
 **Start over:** in Demo controls, open "Start over" and press "Clear everything". Answers save as you go, so closing the tab and coming back shows a welcome-back card.
 
 Other answers work too. Only the ones above get a price online, and the page explains why when they don't.
-
-## What's in it
-
-- **Questions in small groups:** five short steps, with progress you can open and jump back through.
-- **Cover explained in everyday words:** each cover leads with what it protects ("Your customers"), then the insurance term, a real situation, the limit and the excess.
-- **A quote you can edit in place:** change any answer on the quote page and the price recalculates there. An out-of-date price can never be accepted or paid.
-- **Clear checkout:** a summary of the cover and payments beside the card form, and a policy page after paying.
-- **Recovery:** a price update or payment that fails says what happened, keeps the answers and offers a retry.
-- **Accessible by default:** built to WCAG 2.2 AA, with keyboard support, visible focus, screen reader labels, reduced motion and layouts that hold at 400% zoom.
 
 ## Run it locally
 
