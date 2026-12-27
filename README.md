@@ -4,7 +4,9 @@ Business insurance for Rise & Crumb, a small bakery, from the first question to 
 
 **Try it:** <https://cover-sigma-snowy.vercel.app>
 
-A concept project: the full quote-to-purchase journey for small business insurance. Nothing here is real: no money is taken and no policy is issued. Today is fixed at 7 December 2026.
+A take-home design engineering assignment: design and build a quote-to-purchase journey for a small bakery buying business insurance. I designed and built it in about 24 hours. The bakery's name and details have been changed.
+
+Nothing here is real: no money is taken and no policy is issued. Today is fixed at 7 December 2026.
 
 ## Try the demo
 

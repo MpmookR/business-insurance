@@ -2,7 +2,7 @@
 
 ## Project context
 
-A concept project: a quote-to-purchase flow, from the first question about the business to buying the policy.
+A take-home design engineering assignment: a quote-to-purchase flow, from the first question about the business to buying the policy.
 
 The product is called **Cover** and has its own branding.
 
