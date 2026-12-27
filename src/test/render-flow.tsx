@@ -14,12 +14,12 @@ import { answersKey } from '@/features/quote/model/quote'
 import type { PurchaseService } from '@/features/quote/services/purchase-service'
 import type { Draft } from '@/features/quote/model/steps'
 
-import { willowBakery } from './willow-bakery'
+import { sampleAnswers } from './sample-business'
 
 export const storage = new LocalDraftStorage()
 
 export const allDone: Draft = {
-  answers: willowBakery,
+  answers: sampleAnswers,
   completed: ['activity', 'business', 'contact', 'cover', 'details'],
   visited: [],
   quote: { status: 'idle' },
@@ -57,13 +57,13 @@ export const priceHeading = (name: string) =>
 export const button = (name: string | RegExp) =>
   screen.getByRole('button', { name })
 
-/** Willow Bakery, back on its £65 quote. */
+/** Rise & Crumb, back on its £65 quote. */
 export async function renderQuote() {
   const view = renderFlow({
     ...allDone,
     quote: {
       status: 'ready',
-      answersKey: answersKey(willowBakery),
+      answersKey: answersKey(sampleAnswers),
       monthlyPrice: 65,
     },
   })

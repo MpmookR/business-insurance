@@ -24,21 +24,19 @@ test('goes from the first question to an £82 policy', async () => {
   await user.type(screen.getByRole('combobox'), 'cake')
   await expectAccessible(container)
   await user.keyboard('{ArrowDown}{Enter}')
-  expect(screen.getByRole('combobox')).toHaveValue(
-    'Retail bakery selling bread, cakes and pastries',
-  )
+  expect(screen.getByRole('combobox')).toHaveValue('Bakery or cake shop')
   await next()
 
   expect(await heading('Tell us about your business')).toHaveFocus()
-  await type('Business name', 'Willow Bakery')
+  await type('Business name', 'Rise & Crumb')
   await next()
   expect(screen.getByLabelText('Building and street')).toHaveFocus()
-  expect(screen.getByLabelText('Business name')).toHaveValue('Willow Bakery')
+  expect(screen.getByLabelText('Business name')).toHaveValue('Rise & Crumb')
   expect(screen.getByText('Enter the year you started trading')).toBeVisible()
   await expectAccessible(container)
-  await type('Building and street', '24 Willow Lane')
+  await type('Building and street', '7 Orchard Row')
   await type('Town or city', 'Bristol')
-  await type('Postcode', 'BS1 4QA')
+  await type('Postcode', 'BS1 9ZZ')
   await user.click(screen.getByLabelText('A shop'))
   await next()
   expect(
@@ -49,9 +47,9 @@ test('goes from the first question to an £82 policy', async () => {
   await next()
 
   await heading('Who should we contact?')
-  await type('First name', 'Alex')
-  await type('Last name', 'Morgan')
-  await type('Email address', 'alex@willowbakery.example')
+  await type('First name', 'Robin')
+  await type('Last name', 'Hale')
+  await type('Email address', 'robin@riseandcrumb.example')
   await expectAccessible(container)
   await next()
 
@@ -79,8 +77,8 @@ test('goes from the first question to an £82 policy', async () => {
   await expectAccessible(container)
   await next()
 
-  await heading('Your quote for Willow Bakery')
-  expect(screen.getByText('24 Willow Lane, Bristol, BS1 4QA')).toBeVisible()
+  await heading('Your quote for Rise & Crumb')
+  expect(screen.getByText('7 Orchard Row, Bristol, BS1 9ZZ')).toBeVisible()
   expect(screen.queryByText('£65')).not.toBeInTheDocument()
   await expectAccessible(container)
   await user.click(screen.getAllByRole('button', { name: 'Get my price' })[0])
@@ -131,12 +129,12 @@ test('goes from the first question to an £82 policy', async () => {
   await user.click(button('Accept and go to payment'))
 
   await heading('Pay your first £82')
-  expect(screen.getByLabelText('Name on card')).toHaveValue('Alex Morgan')
+  expect(screen.getByLabelText('Name on card')).toHaveValue('Robin Hale')
   await user.click(screen.getByLabelText(/Test card: payment works/))
   await user.click(button('Pay £82'))
 
-  expect(await heading('Willow Bakery is covered')).toHaveFocus()
-  expect(screen.getByText('DEMO-WB-001')).toBeVisible()
+  expect(await heading('Rise & Crumb is covered')).toHaveFocus()
+  expect(screen.getByText('DEMO-RC-001')).toBeVisible()
   expect(screen.getByText('Active demo policy')).toBeVisible()
   expect(screen.getByText('7 December 2026 to 6 December 2027')).toBeVisible()
   expect(screen.getByText('£82 on 7 December 2026')).toBeVisible()
@@ -156,6 +154,8 @@ test('the main button looks inactive until the answers are complete', async () =
   ).toBeVisible()
 
   await user.type(screen.getByRole('combobox'), 'bakery')
-  await user.click(await screen.findByRole('option', { name: /Retail bakery/ }))
+  await user.click(
+    await screen.findByRole('option', { name: /Bakery or cake shop/ }),
+  )
   expect(button('Next')).toHaveAttribute('aria-disabled', 'false')
 })

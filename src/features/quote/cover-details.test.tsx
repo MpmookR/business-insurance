@@ -8,12 +8,12 @@ import {
   heading,
   renderFlow,
 } from '@/test/render-flow'
-import { willowBakery } from '@/test/willow-bakery'
+import { sampleAnswers } from '@/test/sample-business'
 
 async function renderCover() {
   const view = renderFlow({
     ...allDone,
-    answers: { ...willowBakery, liability: false },
+    answers: { ...sampleAnswers, liability: false },
     completed: ['activity', 'business', 'contact'],
   })
   await view.user.click(button('Continue application'))

@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'vitest'
 
-import { willowBakery } from '@/test/willow-bakery'
+import { sampleAnswers } from '@/test/sample-business'
 
 import { answersKey } from '../model/quote'
 import type { Draft } from '../model/steps'
@@ -12,7 +12,7 @@ afterEach(() => localStorage.clear())
 
 const storage = new LocalDraftStorage()
 const draft: Draft = {
-  answers: willowBakery,
+  answers: sampleAnswers,
   completed: ['activity', 'business'],
   visited: ['activity'],
   quote: { status: 'idle' },
@@ -43,7 +43,7 @@ test('a quote saved for different answers is out of date', () => {
 })
 
 test('a quote interrupted by closing the page can be retried', () => {
-  const key = answersKey(willowBakery)
+  const key = answersKey(sampleAnswers)
   storage.save({ ...draft, quote: { status: 'generating', answersKey: key } })
   expect(storage.load()?.quote).toEqual({
     status: 'failed',
@@ -70,7 +70,7 @@ test('one purchase pays once, and only a declined card can be retried', async ()
   const paid = service.purchase(accepted)
   expect(service.purchase(accepted)).toBe(paid)
   await expect(paid).resolves.toMatchObject({
-    reference: 'DEMO-WB-001',
+    reference: 'DEMO-RC-001',
     amountPaid: 82,
     cardEnding: '4242',
   })
@@ -80,9 +80,9 @@ test('one purchase pays once, and only a declined card can be retried', async ()
 test('a failed quote can be asked for again', async () => {
   const service = new SimulatedQuoteService(0)
   await expect(
-    service.requestQuote(willowBakery, { simulateFailure: true }),
+    service.requestQuote(sampleAnswers, { simulateFailure: true }),
   ).rejects.toThrow()
-  await expect(service.requestQuote(willowBakery)).resolves.toEqual({
+  await expect(service.requestQuote(sampleAnswers)).resolves.toEqual({
     status: 'ready',
     monthlyPrice: 65,
   })
@@ -90,11 +90,11 @@ test('a failed quote can be asked for again', async () => {
 
 test('requests share a running quote, and later ones are worked out again', async () => {
   const service = new SimulatedQuoteService(0)
-  const quote = service.requestQuote(willowBakery)
-  expect(service.requestQuote(willowBakery)).toBe(quote)
+  const quote = service.requestQuote(sampleAnswers)
+  expect(service.requestQuote(sampleAnswers)).toBe(quote)
   await expect(quote).resolves.toEqual({ status: 'ready', monthlyPrice: 65 })
 
-  const again = service.requestQuote(willowBakery)
+  const again = service.requestQuote(sampleAnswers)
   expect(again).not.toBe(quote)
   await expect(again).resolves.toEqual({ status: 'ready', monthlyPrice: 65 })
 })

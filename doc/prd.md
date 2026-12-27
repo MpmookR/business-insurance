@@ -1,16 +1,14 @@
 # Product Requirements Document
 
-Source: [Design engineer assignment](https://docs.google.com/document/d/1j04BR6pRQypPkfaAMPwdfNuifeqGZCDn2SB3nbbfxhs/edit) (Corgi, November 2026). If this file and the assignment disagree, the assignment is right.
-
 ## Overview
 
-Design and build the quoting and purchase experience for Willow Bakery, a business that needs insurance. The prototype must be interactive from its first screen to a clear outcome.
+Design and build the quoting and purchase experience for Rise & Crumb, a business that needs insurance. The prototype must be interactive from its first screen to a clear outcome.
 
-The assignment accepts the entire journey or one part of it. **Scope: the full journey, from the first question to purchase confirmation.**
+**Scope: the full journey, from the first question to purchase confirmation.**
 
 ## User
 
-Alex Morgan owns Willow Bakery and is a new customer. There is no account, sign-in or saved quote. Alex enters 2 employees, gets a quote, then realises the correct number is 4.
+Robin Hale owns Rise & Crumb and is a new customer. There is no account, sign-in or saved quote. Robin enters 2 employees, gets a quote, then realises the correct number is 4.
 
 ## Data
 
@@ -20,11 +18,11 @@ Treat 7 December 2026 as today's date. All of this is fictional.
 
 | Detail | Answer |
 | --- | --- |
-| Business name | Willow Bakery |
-| Business activity | Retail bakery selling bread, cakes and pastries |
+| Business name | Rise & Crumb |
+| Business activity | Bakery or cake shop |
 | Premises | One leased shop with equipment kept on site (answered as a shop you lease) |
-| Business address | 24 Willow Lane, Bristol, BS1 4QA |
-| Contact | Alex Morgan, alex@willowbakery.example |
+| Business address | 7 Orchard Row, Bristol, BS1 9ZZ |
+| Contact | Robin Hale, robin@riseandcrumb.example |
 | Trading since | 2023 |
 | Annual turnover | £180,000 |
 | Employees | 2 at first, corrected to 4 after quote review |
@@ -58,7 +56,7 @@ The same before and after the correction.
 | Detail | Value |
 | --- | --- |
 | Cover dates | 7 December 2026 to 6 December 2027 |
-| Policy reference | DEMO-WB-001 |
+| Policy reference | DEMO-RC-001 |
 | Payments | 12 equal monthly payments of £82, £984 in total |
 | Due at checkout | The first £82 |
 | Extra fees | None |
@@ -68,14 +66,14 @@ The same before and after the correction.
 - The customer can never accept or pay an out-of-date price. Saving an employee change recalculates the quote automatically, and acceptance and checkout stay blocked until the new price is ready.
 - Answers are edited in place on the quote review page, without going back through the questionnaire. Save recalculates the quote on the same page. Cancel changes nothing.
 - A customer who confirms that 2 employees is correct can buy at £65 a month.
-- For employee counts other than 2 or 4, say "We can't offer an online quote", why, and how to move forward, with a button to the right section. Cover is a choice, so invite people to change it. Facts, such as employees or claims, are only to be checked, never changed to get a price. For employee counts, also say that this demo works with 2 or 4, so reviewers can carry on. Keep the answers and show no price. The same applies to a business that isn't a bakery or hasn't started trading, premises other than one leased shop, a single cover, an equipment amount other than £15,000, or a previous claim, because the assignment gives no price for them.
+- For employee counts other than 2 or 4, say "We can't offer an online quote", why, and how to move forward, with a button to the right section. Cover is a choice, so invite people to change it. Facts, such as employees or claims, are only to be checked, never changed to get a price. For employee counts, also say that this demo works with 2 or 4, so reviewers can carry on. Keep the answers and show no price. The same applies to a business that isn't a bakery or hasn't started trading, premises other than one leased shop, a single cover, an equipment amount other than £15,000, or a previous claim, because this demo has no price for them.
 - Every insurance and payment term is explained in everyday words where it appears.
 - "Today" is fixed as 7 December 2026.
 - A payment failure is shown with a test card that always declines. The demo controls panel opens to three topics: starting over, seeing a price update fail and seeing a payment fail, each with short steps. One checkbox, "Make the next price update fail", covers both the first quote and a recalculation. It fails once, then switches itself off, so a retry works.
 - The product is called Cover.
-- Only the two covers in the assignment can be chosen. Stock spoilage is an exclusion, not an option, so it has no checkbox. It appears in a small note: explained under "Good to know" when choosing cover, one line on the quote ("Not covered: Stock spoilage"), and in full again on review and accept and on the policy, so it doesn't compete with the covers or the price.
+- Only two covers can be chosen. Stock spoilage is an exclusion, not an option, so it has no checkbox. It appears in a small note: explained under "Good to know" when choosing cover, one line on the quote ("Not covered: Stock spoilage"), and in full again on review and accept and on the policy, so it doesn't compete with the covers or the price.
 - Trading since asks for the year only, with an "I haven't started trading yet" option. Never store a made-up date.
-- The three bakery photos in `src/features/quote/assets` were made by Mook with GPT. Mention this in the reflection, and check Corgi's policy on AI-generated images. They are decorative, so every screen must also work without them.
+- The three bakery photos in `src/features/quote/assets` are decorative, so every screen must also work without them.
 
 ### Question layout
 
@@ -94,18 +92,18 @@ The owner first recognises what matters to their bakery, then learns the insuran
 
 - Lead with the thing being protected ("Your customers"), then the term ("Public liability"), then an everyday situation, a plain explanation and the limit.
 - Show the £250 excess on the equipment card with its own label and the same size as the limit, so it never reads as small print, and the stock spoilage exclusion in a short note below. Explain both in everyday words.
-- Only describe what the assignment states. Do not promise that a specific event, such as a fire, is covered.
+- Only describe what the policy data states. Do not promise that a specific event, such as a fire, is covered.
 - "What's covered and what's not" on each card opens more detail: an everyday story, the limit, what could be covered and what isn't. These are examples, always shown with a note that cover depends on the policy terms.
 - Each card is a labelled checkbox. Selection is shown by a tick and text, not colour alone.
 
 ### Coming back
 
-A customer who left part-way sees a welcome-back card before the questions: "Welcome back, Alex", a note that the application is saved, their progress, **Continue application** and **Start a new application**.
+A customer who left part-way sees a welcome-back card before the questions: "Welcome back, Robin", a note that the application is saved, their progress, **Continue application** and **Start a new application**.
 
 - Continue opens the next unfinished step.
 - Without a saved name, say "Welcome back". A first-time visitor goes straight to the first question.
 - Starting again asks for confirmation, because it clears the saved answers.
-- Drafts are saved with localStorage, as described in Mook's checklist. Never save test card details.
+- Drafts are saved with localStorage, in this browser only. Never save test card details.
 
 ## User flow
 
@@ -141,30 +139,12 @@ A customer who left part-way sees a welcome-back card before the questions: "Wel
 
 ## Interface requirements
 
-- Create original branding. Do not use the Corgi theme.
+- Use Cover's own branding, defined in the design system.
 - Plain copy, clear hierarchy, deliberate spacing and consistent controls. The next action is easy to find.
 - Desktop and mobile layouts.
 - Readable text, sufficient contrast, visible focus and clear labels. Never rely on colour alone for status.
 - Enter information once and reuse it everywhere.
 - Loading, back navigation and errors keep the customer's context.
-
-## Submission
-
-- [ ] A direct link to the prototype that opens on the first screen, with no access request
-- [ ] Replay instructions: what was built, how to reset it, test payment details, how to trigger each failure
-- [ ] A brief reflection: what was noticed, thought process, main decisions, trade-offs and next steps
-
-## Success metrics
-
-The assignment will be reviewed on:
-
-| Area | What good looks like |
-| --- | --- |
-| Completion | The scope works from first screen to a clear outcome, including recovery states. |
-| Clarity and accuracy | Answers, prices, cover, excess, exclusions and dates stay correct throughout. |
-| Interaction quality | Edits, loading, back navigation and retries keep state and make progress clear. |
-| Interface craft | Typography, layout, responsiveness, accessibility and branding are consistent. |
-| Design judgement | The work puts the customer's task first, and the reflection explains the reasoning. |
 
 ## Out of scope
 
@@ -174,5 +154,5 @@ The assignment will be reviewed on:
 
 ## Future improvements
 
-- Consider an information card about employers' liability, which most UK businesses with staff legally need. It isn't in the assignment.
-- Replace the photos with licensed photos or Mook's own drawings. Check the company's policy on AI-generated images first.
+- Consider an information card about employers' liability, which most UK businesses with staff legally need.
+- Replace the photos with licensed photos or Mook's own drawings.

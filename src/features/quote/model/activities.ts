@@ -9,7 +9,7 @@ export const BAKERY_ID = 'bakery'
 export const activities: Activity[] = [
   {
     id: BAKERY_ID,
-    label: 'Retail bakery selling bread, cakes and pastries',
+    label: 'Bakery or cake shop',
     keywords: 'baker cake shop patisserie',
   },
   { id: 'coffee-shop', label: 'Coffee shop or café', keywords: 'cafe tea' },

@@ -79,7 +79,7 @@ None yet.
 
 ## Deployment
 
-The GitHub repository is `MpmookR/corgi`. Vercel deploys every push to `main` to <https://cover-sigma-snowy.vercel.app>, which is public. Links to a single deployment ask for a Vercel sign-in, so never share those. Build command: `npm run build`. Output folder: `dist`.
+Vercel deploys every push to `main` to <https://cover-sigma-snowy.vercel.app>, which is public. Links to a single deployment ask for a Vercel sign-in, so never share those. Build command: `npm run build`. Output folder: `dist`.
 
 ## Scalability notes
 

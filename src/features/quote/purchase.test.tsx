@@ -10,13 +10,13 @@ import {
   renderFlow,
   storage,
 } from '@/test/render-flow'
-import { willowBakery } from '@/test/willow-bakery'
+import { sampleAnswers } from '@/test/sample-business'
 
 import { answersKey } from './model/quote'
 import type { Draft } from './model/steps'
 import { SimulatedPurchaseService } from './services/purchase-service'
 
-const answers = { ...willowBakery, employees: '4' }
+const answers = { ...sampleAnswers, employees: '4' }
 
 const quoted: Draft = {
   ...allDone,
@@ -65,7 +65,7 @@ test('any edit after accepting asks the customer to accept again', async () => {
   act(() => {
     window.location.hash = '#quote'
   })
-  await heading('Your quote for Willow Bakery')
+  await heading('Your quote for Rise & Crumb')
   await user.click(button('Edit contact'))
   const name = screen.getByLabelText('First name')
   await user.clear(name)
@@ -97,7 +97,7 @@ test('a price change after accepting blocks payment', async () => {
 
 test('the payment page sums up what is being bought, and it can be closed', async () => {
   const { user, container } = await renderPayment()
-  const summary = button(/Willow Bakery’s cover/)
+  const summary = button(/Rise & Crumb’s cover/)
   expect(summary).toHaveAttribute('aria-expanded', 'true')
   expect(summary).toHaveTextContent('£82 a month')
   expect(screen.getByText('Up to £1,000,000')).toBeVisible()
@@ -141,10 +141,10 @@ test('a declined card keeps the quote and details, and a retry buys once', async
   await user.click(screen.getByLabelText(/Test card: payment works/))
   await user.dblClick(button('Pay £82'))
   await user.click(button('Paying £82'))
-  await heading('Willow Bakery is covered')
+  await heading('Rise & Crumb is covered')
   expect(purchase).toHaveBeenCalledTimes(2)
   await waitFor(() =>
-    expect(storage.load()?.policy?.reference).toBe('DEMO-WB-001'),
+    expect(storage.load()?.policy?.reference).toBe('DEMO-RC-001'),
   )
 })
 
@@ -152,7 +152,7 @@ test('card details are never saved', async () => {
   const { user } = await renderPayment()
   await user.click(screen.getByLabelText(/Test card: payment works/))
   await user.click(button('Pay £82'))
-  await heading('Willow Bakery is covered')
+  await heading('Rise & Crumb is covered')
   const saved = JSON.stringify({ ...localStorage })
   expect(saved).not.toContain('4242 4242')
   expect(saved).not.toContain('12/30')
@@ -172,18 +172,18 @@ test('a bought policy reopens on its confirmation and cannot be changed', async 
   renderFlow({
     ...accepted,
     policy: {
-      reference: 'DEMO-WB-001',
+      reference: 'DEMO-RC-001',
       paidOn: '2026-12-07',
       amountPaid: 82,
       cardEnding: '4242',
     },
   })
-  await heading('Willow Bakery is covered')
+  await heading('Rise & Crumb is covered')
   act(() => {
     window.location.hash = '#quote'
   })
   await waitFor(() => expect(window.location.hash).toBe('#confirmation'))
-  await heading('Willow Bakery is covered')
+  await heading('Rise & Crumb is covered')
 })
 
 test('card details take shape as they are typed', async () => {
@@ -214,5 +214,5 @@ test('choosing a test card hides the card fields and pays without them', async (
   expect(button('Pay £82')).toHaveAttribute('aria-disabled', 'false')
   await expectAccessible(container)
   await user.click(button('Pay £82'))
-  await heading('Willow Bakery is covered')
+  await heading('Rise & Crumb is covered')
 })

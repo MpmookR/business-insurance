@@ -1,16 +1,16 @@
 # Cover
 
-Business insurance for Willow Bakery, from the first question to a bought policy.
+Business insurance for Rise & Crumb, a small bakery, from the first question to a bought policy.
 
 **Try it:** <https://cover-sigma-snowy.vercel.app>
 
-A prototype for the Corgi Design Engineer assignment. Nothing here is real: no money is taken and no policy is issued. Today is fixed at 7 December 2026.
+A concept project: the full quote-to-purchase journey for small business insurance. Nothing here is real: no money is taken and no policy is issued. Today is fixed at 7 December 2026.
 
 ## Try the demo
 
 The link opens on the first question. "Demo guide", in the header, has the full guide. In short:
 
-1. **Answer as Willow Bakery:** a retail bakery, a shop you lease, trading since 2023, both covers, £15,000 of equipment cover, 2 employees, £180,000 turnover, no previous claims.
+1. **Answer as Rise & Crumb:** a bakery or cake shop, a shop you lease, trading since 2023, both covers, £15,000 of equipment cover, 2 employees, £180,000 turnover, no previous claims.
 2. **Get a price:** £65 a month.
 3. **Correct the employees:** change 2 to 4 on the quote page and save. The price updates to £82 a month, and the cover stays the same.
 4. **Accept and pay** with a test card:
@@ -26,7 +26,7 @@ The link opens on the first question. "Demo guide", in the header, has the full 
 
 **Start over:** in Demo controls, open "Start over" and press "Clear everything". Answers save as you go, so closing the tab and coming back shows a welcome-back card.
 
-Other answers work too. Only the ones above get a price online, as the assignment gives no other prices, and the page explains why.
+Other answers work too. Only the ones above get a price online, and the page explains why when they don't.
 
 ## What's in it
 

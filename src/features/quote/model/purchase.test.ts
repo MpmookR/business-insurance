@@ -8,8 +8,8 @@ import {
 } from './purchase'
 
 const details = {
-  cardName: 'Alex Morgan',
-  receiptEmail: 'alex@willowbakery.example',
+  cardName: 'Robin Hale',
+  receiptEmail: 'robin@riseandcrumb.example',
   cardNumber: '4242424242424242',
   expiry: '12/30',
   securityCode: '123',
@@ -32,7 +32,7 @@ test('accepts a test card, with or without spaces', () => {
 
 test.each([
   [{ cardName: ' ' }, 'Enter the name on the card'],
-  [{ receiptEmail: 'alex' }, 'Enter an email address like name@example.com'],
+  [{ receiptEmail: 'robin' }, 'Enter an email address like name@example.com'],
   [{ cardNumber: '' }, 'Enter a test card number'],
   [
     { cardNumber: '5555 5555 5555 4444' },
@@ -50,7 +50,7 @@ test.each([
 })
 
 const blankCard = {
-  receiptEmail: 'alex@willowbakery.example',
+  receiptEmail: 'robin@riseandcrumb.example',
   cardName: '',
   cardNumber: '',
   expiry: '',

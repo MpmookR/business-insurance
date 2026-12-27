@@ -27,7 +27,7 @@ test('says nothing after the first question, and saves every letter', async () =
   await user.type(screen.getByLabelText('Last name'), 'a')
   expect(screen.queryByRole('status')).not.toBeInTheDocument()
   expect(screen.queryByText('Saving…')).not.toBeInTheDocument()
-  expect(storage.load()?.answers.lastName).toBe('Morgana')
+  expect(storage.load()?.answers.lastName).toBe('Halea')
   await expectAccessible(container)
 })
 

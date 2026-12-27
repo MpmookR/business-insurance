@@ -109,7 +109,7 @@ export const stepSchemas = {
       town: required('Enter the town or city'),
       postcode: required('Enter the postcode').regex(
         /^[a-z]{1,2}\d[a-z\d]? ?\d[a-z]{2}$/i,
-        'Enter a full UK postcode, such as BS1 4QA',
+        'Enter a full UK postcode, such as SW1A 1AA',
       ),
       premises: z.string().min(1, 'Choose where you operate your business'),
       shopTenure: z.string(),

@@ -10,7 +10,7 @@ export const LIABILITY_LIMIT = 1_000_000
 export const EQUIPMENT_LIMIT = 15_000
 export const EQUIPMENT_EXCESS = 250
 
-/** The only two prices the assignment supplies. Never add or estimate others. */
+/** The only two prices this demo has. Never add or estimate others. */
 const monthlyPrices = new Map([
   [2, 65],
   [4, 82],

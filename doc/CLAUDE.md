@@ -2,21 +2,20 @@
 
 ## Project context
 
-Take-home task for a Design Engineer role at Corgi, an insurance company that designs, prices and issues its own cover. The project is a redesigned quote-to-purchase flow, from the first question about the business to buying the policy.
+A concept project: a quote-to-purchase flow, from the first question about the business to buying the policy.
 
-The product is called **Cover** and has its own branding. Do not use Corgi's name, logo or orange theme in the interface.
+The product is called **Cover** and has its own branding.
 
-The sample customer is **Willow Bakery**, a small business owner getting covered. Use it for example content and test data.
+The sample customer is **Rise & Crumb**, a small business owner getting covered. Use it for example content and test data.
 
 Mook is the designer and decision maker. For big creative or architectural choices, offer 2 or 3 options with a recommendation, and explain the reasoning.
 
 ## Before you start
 
-1. Read the [assignment and checklist](https://docs.google.com/document/d/1j04BR6pRQypPkfaAMPwdfNuifeqGZCDn2SB3nbbfxhs/edit). It has two tabs: the original assignment (page images) and Mook's working checklist, including comments. The checklist changes as Mook works, so check it at the start of each section. If you can't open it, use [Product requirements](prd.md) and say so.
-2. Read [Product requirements](prd.md).
-3. Read [Design system](design_system.md).
-4. Read [Architecture](architecture.md).
-5. Look at the existing components before creating new ones.
+1. Read [Product requirements](prd.md).
+2. Read [Design system](design_system.md).
+3. Read [Architecture](architecture.md).
+4. Look at the existing components before creating new ones.
 
 Sections marked TODO are undecided. Ask; don't invent an answer.
 

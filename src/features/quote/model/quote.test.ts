@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 
 import { policyEndDate } from '@/lib/format'
-import { willowBakery } from '@/test/willow-bakery'
+import { sampleAnswers } from '@/test/sample-business'
 
 import { answersKey, rate } from './quote'
 
@@ -9,7 +9,7 @@ test.each([
   ['2', 65],
   ['4', 82],
 ])('prices %s employees at £%i', (employees, monthlyPrice) => {
-  expect(rate({ ...willowBakery, employees })).toEqual({
+  expect(rate({ ...sampleAnswers, employees })).toEqual({
     status: 'ready',
     monthlyPrice,
   })
@@ -30,7 +30,7 @@ test.each([
   { notTradingYet: true },
   { activity: 'florist' },
 ])('gives a reason instead of a price for %o', (change) => {
-  const rating = rate({ ...willowBakery, ...change })
+  const rating = rate({ ...sampleAnswers, ...change })
   expect(rating).toEqual({
     status: 'unavailable',
     reasons: [expect.any(String)],
@@ -38,9 +38,9 @@ test.each([
 })
 
 test('only answers that can change the price need a new quote', () => {
-  const key = answersKey(willowBakery)
-  expect(answersKey({ ...willowBakery, email: 'new@example.com' })).toBe(key)
-  expect(answersKey({ ...willowBakery, employees: '4' })).not.toBe(key)
+  const key = answersKey(sampleAnswers)
+  expect(answersKey({ ...sampleAnswers, email: 'new@example.com' })).toBe(key)
+  expect(answersKey({ ...sampleAnswers, employees: '4' })).not.toBe(key)
 })
 
 test('a policy ends the day before its anniversary', () => {

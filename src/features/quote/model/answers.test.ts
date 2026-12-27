@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { willowBakery } from '@/test/willow-bakery'
+import { sampleAnswers } from '@/test/sample-business'
 
 import {
   type Answers,
@@ -11,11 +11,11 @@ import {
 import { type QuestionStep, questionSteps } from './steps'
 
 const errorsFor = (step: QuestionStep, change: Partial<Answers>) => {
-  const result = stepSchemas[step].safeParse({ ...willowBakery, ...change })
+  const result = stepSchemas[step].safeParse({ ...sampleAnswers, ...change })
   return result.success ? [] : result.error.issues.map(({ message }) => message)
 }
 
-test.each(questionSteps)('accepts Willow Bakery’s %s answers', (step) => {
+test.each(questionSteps)('accepts Rise & Crumb’s %s answers', (step) => {
   expect(errorsFor(step, {})).toEqual([])
 })
 
@@ -42,7 +42,7 @@ test('asks for a trading year unless the business has not started', () => {
 test.each<[QuestionStep, Partial<Answers>]>([
   ['business', { postcode: 'Bristol' }],
   ['business', { tradingSince: '2030' }],
-  ['contact', { email: 'alex' }],
+  ['contact', { email: 'robin' }],
   ['cover', { liability: false, equipment: false }],
   ['cover', { equipmentAmount: 'lots' }],
   ['details', { startDate: '2026-12-06' }],
@@ -55,7 +55,7 @@ test.each([
   ['leased', 'lease'],
   ['owned', 'own'],
 ])('opens a draft saved as %s as a shop', (premises, shopTenure) => {
-  const saved = { ...willowBakery, premises, shopTenure: undefined }
+  const saved = { ...sampleAnswers, premises, shopTenure: undefined }
   expect(answersSchema.parse(saved)).toMatchObject({
     premises: 'shop',
     shopTenure,

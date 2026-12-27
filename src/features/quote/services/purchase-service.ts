@@ -41,7 +41,7 @@ export class SimulatedPurchaseService implements PurchaseService {
     const card = findTestCard(cardNumber)
     if (!card || card.isDeclined) throw new CardDeclinedError()
     return {
-      reference: 'DEMO-WB-001',
+      reference: 'DEMO-RC-001',
       paidOn: TODAY,
       amountPaid: amount,
       cardEnding: card.number.slice(-4),

@@ -1,12 +1,12 @@
 import { expect, test } from 'vitest'
 
-import { willowBakery } from '@/test/willow-bakery'
+import { sampleAnswers } from '@/test/sample-business'
 
 import { paymentSummary } from './payment-summary'
 
-test('sums up Willow Bakery’s cover from its answers', () => {
-  const summary = paymentSummary(willowBakery, 65)
-  expect(summary.title).toBe('Willow Bakery’s cover')
+test('sums up Rise & Crumb’s cover from its answers', () => {
+  const summary = paymentSummary(sampleAnswers, 65)
+  expect(summary.title).toBe('Rise & Crumb’s cover')
   expect(summary.subtitle).toBe('2 covers · 12 months')
   expect(summary.monthly).toBe('£65 a month')
   expect(summary.details).toEqual([
@@ -30,7 +30,7 @@ test('sums up Willow Bakery’s cover from its answers', () => {
 
 test('follows the answers when they change', () => {
   const summary = paymentSummary(
-    { ...willowBakery, employees: '4', startDate: '2027-01-01' },
+    { ...sampleAnswers, employees: '4', startDate: '2027-01-01' },
     82,
   )
   expect(summary.details[1]).toEqual({

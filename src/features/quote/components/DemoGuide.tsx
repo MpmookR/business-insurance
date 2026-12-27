@@ -21,9 +21,9 @@ const answersToUse = [
   {
     label: 'Business',
     value:
-      'Willow Bakery, 24 Willow Lane, Bristol, BS1 4QA. A shop you lease, trading since 2023',
+      'Rise & Crumb, 7 Orchard Row, Bristol, BS1 9ZZ. A shop you lease, trading since 2023',
   },
-  { label: 'Contact', value: 'Alex Morgan, alex@willowbakery.example' },
+  { label: 'Contact', value: 'Robin Hale, robin@riseandcrumb.example' },
   {
     label: 'Cover',
     value: 'Both covers, £15,000 of equipment cover, starting 7 December 2026',
@@ -76,13 +76,13 @@ export function DemoGuide() {
                 How to try this demo
               </DialogTitle>
               <DialogDescription className="text-lg">
-                Get Willow Bakery covered, from the first question to a bought
+                Get Rise & Crumb covered, from the first question to a bought
                 policy. Nothing here is real: no money is taken and no policy is
                 issued. Today is fixed at 7 December 2026.
               </DialogDescription>
             </div>
 
-            <GuideSection title="1. Answer as Willow Bakery">
+            <GuideSection title="1. Answer as Rise & Crumb">
               <dl className="grid gap-3">
                 {answersToUse.map(({ label, value }) => (
                   <div

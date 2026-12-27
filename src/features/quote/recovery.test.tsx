@@ -11,12 +11,12 @@ import {
   renderFlow,
   storage,
 } from '@/test/render-flow'
-import { willowBakery } from '@/test/willow-bakery'
+import { sampleAnswers } from '@/test/sample-business'
 
 test('keeps an invalid employee count so it can be corrected', async () => {
   const { user } = renderFlow({
     ...allDone,
-    answers: { ...willowBakery, employees: '' },
+    answers: { ...sampleAnswers, employees: '' },
     completed: ['activity', 'business', 'contact', 'cover'],
   })
   await user.click(button('Continue application'))
@@ -37,10 +37,10 @@ test('keeps answers when going back, including with the browser', async () => {
   await heading('Who should we contact?')
   await user.click(button('Back'))
   await heading('Tell us about your business')
-  expect(screen.getByLabelText('Postcode')).toHaveValue('BS1 4QA')
+  expect(screen.getByLabelText('Postcode')).toHaveValue('BS1 9ZZ')
   act(() => window.history.back())
   await heading('Who should we contact?')
-  expect(screen.getByLabelText('First name')).toHaveValue('Alex')
+  expect(screen.getByLabelText('First name')).toHaveValue('Robin')
 })
 
 test('welcomes a returning customer back to the next unfinished step', async () => {
@@ -48,7 +48,7 @@ test('welcomes a returning customer back to the next unfinished step', async () 
     ...allDone,
     completed: ['activity', 'business', 'contact'],
   })
-  await heading('Welcome back, Alex')
+  await heading('Welcome back, Robin')
   expect(screen.getByText('Step 4 of 9')).toBeVisible()
   await expectAccessible(container)
   await user.click(button('Continue application'))
@@ -59,7 +59,7 @@ test('starting again needs confirming, then clears the draft', async () => {
   const { user } = renderFlow(allDone)
   await user.click(button('Start a new application'))
   await user.click(button('Keep my answers'))
-  await heading('Welcome back, Alex')
+  await heading('Welcome back, Robin')
   expect(storage.load()).not.toBeNull()
 
   await user.click(button('Start a new application'))
@@ -76,7 +76,7 @@ test('a failed quote shows no price, keeps the answers and can be retried', asyn
   await user.click(screen.getAllByRole('button', { name: 'Get my price' })[0])
   await priceHeading('Sorry, we couldn’t get your quote')
   expect(screen.queryByText('£65')).not.toBeInTheDocument()
-  expect(storage.load()?.answers).toEqual(willowBakery)
+  expect(storage.load()?.answers).toEqual(sampleAnswers)
   await expectAccessible(container)
   await user.click(button('Try again'))
   await priceHeading('Your price')

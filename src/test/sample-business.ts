@@ -1,18 +1,18 @@
 import type { Answers } from '@/features/quote/model/answers'
 
-export const willowBakery: Answers = {
+export const sampleAnswers: Answers = {
   activity: 'bakery',
-  businessName: 'Willow Bakery',
-  addressLine: '24 Willow Lane',
+  businessName: 'Rise & Crumb',
+  addressLine: '7 Orchard Row',
   town: 'Bristol',
-  postcode: 'BS1 4QA',
+  postcode: 'BS1 9ZZ',
   premises: 'shop',
   shopTenure: 'lease',
   tradingSince: '2023',
   notTradingYet: false,
-  firstName: 'Alex',
-  lastName: 'Morgan',
-  email: 'alex@willowbakery.example',
+  firstName: 'Robin',
+  lastName: 'Hale',
+  email: 'robin@riseandcrumb.example',
   liability: true,
   equipment: true,
   equipmentAmount: '15,000',
